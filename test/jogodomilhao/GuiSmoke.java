@@ -1,0 +1,158 @@
+package jogodomilhao;
+
+import javafx.animation.PauseTransition;
+import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
+import javafx.util.Duration;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Automated smoke test for a real JavaFX window under a virtual X11 display.
+ * It does not replace a user acceptance test on Windows/NetBeans.
+ */
+public final class GuiSmoke extends Application {
+    private JogoDoMilhao game;
+    private Stage window;
+
+    private static void expect(boolean yes, String message) {
+        if (!yes) throw new AssertionError(message);
+    }
+
+    private static void collect(Node parent, List<Node> nodes) {
+        nodes.add(parent);
+        if (parent instanceof Parent) {
+            for (Node child : ((Parent) parent).getChildrenUnmodifiable()) {
+                collect(child, nodes);
+            }
+        }
+    }
+
+    private List<Node> allNodes() {
+        List<Node> nodes = new ArrayList<>();
+        collect(window.getScene().getRoot(), nodes);
+        return nodes;
+    }
+
+    private Button button(String prefix) {
+        for (Node node : allNodes()) {
+            if (node instanceof Button && ((Button) node).getText().startsWith(prefix)) {
+                return (Button) node;
+            }
+        }
+        throw new AssertionError("Missing game button: " + prefix);
+    }
+
+    private Label question() {
+        for (Node node : allNodes()) {
+            if (node instanceof Label
+                    && node.getStyle() != null
+                    && node.getStyle().contains("#c62828")) {
+                return (Label) node;
+            }
+        }
+        throw new AssertionError("Missing question label");
+    }
+
+    @SuppressWarnings("unchecked")
+    private ComboBox<String> language() {
+        for (Node node : allNodes()) {
+            if (node instanceof ComboBox) return (ComboBox<String>) node;
+        }
+        throw new AssertionError("Missing language selector");
+    }
+
+    private void later(double seconds, Runnable callback) {
+        PauseTransition pause = new PauseTransition(Duration.seconds(seconds));
+        pause.setOnFinished(event -> {
+            try {
+                callback.run();
+            } catch (Throwable error) {
+                fail(error);
+            }
+        });
+        pause.play();
+    }
+
+    @Override
+    public void start(Stage stage) {
+        this.window = stage;
+        try {
+            this.game = new JogoDoMilhao();
+            game.start(window);
+            expect(window.isShowing(), "Start window not shown");
+            expect(window.getScene().getRoot() instanceof BorderPane,
+                    "Start scene is not a BorderPane");
+            BorderPane presentation = (BorderPane) window.getScene().getRoot();
+            expect(presentation.getBackground() != null
+                            && !presentation.getBackground().getImages().isEmpty(),
+                    "Welcome artwork did not load");
+            System.out.println("PASS: Welcome artwork displayed in JavaFX.");
+
+            button("▶ Jogar").fire();
+            later(3.4, () -> {
+                expect(window.getScene().getRoot() instanceof BorderPane,
+                        "Game stage missing");
+                String firstQuestion = question().getText();
+                expect(!firstQuestion.isEmpty() && !firstQuestion.contains("Carregando"),
+                        "No initial question after transition");
+                expect(!button("Pular").isDisabled(),
+                        "Skip unavailable at round start");
+                button("Pular").fire();
+                String nextQuestion = question().getText();
+                expect(!firstQuestion.equals(nextQuestion),
+                        "Skip did not replace question");
+                expect(button("Pular").getText().contains("(1)"),
+                        "Skip count did not decrease");
+
+                button("50:50").fire();
+                int disabledAnswers = 0;
+                for (String label : new String[]{"A)", "B)", "C)", "D)"}) {
+                    if (button(label).isDisabled()) disabledAnswers++;
+                }
+                expect(disabledAnswers == 2, "50:50 must disable exactly two options");
+                expect(!language().isDisabled(), "Language selection unavailable");
+                language().setValue("English");
+                later(3.4, () -> {
+                    expect(!question().getText().contains("Carregando"),
+                            "Language change did not load questions");
+                    expect(button("Pular").getText().contains("(2)"),
+                            "Skip count not restored after language change");
+                    expect(!button("50:50").isDisabled(),
+                            "50:50 not restored after language change");
+                    expect(!button("Desistir").isDisabled(),
+                            "Exit unavailable during active question");
+                    System.out.println("PASS: Game start, transition, skip, 50:50, language switch and reset.");
+                    gameExit();
+                });
+            });
+        } catch (Throwable error) {
+            fail(error);
+        }
+    }
+
+    private void gameExit() {
+        window.close();
+        Platform.exit();
+        System.exit(0);
+    }
+
+    private void fail(Throwable error) {
+        error.printStackTrace();
+        try { window.close(); } catch (Exception ignored) {}
+        Platform.exit();
+        System.exit(1);
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
