@@ -36,6 +36,14 @@ jobs:
           cmp questions_PT.txt src/jogodomilhao/questions_PT.txt
           cmp questions_EN.txt src/jogodomilhao/questions_EN.txt
 
+      - name: Smoke-test actual JavaFX startup and interactions under Xvfb
+        run: |
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y xvfb
+          fi
+          timeout 30s xvfb-run -a java -Dprism.order=sw -Dfile.encoding=UTF-8 -cp build/ci:build/test jogodomilhao.GuiSmoke
+
       - name: Validate question banks
         shell: bash
         run: |
