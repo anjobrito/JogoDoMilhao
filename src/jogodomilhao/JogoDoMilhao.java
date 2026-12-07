@@ -83,42 +83,75 @@ public class JogoDoMilhao extends Application {
         showStartScreen();
     }
 
-    private void prepareSounds() {
-        try {
-            Path base = Paths.get(System.getProperty("user.dir"), "sounds");
-            Path intro = base.resolve("intro.mp3");
-            Path click = base.resolve("click.mp3");
-            Path trans = base.resolve("transition.mp3");
-            Path error = base.resolve("error.mp3");
-            Path correct = base.resolve("correct.mp3");
-            Path areyousure = base.resolve("areyousure.mp3");
-            Path terror = base.resolve("terror.mp3");
-
-            if (Files.exists(intro)) {
-                introPlayer = new MediaPlayer(new Media(intro.toUri().toString()));
-                introPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+    /**
+     * Load media from classpath first (NetBeans build/classes or a packaged JAR),
+     * falling back to the project/resource folders when running from source.
+     * JavaFX Media requires a file or supported URI, so JAR resources are copied
+     * to a temporary local file before playback.
+     */
+    private String locateSound(String name) {
+        String[] classpathLocations = {
+            "/jogodomilhao/sounds/" + name,
+            "/sounds/" + name
+        };
+        for (String resource : classpathLocations) {
+            URL url = getClass().getResource(resource);
+            if (url == null) continue;
+            try {
+                if ("file".equalsIgnoreCase(url.getProtocol())) {
+                    return Paths.get(url.toURI()).toUri().toString();
+                }
+                Path extracted = Files.createTempFile("jogodomilhao-audio-", "-" + name);
+                extracted.toFile().deleteOnExit();
+                try (java.io.InputStream stream = url.openStream()) {
+                    Files.copy(stream, extracted, StandardCopyOption.REPLACE_EXISTING);
+                }
+                return extracted.toUri().toString();
+            } catch (Exception ex) {
+                System.err.println("Falha ao preparar áudio " + resource + ": " + ex.getMessage());
             }
-            if (Files.exists(click)) {
-                clickPlayer = new MediaPlayer(new Media(click.toUri().toString()));
-            }
-            if (Files.exists(correct)) {
-                correctPlayer = new MediaPlayer(new Media(correct.toUri().toString()));
-            }
-            if (Files.exists(terror)) {
-                terrorPlayer = new MediaPlayer(new Media(terror.toUri().toString()));
-            }
-            if (Files.exists(areyousure)) {
-                areYouSurePlayer = new MediaPlayer(new Media(areyousure.toUri().toString()));
-            }
-            if (Files.exists(error)) {
-                errorPlayer = new MediaPlayer(new Media(error.toUri().toString()));
-            }
-            if (Files.exists(trans)) {
-                transitionPlayer = new MediaPlayer(new Media(trans.toUri().toString()));
-            }
-        } catch (Exception e) {
-            System.out.println("Aviso: não foi possível carregar sons: " + e.getMessage());
         }
+
+        Path workDir = Paths.get(System.getProperty("user.dir", ".")).toAbsolutePath();
+        Path[] locations = {
+            workDir.resolve("sounds").resolve(name),
+            workDir.resolve("src/jogodomilhao/sounds").resolve(name),
+            workDir.resolve("src/sounds").resolve(name),
+            workDir.resolve("../sounds").resolve(name)
+        };
+        for (Path candidate : locations) {
+            if (Files.isRegularFile(candidate)) {
+                return candidate.toUri().toString();
+            }
+        }
+        System.err.println("Áudio não encontrado: " + name
+                + " (diretório de execução: " + workDir + ")");
+        return null;
+    }
+
+    private MediaPlayer loadSound(String name, boolean repeat) {
+        String source = locateSound(name);
+        if (source == null) return null;
+        try {
+            MediaPlayer player = new MediaPlayer(new Media(source));
+            if (repeat) player.setCycleCount(MediaPlayer.INDEFINITE);
+            player.setOnError(() -> System.err.println("Falha no áudio " + name
+                    + ": " + player.getError()));
+            return player;
+        } catch (Exception ex) {
+            System.err.println("Não foi possível abrir " + name + ": " + ex.getMessage());
+            return null;
+        }
+    }
+
+    private void prepareSounds() {
+        introPlayer = loadSound("intro.mp3", true);
+        clickPlayer = loadSound("click.mp3", false); // Optional: file may not exist.
+        terrorPlayer = loadSound("terror.mp3", false);
+        errorPlayer = loadSound("error.mp3", false);
+        correctPlayer = loadSound("correct.mp3", false);
+        areYouSurePlayer = loadSound("areyousure.mp3", false);
+        transitionPlayer = loadSound("transition.mp3", false);
     }
 
     // Start screen
@@ -178,35 +211,61 @@ public class JogoDoMilhao extends Application {
         }
     }
 
+    /**
+     * Keep the original welcome artwork visible in NetBeans and in packaged
+     * builds, independently of the current working directory.
+     */
     private void applyStartScreenBackground(BorderPane root) {
-        try {
-            URL backgroundUrl = getClass().getResource("/jogodomilhao/images/show_do_milhao_start.jpg");
-
-            if (backgroundUrl != null) {
-                Image image = new Image(backgroundUrl.toExternalForm());
-
-                BackgroundSize backgroundSize = new BackgroundSize(
-                        100, 100,
-                        true, true,
-                        false, true
-                );
-
-                BackgroundImage backgroundImage = new BackgroundImage(
-                        image,
-                        BackgroundRepeat.NO_REPEAT,
-                        BackgroundRepeat.NO_REPEAT,
-                        BackgroundPosition.CENTER,
-                        backgroundSize
-                );
-
-                root.setBackground(new Background(backgroundImage));
-                return;
+        URL imageUrl = getClass().getResource(
+                "/jogodomilhao/images/show_do_milhao_start.jpg");
+        if (imageUrl == null) {
+            imageUrl = getClass().getResource("/images/show_do_milhao_start.jpg");
+        }
+        if (imageUrl == null) {
+            Path workDir = Paths.get(System.getProperty("user.dir", ".")).toAbsolutePath();
+            Path[] candidates = {
+                workDir.resolve("src/jogodomilhao/images/show_do_milhao_start.jpg"),
+                workDir.resolve("jogodomilhao/images/show_do_milhao_start.jpg"),
+                workDir.resolve("images/show_do_milhao_start.jpg"),
+                workDir.resolve("src/images/show_do_milhao_start.jpg")
+            };
+            for (Path candidate : candidates) {
+                if (Files.isRegularFile(candidate)) {
+                    try {
+                        imageUrl = candidate.toUri().toURL();
+                        break;
+                    } catch (Exception ex) {
+                        System.err.println("Erro ao localizar imagem: " + ex.getMessage());
+                    }
+                }
             }
-        } catch (Exception e) {
-            System.out.println("Aviso: não foi possível carregar a imagem inicial: " + e.getMessage());
         }
 
-        // Fallback used only if the image resource is not available.
+        if (imageUrl != null) {
+            try {
+                Image image = new Image(imageUrl.toExternalForm(), false);
+                if (!image.isError() && image.getWidth() > 0) {
+                    BackgroundSize backgroundSize = new BackgroundSize(
+                            100, 100, true, true, false, true);
+                    root.setBackground(new Background(new BackgroundImage(
+                            image, BackgroundRepeat.NO_REPEAT,
+                            BackgroundRepeat.NO_REPEAT,
+                            BackgroundPosition.CENTER, backgroundSize)));
+                    System.out.println("Imagem de apresentação carregada: " + imageUrl);
+                    return;
+                }
+                System.err.println("Falha ao abrir imagem de apresentação: "
+                        + image.getException());
+            } catch (Exception ex) {
+                System.err.println("Falha ao carregar imagem de apresentação: "
+                        + ex.getMessage());
+            }
+        } else {
+            System.err.println("Imagem de apresentação não encontrada: "
+                    + "jogodomilhao/images/show_do_milhao_start.jpg");
+        }
+
+        // Fallback only if the expected artwork cannot be loaded.
         root.setStyle("-fx-background-color: linear-gradient(to bottom, #001850, #000a24);");
     }
 
