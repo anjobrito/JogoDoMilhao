@@ -51,6 +51,14 @@ public final class GuiSmoke extends Application {
         throw new AssertionError("Missing game button: " + prefix);
     }
 
+    private void assertNoWhiteFrame(String label) {
+        String style = button(label).getStyle();
+        expect(style != null && !style.contains("-fx-border-color: white")
+                        && style.contains("-fx-border-width: 0")
+                        && style.contains("-fx-background-insets: 0"),
+                "White outline still present on button " + label + ": " + style);
+    }
+
     private Label question() {
         for (Node node : allNodes()) {
             if (node instanceof Label
@@ -103,10 +111,17 @@ public final class GuiSmoke extends Application {
                     "User's local PNG must be preferred over bundled JPG");
             System.out.println("PASS: Personalized PNG welcome artwork takes precedence.");
 
+            assertNoWhiteFrame("▶ Jogar");
+            assertNoWhiteFrame("❌ Sair");
             button("▶ Jogar").fire();
             later(3.4, () -> {
                 expect(window.getScene().getRoot() instanceof BorderPane,
                         "Game stage missing");
+                for (String label : new String[]{
+                        "A)", "B)", "C)", "D)", "50:50", "Pular",
+                        "🎓 Universitários", "Desistir"}) {
+                    assertNoWhiteFrame(label);
+                }
                 String firstQuestion = question().getText();
                 expect(!firstQuestion.isEmpty() && !firstQuestion.contains("Carregando"),
                         "No initial question after transition");
@@ -158,6 +173,8 @@ public final class GuiSmoke extends Application {
                                 }
                                 expect(matching != null, "Correct answer not displayed among options");
                                 matching.fire();
+                                expect(!matching.getStyle().contains("-fx-border-color: white"),
+                                        "Selected answer must not reintroduce white frame");
                                 matching.fire();
                                 String prizeText = null;
                                 for (Node node : allNodes()) {
