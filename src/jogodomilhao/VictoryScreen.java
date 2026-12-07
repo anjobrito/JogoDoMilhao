@@ -18,6 +18,7 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -68,6 +69,9 @@ public final class VictoryScreen {
         card.setPadding(new Insets(24, 33, 26, 33));
         card.setMaxWidth(780);
         card.setPrefWidth(780);
+        // StackPane otherwise stretches the VBox to the full scene height;
+        // scaling that stretched height clips the card on 720p TVs.
+        card.setMaxHeight(Region.USE_PREF_SIZE);
         card.setStyle("-fx-background-color: linear-gradient(to bottom,"
                 + " rgba(21,58,112,0.97), rgba(3,16,41,0.98));"
                 + " -fx-background-radius: 25; -fx-border-radius: 25;"
@@ -205,10 +209,14 @@ public final class VictoryScreen {
 
     private static void resize(VBox card, Pane gold, HudTheme.AnimatedBackdrop background,
                                double width, double height) {
-        // Use a bounded scale rather than hard-coded pixel dimensions.
-        double factor = Math.min(1.7, Math.min(
-                Math.max(0.48, (width - 35) / 800.0),
-                Math.max(0.48, (height - 25) / 600.0)));
+        // Scale the actual preferred size, not the full monitor height.
+        // This keeps the whole scene (including both actions) visible on
+        // 800x600, 720p, 4:3, 1080p and 4K televisions.
+        double contentHeight = Math.max(1, card.prefHeight(780));
+        double widthScale = (Math.max(400, width) - 38) / 780.0;
+        double heightScale = (Math.max(300, height) - 32) / contentHeight;
+        double factor = Math.max(0.38, Math.min(1.65,
+                Math.min(widthScale, heightScale)));
         card.setScaleX(factor);
         card.setScaleY(factor);
         background.resizePattern(width, height);
