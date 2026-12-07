@@ -1121,6 +1121,7 @@ public class JogoDoMilhao extends Application {
                 if (nextIndex < prizes.size()) {
                     Question next = selectUnusedQuestion(difficultyForRound(nextIndex));
                     if (next == null) {
+                        stopCorrectAnswerBlink();
                         GameAlert.show("Não há mais perguntas disponíveis. Você saiu com R$ " + currentPrize);
                         onGameEnd.run();
                         return;
@@ -1136,10 +1137,13 @@ public class JogoDoMilhao extends Application {
                     }));
                     correctReveal.play();
                 } else {
-                    Platform.runLater(() -> {
+                    PauseTransition finalReveal = new PauseTransition(Duration.millis(900));
+                    finalReveal.setOnFinished(event -> {
+                        stopCorrectAnswerBlink();
                         GameAlert.show(" Parabéns! \n Você venceu o jogo com R$ " + currentPrize);
                         onGameEndRef.run();
                     });
+                    finalReveal.play();
                 }
             } else {
                 if (errorPlayer != null) try {
