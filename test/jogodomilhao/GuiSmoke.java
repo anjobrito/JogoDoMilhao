@@ -55,16 +55,15 @@ public final class GuiSmoke extends Application {
         String style = button(label).getStyle();
         expect(style != null && !style.contains("-fx-border-color: white")
                         && style.contains("-fx-background-insets:")
-                        && (style.contains("-fx-border-width: 0")
-                            || style.contains("-fx-border-color: #48270c")),
-                "White outline still present on button " + label + ": " + style);
+                        && style.contains("-fx-border-color:"),
+                "White outline or incomplete style on button " + label + ": " + style);
     }
 
     private Label question() {
         for (Node node : allNodes()) {
             if (node instanceof Label
                     && node.getStyle() != null
-                    && node.getStyle().contains("#c62828")) {
+                    && node.getStyle().contains("#163467")) {
                 return (Label) node;
             }
         }
@@ -158,13 +157,29 @@ public final class GuiSmoke extends Application {
                     "Welcome language selector lost blue-gold metallic finish");
             button("INICIO").fire();
             later(3.4, () -> {
-                expect(window.getScene().getRoot() instanceof BorderPane,
-                        "Game stage missing");
+                expect(window.getScene().getRoot() instanceof javafx.scene.layout.StackPane,
+                        "Premium animated HUD not installed");
                 for (String label : new String[]{
                         "A)", "B)", "C)", "D)", "50:50", "Pular",
-                        "🎓 Universitários", "Desistir"}) {
+                        "Universitários", "Desistir"}) {
                     assertNoWhiteFrame(label);
                 }
+                expect(button("Pular").getGraphic() != null
+                                && button("Universitários").getGraphic() != null
+                                && button("50:50").getGraphic() != null
+                                && button("Desistir").getGraphic() != null,
+                        "Vector lifeline illustrations missing");
+                javafx.scene.control.ScrollPane questionScroll = null;
+                for (Node node : allNodes()) {
+                    if (node instanceof javafx.scene.control.ScrollPane) {
+                        questionScroll = (javafx.scene.control.ScrollPane) node;
+                        break;
+                    }
+                }
+                expect(questionScroll != null && questionScroll.isFitToWidth()
+                                && questionScroll.getVbarPolicy()
+                                        == javafx.scene.control.ScrollPane.ScrollBarPolicy.AS_NEEDED,
+                        "Questions and answers lack adaptive scrolling fallback");
                 String firstQuestion = question().getText();
                 expect(!firstQuestion.isEmpty() && !firstQuestion.contains("Carregando"),
                         "No initial question after transition");
