@@ -76,7 +76,7 @@ try {
             Write-Host "Backup anterior salvo em: $backup"
         }
         [System.IO.File]::WriteAllText(
-            $privatePath, $updated, (New-Object System.Text.UTF8Encoding($false))
+            $privatePath, $updated, ([System.Text.UTF8Encoding]::new($false))
         )
     }
     $saved = [System.IO.File]::ReadAllText($privatePath)
