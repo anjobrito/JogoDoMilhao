@@ -638,7 +638,7 @@ public class JogoDoMilhao extends Application {
                 playClick();
                 stopTimer();
                 if (terrorPlayer != null) terrorPlayer.stop();
-                GameAlert.show("Você desistiu! \n Você saiu do jogo com R$ " + currentPrize);
+                GameAlert.show(primaryStage, "Você desistiu! \n Você saiu do jogo com R$ " + currentPrize);
                 onGameEnd.run();
             });
 
@@ -653,7 +653,7 @@ public class JogoDoMilhao extends Application {
                         btnSkip.setDisable(skipsLeft == 0);
                     }
                 } else {
-                    GameAlert.show("Você não tem mais pulos!");
+                    GameAlert.show(primaryStage, "Você não tem mais pulos!");
                 }
             });
 
@@ -661,7 +661,7 @@ public class JogoDoMilhao extends Application {
                 if (!roundActive) return;
                 playClick();
                 if (fiftyUsed) {
-                    GameAlert.show("Você já usou o 50:50!");
+                    GameAlert.show(primaryStage, "Você já usou o 50:50!");
                 } else {
                     fiftyUsed = true;
                     useFifty();
@@ -1114,7 +1114,7 @@ public class JogoDoMilhao extends Application {
         private boolean skipQuestion() {
             Question replacement = selectUnusedQuestion(difficultyForRound(currentQuestion));
             if (replacement == null) {
-                GameAlert.show("Não há mais perguntas disponíveis para esta partida.");
+                GameAlert.show(primaryStage, "Não há mais perguntas disponíveis para esta partida.");
                 return false;
             }
 
@@ -1303,7 +1303,7 @@ public class JogoDoMilhao extends Application {
                     Question next = selectUnusedQuestion(difficultyForRound(nextIndex));
                     if (next == null) {
                         stopCorrectAnswerBlink();
-                        GameAlert.show("Não há mais perguntas disponíveis. Você saiu com R$ " + currentPrize);
+                        GameAlert.show(primaryStage, "Não há mais perguntas disponíveis. Você saiu com R$ " + currentPrize);
                         onGameEnd.run();
                         return;
                     }
@@ -1321,7 +1321,7 @@ public class JogoDoMilhao extends Application {
                     PauseTransition finalReveal = new PauseTransition(Duration.millis(900));
                     finalReveal.setOnFinished(event -> {
                         stopCorrectAnswerBlink();
-                        GameAlert.show(" Parabéns! \n Você venceu o jogo com R$ " + currentPrize);
+                        GameAlert.show(primaryStage, " Parabéns! \n Você venceu o jogo com R$ " + currentPrize);
                         onGameEndRef.run();
                     });
                     finalReveal.play();
@@ -1358,7 +1358,7 @@ public class JogoDoMilhao extends Application {
                 // Keep the answer visible briefly before showing the game-over message.
                 PauseTransition reveal = new PauseTransition(Duration.seconds(2.0));
                 reveal.setOnFinished(event -> Platform.runLater(() -> {
-                    GameAlert.show(
+                    GameAlert.show(primaryStage, 
                             "Resposta errada!\n\n"
                             + "A resposta correta era: " + correctAnswer
                             + "\n\nVocê saiu com R$ " + loss
@@ -1566,7 +1566,7 @@ public class JogoDoMilhao extends Application {
             } catch (Exception ignored) {
             }
             Platform.runLater(() -> {
-                GameAlert.show("Tempo esgotado! A resposta correta era: "
+                GameAlert.show(primaryStage, "Tempo esgotado! A resposta correta era: "
                         + getAnswerText(questions.get(currentQuestion))
                         + "\nVocê saiu com R$ " + currentPrize);
                 onGameEndRef.run();
