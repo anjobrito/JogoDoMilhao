@@ -139,3 +139,39 @@ EXPERT|Which Argentine writer authored the short-story collection Ficciones?|Jor
 EXPERT|Which thermodynamic process occurs without heat exchange with the surroundings?|Isothermal|Isobaric|Adiabatic|Isochoric|C
 EXPERT|Which 1815 battle marked Napoleon Bonaparte's final defeat?|Austerlitz|Trafalgar|Waterloo|Leipzig|C
 EXPERT|Which scientist introduced entropy in his formulation of the second law of thermodynamics?|Rudolf Clausius|Max Planck|Ludwig Boltzmann|Sadi Carnot|A
+EASY|Which character from Brazil's Monica's Gang is known for having trouble pronouncing the letter R?|Cascão|Cebolinha|Franjinha|Chico Bento|B
+EASY|Which Monica's Gang character is famous for avoiding baths?|Chico Bento|Cebolinha|Franjinha|Cascão|D
+EASY|Which Brazilian folklore character wears a red cap and has only one leg?|Saci-Pererê|Curupira|Boitatá|Pink river dolphin|A
+EASY|Which character from Sítio do Picapau Amarelo is a talking rag doll?|Narizinho|Cuca|Emília|Dona Benta|C
+MEDIUM|In the Brazilian TV show Castelo Rá-Tim-Bum, what is the name of the young apprentice wizard?|Etevaldo|Nino|Bongô|Telekid|B
+MEDIUM|Which Brazilian folklore creature is known for having feet that point backward?|Saci-Pererê|Iara|Pink river dolphin|Curupira|D
+MEDIUM|Which Monica's Gang character is especially fond of watermelon?|Magali|Mônica|Rosinha|Marina|A
+MEDIUM|In the Brazilian film O Auto da Compadecida, who accompanies João Grilo on his adventures?|Severino|Father João|Chicó|Eurico|C
+HARD|Which Sítio do Picapau Amarelo character is made from an ear of corn?|Visconde de Sabugosa|Rabicó|Pedrinho|Marquês de Rabicó|A
+HARD|Which blue dog starred in Mauricio de Sousa's first comic strips in 1959?|Floquinho|Monicão|Mingau|Bidu|D
+HARD|In Castelo Rá-Tim-Bum, what is the name of the talking snake living in the castle?|Adelaide|Morgana|Celeste|Caipora|C
+EXPERT|In Castelo Rá-Tim-Bum, what are the names of the two scientists who conduct experiments?|Nino and Etevaldo|Tíbio and Perônio|Bongô and Telekid|Victor and Dr. Abobrinha|B
+EASY|Which Brazilian driver won three Formula One world titles and died in 1994?|Nelson Piquet|Ayrton Senna|Rubens Barrichello|Emerson Fittipaldi|B
+EASY|Which Brazilian football player is known as the King of Football?|Garrincha|Romário|Zico|Pelé|D
+EASY|Which Brazilian singer became known as the Queen of Brazilian Rock?|Rita Lee|Elis Regina|Gal Costa|Maria Bethânia|A
+EASY|Which Brazilian TV host is nicknamed the Queen of the Little Ones?|Eliana|Angélica|Xuxa|Hebe Camargo|C
+MEDIUM|Which Brazilian cartoonist created Monica's Gang (Turma da Mônica)?|Ziraldo|Henfil|Angeli|Mauricio de Sousa|D
+MEDIUM|Which Brazilian actress earned an Oscar nomination for her role in Central Station (Central do Brasil)?|Glória Pires|Fernanda Montenegro|Marília Pêra|Sônia Braga|B
+MEDIUM|Which Brazilian composer wrote the carnival march Ó Abre Alas?|Carmen Miranda|Elis Regina|Chiquinha Gonzaga|Dolores Duran|C
+MEDIUM|Which Brazilian author wrote the novel Captains of the Sands (Capitães da Areia)?|Jorge Amado|José de Alencar|Graciliano Ramos|Lima Barreto|A
+HARD|Which singer-songwriter was a leading figure of Tropicália alongside Gilberto Gil?|Milton Nascimento|Caetano Veloso|Roberto Carlos|Djavan|B
+HARD|Which Brazilian scientist identified the parasite responsible for Chagas disease?|Carlos Chagas|Oswaldo Cruz|Adolfo Lutz|Vital Brazil|A
+HARD|Which Brazilian filmmaker directed Black God, White Devil (1964)?|Walter Salles|Nelson Pereira dos Santos|Fernando Meirelles|Glauber Rocha|D
+EXPERT|Which Brazilian writer published Child of the Dark (Quarto de Despejo) in 1960?|Clarice Lispector|Cecília Meireles|Carolina Maria de Jesus|Lygia Fagundes Telles|C
+EASY|In Forrest Gump, how is Forrest's intelligence described during childhood?|As having a below-average IQ|As that of a brilliant scientist|As that of a secret agent|As that of a university professor|A
+EASY|In Toy Story, which toy presents himself as a space ranger?|Woody|Rex|Buzz Lightyear|Mr. Potato Head|C
+EASY|In Star Wars, which small Jedi Master has green skin and pointy ears?|Obi-Wan Kenobi|Yoda|Mace Windu|Qui-Gon Jinn|B
+EASY|In Harry Potter, what is the name of Harry's pet owl?|Fawkes|Buckbeak|Scabbers|Hedwig|D
+MEDIUM|In Back to the Future, which car is turned into a time machine?|DeLorean|Ferrari Testarossa|Ford Mustang|Chevrolet Camaro|A
+MEDIUM|In The Matrix (1999), which pill does Neo choose to learn the truth?|Blue|Green|Yellow|Red|D
+MEDIUM|In Black Panther, what is the name of the kingdom ruled by T'Challa?|Asgard|Wakanda|Genosha|Latveria|B
+MEDIUM|In Finding Nemo, what is the name of Nemo's father?|Dory|Gill|Marlin|Bruce|C
+HARD|In The Lord of the Rings, which hobbit accompanies Frodo to Mount Doom?|Pippin|Merry|Bilbo|Samwise Gamgee|D
+HARD|In Forrest Gump, which sport does Forrest play internationally for the United States?|Basketball|Baseball|Table tennis|Swimming|C
+HARD|In Jurassic Park (1993), what is Dr. Alan Grant's profession?|Paleontologist|Astronomer|Veterinarian|Archaeologist|A
+EXPERT|In Blade Runner (1982), which corporation manufactures the replicants?|Umbrella Corporation|Tyrell Corporation|Weyland-Yutani|Cyberdyne Systems|B
