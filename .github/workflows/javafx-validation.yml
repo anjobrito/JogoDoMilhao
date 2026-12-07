@@ -55,7 +55,7 @@ jobs:
               print(f'{lang}: {len(seen)} valid unique questions; difficulties: {dict(counts)}')
           PY
 
-package-windows:
+  package-windows:
     runs-on: windows-latest
     steps:
       - name: Checkout
