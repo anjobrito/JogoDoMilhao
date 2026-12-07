@@ -341,6 +341,7 @@ public class JogoDoMilhao extends Application {
         private static final int TIMER_SECONDS = 30;
         private int remainingSeconds = TIMER_SECONDS;
         private Timeline countdown;
+        private Timeline correctAnswerBlink;
         private Label timerLabel;
         private Region timerBar;
         private DoubleProperty timerProgress = new SimpleDoubleProperty(1.0);
@@ -571,14 +572,13 @@ public class JogoDoMilhao extends Application {
             sessionReservedQuestionKeys.clear();
             currentQuestionSetId = filename.toLowerCase(Locale.ROOT).contains("_en") ? "en" : "pt";
 
-            Path p = Paths.get(System.getProperty("user.dir"), filename);
-            if (!Files.exists(p)) {
-                showAlert("Erro", "Arquivo " + filename + " não encontrado no diretório do projeto!");
-                return;
-            }
-
             try {
-                List<String> lines = Files.readAllLines(p);
+                List<String> lines = readQuestionLines(filename);
+                if (lines == null) {
+                    showAlert("Erro", "Banco de perguntas " + filename
+                            + " não encontrado. Verifique a pasta do projeto.");
+                    return;
+                }
                 for (String ln : lines) {
                     ln = ln.trim();
                     if (ln.isEmpty() || ln.startsWith("#")) {
@@ -618,6 +618,36 @@ public class JogoDoMilhao extends Application {
                 buildQuestionsForGame();
             } catch (IOException e) {
                 showAlert("Erro", "Falha ao ler " + filename + ": " + e.getMessage());
+            }
+        }
+
+        /**
+         * The root question banks are canonical for NetBeans and the Windows ZIP.
+         * A classpath/source fallback supports running the JAR from other folders.
+         */
+        private List<String> readQuestionLines(String filename) throws IOException {
+            Path base = Paths.get(System.getProperty("user.dir", ".")).toAbsolutePath();
+            Path[] candidates = {
+                base.resolve(filename),
+                base.resolve("src/jogodomilhao").resolve(filename),
+                base.resolve("../").resolve(filename)
+            };
+            for (Path candidate : candidates) {
+                if (Files.isRegularFile(candidate)) {
+                    return Files.readAllLines(candidate, StandardCharsets.UTF_8);
+                }
+            }
+            String resource = "/jogodomilhao/" + filename;
+            try (java.io.InputStream input = getClass().getResourceAsStream(resource)) {
+                if (input == null) return null;
+                List<String> lines = new ArrayList<>();
+                try (java.io.BufferedReader reader = new java.io.BufferedReader(
+                        new java.io.InputStreamReader(input, StandardCharsets.UTF_8))) {
+                    for (String line; (line = reader.readLine()) != null; ) {
+                        lines.add(line);
+                    }
+                }
+                return lines;
             }
         }
 
@@ -796,7 +826,11 @@ public class JogoDoMilhao extends Application {
 
         private void resetPersistentQuestionHistory() {
             persistentUsedQuestionKeys.clear();
+            // Keep questions already shown in the current game recorded in
+            // the new cycle. Otherwise a cycle rollover loses their history.
+            persistentUsedQuestionKeys.addAll(sessionReservedQuestionKeys);
             resetQuestionUsage();
+            applyPersistentQuestionUsage();
             savePersistentQuestionUsage();
         }
 
@@ -859,6 +893,7 @@ public class JogoDoMilhao extends Application {
          */
         private void showQuestion(int index, boolean highlight) {
             if (index < 0 || index >= questions.size()) return;
+            stopCorrectAnswerBlink();
             resetTimer();
             resetButtonColors();
             if (terrorPlayer != null) try {
@@ -877,9 +912,8 @@ public class JogoDoMilhao extends Application {
             btnD.setText("D) " + q.d);
             Platform.runLater(this::applyResponsiveFonts);
             lblPrize.setText("Prêmio atual: R$ " + String.format("%,d", currentPrize).replace(',', '.'));
-            if (highlight) {
-                highlightPrize(index);
-            }
+            // The ladder marks earned prizes only, after a correct answer.
+            // Do not pre-highlight a round the player has not yet won.
             btnA.setDisable(false);
             btnB.setDisable(false);
             btnC.setDisable(false);
@@ -955,6 +989,7 @@ public class JogoDoMilhao extends Application {
 
         // showTransitionScreen: overlay + fade, plays transition sound
         private void showTransitionScreen(int valor, final Runnable after) {
+            stopCorrectAnswerBlink();
             setRoundActive(false);
             StackPane overlay = new StackPane();
             overlay.setStyle("-fx-background-color: rgba(0,0,0,0.85);");
@@ -1010,6 +1045,7 @@ public class JogoDoMilhao extends Application {
         // reset to initial state and show first question with transition
         private void resetGame() {
             stopTimer();
+            stopCorrectAnswerBlink();
             setRoundActive(false);
             awaitingConfirmation = false;
             lastSelectedButton = null;
@@ -1092,12 +1128,14 @@ public class JogoDoMilhao extends Application {
                     }
                     questions.add(next);
                     int prizeNext = prizes.get(nextIndex);
-                    playTransitionSound();
-                    resetButtonColors();
-                    showTransitionScreen(prizeNext, () -> {
+                    // Allow the player to actually see the correct-answer
+                    // feedback before the transition covers the buttons.
+                    PauseTransition correctReveal = new PauseTransition(Duration.millis(900));
+                    correctReveal.setOnFinished(event -> showTransitionScreen(prizeNext, () -> {
                         currentQuestion = nextIndex;
                         showQuestion(currentQuestion, true);
-                    });
+                    }));
+                    correctReveal.play();
                 } else {
                     Platform.runLater(() -> {
                         GameAlert.show(" Parabéns! \n Você venceu o jogo com R$ " + currentPrize);
@@ -1244,13 +1282,23 @@ public class JogoDoMilhao extends Application {
             btnD.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;");
         }
 
+        private void stopCorrectAnswerBlink() {
+            if (correctAnswerBlink != null) {
+                correctAnswerBlink.stop();
+                correctAnswerBlink = null;
+            }
+        }
+
         private void blinkButton(Button btn, String colorHex) {
-            javafx.animation.Timeline timeline = new javafx.animation.Timeline(
-                    new javafx.animation.KeyFrame(Duration.seconds(0.2), e -> btn.setStyle("-fx-background-color: transparent; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;")),
-                    new javafx.animation.KeyFrame(Duration.seconds(0.4), e -> btn.setStyle("-fx-background-color: " + colorHex + "; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;"))
+            stopCorrectAnswerBlink();
+            correctAnswerBlink = new Timeline(
+                    new KeyFrame(Duration.seconds(0.2), e -> btn.setStyle(
+                            "-fx-background-color: transparent; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;")),
+                    new KeyFrame(Duration.seconds(0.4), e -> btn.setStyle(
+                            "-fx-background-color: " + colorHex + "; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;"))
             );
-            timeline.setCycleCount(6);
-            timeline.play();
+            correctAnswerBlink.setCycleCount(Timeline.INDEFINITE);
+            correctAnswerBlink.play();
         }
 
         // TIMER
