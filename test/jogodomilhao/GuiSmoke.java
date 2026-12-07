@@ -95,7 +95,11 @@ public final class GuiSmoke extends Application {
             expect(presentation.getBackground() != null
                             && !presentation.getBackground().getImages().isEmpty(),
                     "Welcome artwork did not load");
-            System.out.println("PASS: Welcome artwork displayed in JavaFX.");
+            String welcomeUrl = presentation.getBackground().getImages().get(0)
+                    .getImage().getUrl();
+            expect(welcomeUrl != null && welcomeUrl.endsWith(".png"),
+                    "User's local PNG must be preferred over bundled JPG: " + welcomeUrl);
+            System.out.println("PASS: Personalized PNG welcome artwork takes precedence.");
 
             button("▶ Jogar").fire();
             later(3.4, () -> {
