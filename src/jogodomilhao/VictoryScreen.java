@@ -5,8 +5,9 @@ import java.util.List;
 import java.util.Random;
 import javafx.animation.Animation;
 import javafx.animation.FadeTransition;
-import javafx.animation.ScaleTransition;
 import javafx.animation.Timeline;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.DoubleBinding;
 import javafx.animation.KeyFrame;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -126,10 +127,15 @@ public final class VictoryScreen {
         root.getChildren().add(particles);
 
         Scene scene = new Scene(root, 1100, 700);
-        // Refine the fit once JavaFX has measured wrapped text and the ingot;
-        // the layout dimensions are unaffected by the scale transform.
-        card.layoutBoundsProperty().addListener((obs, before, after) ->
-                resize(card, bullion, background, scene.getWidth(), scene.getHeight()));
+        // A bound scale follows EVERY monitor/window change, including
+        // fullscreen -> windowed -> fullscreen after a replay. A one-off
+        // resize handler could leave a stale oversized card on the second win.
+        DoubleBinding cardScale = Bindings.createDoubleBinding(
+                () -> victoryScale(card, scene.getWidth(), scene.getHeight()),
+                scene.widthProperty(), scene.heightProperty(),
+                card.layoutBoundsProperty());
+        card.scaleXProperty().bind(cardScale);
+        card.scaleYProperty().bind(cardScale);
         final List<Confetti> confetti = new ArrayList<>();
         final Random random = new Random(32179);
         final Color[] colors = {
@@ -185,51 +191,39 @@ public final class VictoryScreen {
         });
 
         scene.widthProperty().addListener((obs, oldValue, newValue) ->
-                resize(card, bullion, background, scene.getWidth(), scene.getHeight()));
+                background.resizePattern(scene.getWidth(), scene.getHeight()));
         scene.heightProperty().addListener((obs, oldValue, newValue) ->
-                resize(card, bullion, background, scene.getWidth(), scene.getHeight()));
+                background.resizePattern(scene.getWidth(), scene.getHeight()));
         stage.setScene(scene);
         stage.setTitle(english ? "Winner - Million Prize" : "Show do Milhão - Vitória");
         stage.setFullScreen(true);
         stage.setFullScreenExitHint("");
         stage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);
         stage.show();
-        resize(card, bullion, background, scene.getWidth(), scene.getHeight());
+        background.resizePattern(scene.getWidth(), scene.getHeight());
 
         card.setOpacity(0);
         FadeTransition fade = new FadeTransition(Duration.millis(800), card);
         fade.setFromValue(0);
         fade.setToValue(1);
         fade.play();
-        ScaleTransition entrance = new ScaleTransition(Duration.millis(700), card);
-        // A short celebration pulse; scaling is then managed responsively.
-        entrance.setFromX(card.getScaleX() * 0.92);
-        entrance.setFromY(card.getScaleY() * 0.92);
-        entrance.setToX(card.getScaleX());
-        entrance.setToY(card.getScaleY());
-        entrance.play();
+        // Do not animate card.scaleX/Y: they are bound to screen size so
+        // a resized TV or the second victory cannot lose responsive sizing.
         rain.play();
     }
 
-    private static void resize(VBox card, Pane gold, HudTheme.AnimatedBackdrop background,
-                               double width, double height) {
-        // Scale the actual preferred size, not the full monitor height.
-        // This keeps the whole scene (including both actions) visible on
-        // 800x600, 720p, 4:3, 1080p and 4K televisions.
-        // VBox.prefHeight() may underestimate the final CSS/layout size
-        // of wrapped labels and buttons. Use the *actual* layout bounds
-        // whenever available, with breathing room for window decorations.
-        double contentHeight = Math.max(card.prefHeight(780),
-                card.getLayoutBounds().getHeight());
-        double contentWidth = Math.max(780, card.getLayoutBounds().getWidth());
-        double widthScale = (Math.max(400, width) - 60) / contentWidth;
-        double heightScale = (Math.max(300, height) - 65)
-                / Math.max(1, contentHeight * 1.04);
-        double factor = Math.max(0.35, Math.min(1.65,
-                Math.min(widthScale, heightScale)));
-        card.setScaleX(factor);
-        card.setScaleY(factor);
-        background.resizePattern(width, height);
+    private static double victoryScale(VBox card, double width, double height) {
+        // VBox measured height may be different from its CSS preferred height.
+        double boxWidth = Math.max(780, card.getLayoutBounds().getWidth());
+        double boxHeight = Math.max(1, Math.max(
+                card.prefHeight(780), card.getLayoutBounds().getHeight()));
+        double safeWidth = (Math.max(420, width) - 65) / boxWidth;
+        double safeHeight = (Math.max(320, height) - 75) / boxHeight;
+        // Keep an extra height budget for the gold slab and drop shadow
+        // even if JavaFX computes a transiently smaller preferred height.
+        double tvSafety = (Math.max(320, height) - 70) / 590.0;
+        return Math.max(0.32, Math.min(1.65,
+                Math.min(tvSafety, Math.min(safeWidth, safeHeight))));
     }
 
     private static Button victoryButton(String text) {
