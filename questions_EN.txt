@@ -11,7 +11,7 @@ What language has the most native speakers worldwide?|Mandarin Chinese|English|S
 What is the tallest mountain in the world?|Mount Everest|K2|Kangchenjunga|Lhotse|A
 What is the currency of Japan?|Yen|Dollar|Euro|Peso|A
 Who discovered penicillin?|Alexander Fleming|Louis Pasteur|Marie Curie|Isaac Newton|A
-What is the longest river in the world?|Nile|Amazon|Yangtze|Mississippi|B
+Which river has the greatest average water discharge in the world?|Nile|Amazon|Yangtze|Mississippi|B
 What is the main ingredient in sushi?|Rice|Fish|Seaweed|Soy Sauce|A
 Who painted the ceiling of the Sistine Chapel?|Michelangelo|Leonardo da Vinci|Raphael|Donatello|A
 Which animal is known as the "King of the Jungle"?|Lion|Tiger|Elephant|Cheetah|A
@@ -37,8 +37,8 @@ What is the boiling point of water in Celsius?|100|0|212|50|A
 Which planet is closest to the Sun?|Mercury|Venus|Earth|Mars|A
 What is the main ingredient of guacamole?|Avocado|Tomato|Onion|Pepper|A
 Who is known as the "Father of Modern Physics"?|Albert Einstein|Isaac Newton|Galileo Galilei|Nikola Tesla|A
-Which country has the most population?|China|India|USA|Indonesia|A
-What is the largest desert in the world?|Sahara|Gobi|Kalahari|Arabian|A
+Which country is the most populous in the world?|China|India|USA|Indonesia|B
+What is the largest hot desert in the world?|Sahara|Gobi|Kalahari|Arabian|A
 What is the symbol for gold on the periodic table?|Au|Ag|Gd|Ga|A
 Who painted "Starry Night"?|Vincent Van Gogh|Claude Monet|Pablo Picasso|Salvador Dalí|A
 Which organ pumps blood through the body?|Heart|Lungs|Kidneys|Liver|A
@@ -56,7 +56,7 @@ Who is the author of "The Hobbit"?|J.R.R. Tolkien|C.S. Lewis|George R.R. Martin|
 What is the largest planet in our solar system?|Jupiter|Saturn|Neptune|Earth|A
 What is the fastest land animal?|Cheetah|Lion|Tiger|Leopard|A
 What is the main gas responsible for global warming?|Carbon dioxide|Oxygen|Methane|Nitrogen|A
-Who discovered America?|Christopher Columbus|Vasco da Gama|Ferdinand Magellan|Leif Erikson|A
+Which European navigator reached the Caribbean in 1492?|Christopher Columbus|Vasco da Gama|Ferdinand Magellan|Leif Erikson|A
 Which country is known for the Great Wall?|China|Japan|India|Mongolia|A
 What is the freezing point of water in Fahrenheit?|32|0|100|212|A
 Who was the first woman to fly solo across the Atlantic Ocean?|Amelia Earhart|Marie Curie|Harriet Quimby|Bessie Coleman|A
