@@ -1,0 +1,190 @@
+package jogodomilhao;
+
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Headless regression checks for the real GameScreen question-selection code.
+ *
+ * This class deliberately never starts the GUI. JavaFX compilation is covered
+ * by the CI build; a human must still validate visual layout and audio on
+ * the target Windows/NetBeans environment.
+ */
+public final class RegressionChecks {
+
+    private static int assertions;
+    private static final Class<?> SCREEN;
+    private static final Constructor<?> SCREEN_CTOR;
+
+    static {
+        try {
+            SCREEN = Class.forName("jogodomilhao.JogoDoMilhao$GameScreen");
+            SCREEN_CTOR = SCREEN.getDeclaredConstructor(JogoDoMilhao.class, String.class);
+            SCREEN_CTOR.setAccessible(true);
+        } catch (Exception e) {
+            throw new ExceptionInInitializerError(e);
+        }
+    }
+
+    private RegressionChecks() {}
+
+    private static void verify(boolean condition, String description) {
+        assertions++;
+        if (!condition) throw new AssertionError(description);
+    }
+
+    private static Object screen(String language) throws Exception {
+        return SCREEN_CTOR.newInstance(new JogoDoMilhao(), language);
+    }
+
+    private static Object call(Object screen, String name, Class<?>[] params, Object... args) throws Exception {
+        Method method = SCREEN.getDeclaredMethod(name, params);
+        method.setAccessible(true);
+        return method.invoke(screen, args);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> T field(Object screen, String name) throws Exception {
+        Field f = SCREEN.getDeclaredField(name);
+        f.setAccessible(true);
+        return (T) f.get(screen);
+    }
+
+    private static String[] answers(JogoDoMilhao.Question q) {
+        return new String[]{q.a, q.b, q.c, q.d};
+    }
+
+    private static String correctAnswer(JogoDoMilhao.Question q) {
+        return answers(q)[q.correct - 'A'];
+    }
+
+    private static void testBank(String language, int expectedSize) throws Exception {
+        Object g = screen(language);
+        call(g, "loadPrizes", new Class<?>[0]);
+        call(g, "loadQuestions", new Class<?>[0]);
+        List<JogoDoMilhao.Question> pool = field(g, "questionPool");
+        List<JogoDoMilhao.Question> game = field(g, "questions");
+        List<Integer> prizes = field(g, "prizes");
+        verify(pool.size() == expectedSize, language + " bank size: " + pool.size());
+        verify(game.size() == 1, "Only first question should be reserved");
+        verify(prizes.size() == 10 && prizes.get(9) == 1000000,
+                "Prize ladder must end at 1,000,000");
+        Set<String> keys = new HashSet<>();
+        for (JogoDoMilhao.Question q : pool) {
+            verify(keys.add(q.text.trim().toLowerCase(java.util.Locale.ROOT)),
+                    "Duplicate question in " + language + ": " + q.text);
+            verify(q.correct >= 'A' && q.correct <= 'D', "Invalid correct key " + q.text);
+            verify(!q.text.trim().isEmpty(), "Empty question in " + language);
+            List<String> original = new ArrayList<>(Arrays.asList(answers(q)));
+            Collections.sort(original);
+            for (int i = 0; i < 30; i++) {
+                JogoDoMilhao.Question shuffled = (JogoDoMilhao.Question)
+                        call(g, "shuffleAnswers", new Class<?>[]{JogoDoMilhao.Question.class}, q);
+                verify(correctAnswer(q).equals(correctAnswer(shuffled)),
+                        "Answer moved incorrectly for: " + q.text);
+                List<String> randomized = new ArrayList<>(Arrays.asList(answers(shuffled)));
+                Collections.sort(randomized);
+                verify(original.equals(randomized),
+                        "Shuffle lost an option for: " + q.text);
+            }
+        }
+
+        Set<String> shown = new HashSet<>();
+        for (int round = 0; round < 10; round++) {
+            JogoDoMilhao.Question next;
+            if (round == 0) {
+                List<JogoDoMilhao.Question> gameQuestions = field(g, "questions");
+                next = gameQuestions.get(0);
+            } else {
+                JogoDoMilhao.Difficulty difficulty = (JogoDoMilhao.Difficulty)
+                        call(g, "difficultyForRound", new Class<?>[]{int.class}, round);
+                next = (JogoDoMilhao.Question) call(g, "selectUnusedQuestion",
+                        new Class<?>[]{JogoDoMilhao.Difficulty.class}, difficulty);
+            }
+            verify(next != null, language + " question missing at round " + round);
+            verify(shown.add(next.text), "Repeated question in single game");
+            call(g, "markQuestionAsUsed", new Class<?>[]{JogoDoMilhao.Question.class}, next);
+        }
+
+        Path history = (Path) call(g, "getQuestionHistoryFile", new Class<?>[0]);
+        verify(Files.exists(history), "Question history is not stored");
+        verify(Files.readAllLines(history, StandardCharsets.UTF_8).size() == 10,
+                "History must track all 10 questions actually shown");
+
+        Object second = screen(language);
+        call(second, "loadPrizes", new Class<?>[0]);
+        call(second, "loadQuestions", new Class<?>[0]);
+        List<JogoDoMilhao.Question> secondGame = field(second, "questions");
+        verify(!shown.contains(secondGame.get(0).text),
+                "History must prevent repeat across sessions");
+
+        // Directly test the resource classpath fallback (project directory absent).
+        String cwd = System.getProperty("user.dir");
+        try {
+            System.setProperty("user.dir", Files.createTempDirectory("jdmmissingbank").toString());
+            List<String> read = (List<String>) call(g, "readQuestionLines",
+                    new Class<?>[]{String.class}, "questions_" + language.toUpperCase() + ".txt");
+            verify(read != null && read.size() >= expectedSize,
+                    "Classpath question data unavailable from alternate work directory");
+        } finally {
+            System.setProperty("user.dir", cwd);
+        }
+
+        System.out.println(language.toUpperCase() + ": " + pool.size()
+                + " questions checked; randomized answers, ten rounds, history, fallback: OK");
+    }
+
+    private static void testHistoryCycle() throws Exception {
+        Object g = screen("pt");
+        call(g, "loadPrizes", new Class<?>[0]);
+        call(g, "loadQuestions", new Class<?>[0]);
+        List<JogoDoMilhao.Question> pool = field(g, "questionPool");
+        Path history = (Path) call(g, "getQuestionHistoryFile", new Class<?>[0]);
+        Set<String> all = new HashSet<>();
+        for (JogoDoMilhao.Question question : pool) {
+            all.add(question.text.trim().toLowerCase(java.util.Locale.ROOT));
+        }
+        Files.write(history, all, StandardCharsets.UTF_8);
+        call(g, "loadPersistentQuestionUsage", new Class<?>[0]);
+        call(g, "buildQuestionsForGame", new Class<?>[0]);
+        List<JogoDoMilhao.Question> selected = field(g, "questions");
+        verify(selected.size() == 1, "New cycle must have a first question");
+        call(g, "markQuestionAsUsed",
+                new Class<?>[]{JogoDoMilhao.Question.class}, selected.get(0));
+        verify(Files.readAllLines(history, StandardCharsets.UTF_8).size() == 1,
+                "New global history cycle should restart after all questions were seen");
+
+        // Reserve one more question to represent a shown question of the current cycle.
+        JogoDoMilhao.Question second = (JogoDoMilhao.Question) call(g, "selectUnusedQuestion",
+                new Class<?>[]{JogoDoMilhao.Difficulty.class}, JogoDoMilhao.Difficulty.MEDIUM);
+        verify(second != null, "Should find second question for current cycle");
+        call(g, "markQuestionAsUsed",
+                new Class<?>[]{JogoDoMilhao.Question.class}, second);
+        call(g, "resetPersistentQuestionHistory", new Class<?>[0]);
+        Set<String> saved = new HashSet<>(Files.readAllLines(history, StandardCharsets.UTF_8));
+        verify(saved.contains(selected.get(0).text.trim().toLowerCase(java.util.Locale.ROOT)),
+                "Cycle rollover lost previously shown question");
+        verify(saved.contains(second.text.trim().toLowerCase(java.util.Locale.ROOT)),
+                "Cycle rollover lost current round question");
+    }
+
+    public static void main(String[] args) throws Exception {
+        Path isolatedHome = Files.createTempDirectory("jogodomilhao-regression-");
+        System.setProperty("user.home", isolatedHome.toString());
+        testBank("pt", 129);
+        testBank("en", 140);
+        testHistoryCycle();
+        System.out.println("PASS: " + assertions + " headless regression assertions");
+    }
+}
