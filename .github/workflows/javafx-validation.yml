@@ -25,9 +25,11 @@ jobs:
         run: |
           mkdir -p build/ci
           find src -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 -d build/ci
-      - name: Verify legacy NetBeans Ant project with JDK 8 platform
+      - name: Verify NetBeans Ant reads its LOCAL JDK 8 property
         run: |
-          ant -f build.xml "-Dplatforms.JDK_1.8.home=$JAVA_HOME" -Dplatform.active=JDK_1.8 compile
+          mkdir -p nbproject/private
+          printf 'platforms.JDK_1.8.home=%s\n' "$JAVA_HOME" > nbproject/private/private.properties
+          ant -f build.xml compile
 
       - name: Run actual Java question logic regression checks
         run: |
@@ -98,6 +100,19 @@ jobs:
           distribution: zulu
           java-version: '8'
           java-package: jdk+fx
+
+      - name: Test the exact Windows NetBeans platform repair
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "nbproject/private" | Out-Null
+          "existing.preference=preserved" | Set-Content "nbproject/private/private.properties" -Encoding ascii
+          & "$PWD/Configurar-JDK8-NetBeans.ps1" -JdkHome "$env:JAVA_HOME"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $contents = Get-Content "nbproject/private/private.properties" -Raw
+          if ($contents -notmatch "platforms\.JDK_1\.8\.home=") { throw "JDK platform property missing" }
+          if ($contents -notmatch "existing.preference=preserved") { throw "Existing private setting was lost" }
+          $changes = git status --porcelain -- src/ nbproject/project.properties nbproject/build-impl.xml nbproject/jfx-impl.xml
+          if ($changes) { throw "Local JDK setup modified tracked source/configuration: $changes" }
 
       - name: Compile and assemble portable Windows folder
         shell: pwsh
