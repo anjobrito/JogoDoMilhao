@@ -9,7 +9,7 @@ Qual é o país mais populoso do mundo?|Índia|Estados Unidos|China|Rússia|C
 Qual é a moeda oficial do Japão?|Yen|Dólar|Euro|Peso|A
 Qual o elemento principal do ar que respiramos?|Oxigênio|Nitrogênio|Dióxido de Carbono|Hélio|B
 Qual é a capital da França?|Paris|Londres|Berlim|Madri|A
-Quem descobriu a América?|Cristóvão Colombo|Pedro Álvares Cabral|Vasco da Gama|Fernão de Magalhães|A
+Qual navegador europeu chegou ao Caribe em 1492?|Cristóvão Colombo|Pedro Álvares Cabral|Vasco da Gama|Fernão de Magalhães|A
 Qual o maior oceano do planeta?|Atlântico|Índico|Ártico|Pacífico|D
 Em que continente fica a Argentina?|África|Europa|América do Sul|Ásia|C
 Qual é o time brasileiro com mais títulos da Copa Libertadores?|Santos|Palmeiras|Grêmio|São Paulo|B
@@ -18,12 +18,12 @@ Qual a fórmula química da água?|H2O|CO2|NaCl|O2|A
 Qual é a capital da Argentina?|Buenos Aires|Montevidéu|Santiago|Lima|A
 Qual o esporte mais popular do Brasil?|Futebol|Vôlei|Basquete|Tênis|A
 Qual é a maior floresta tropical do mundo?|Floresta Amazônica|Floresta Negra|Taiga|Cerrado|A
-Qual é o maior deserto do mundo?|Sahara|Gobi|Kalahari|Atacama|A
+Qual é o maior deserto quente do mundo?|Saara|Gobi|Kalahari|Atacama|A
 Qual é o animal símbolo da Austrália?|Canguru|Leão|Elefante|Panda|A
 Qual é o planeta conhecido como "Planeta Vermelho"?|Júpiter|Marte|Vênus|Mercúrio|B
 Qual é a capital da Espanha?|Barcelona|Madri|Valência|Sevilha|B
 Quem escreveu "O Pequeno Príncipe"?|Antoine de Saint-Exupéry|Victor Hugo|Charles Dickens|Mark Twain|A
-Qual é o maior rio do mundo?|Nilo|Amazonas|Mississippi|Yangtzé|B
+Qual rio possui a maior vazão média de água do mundo?|Nilo|Amazonas|Mississippi|Yangtzé|B
 Qual é o metal mais leve?|Ouro|Alumínio|Lítio|Cobre|C
 Qual a velocidade da luz em km/s?|300.000|150.000|1.000|50.000|A
 Quem foi o responsável pela teoria da relatividade?|Isaac Newton|Albert Einstein|Galileu Galilei|Nikola Tesla|B
@@ -81,7 +81,7 @@ Qual é o nome do gás que as plantas liberam durante a fotossíntese?|Oxigênio
 Qual é o nome do maior país do mundo em área?|Rússia|Canadá|China|Estados Unidos|A
 Qual é o nome do animal mais pesado do mundo?|Baleia-azul|Elefante-africano|Tubarão-branco|Hipopótamo|A
 Qual é a capital da Índia?|Nova Délhi|Mumbai|Calcutá|Chennai|A
-Qual é o nome do inventor da internet?|Tim Berners-Lee|Bill Gates|Steve Jobs|Mark Zuckerberg|A
+Quem inventou a World Wide Web (WWW) em 1989?|Tim Berners-Lee|Bill Gates|Steve Jobs|Mark Zuckerberg|A
 Qual é o nome do planeta conhecido como "Planeta Azul"?|Terra|Netuno|Urano|Saturno|A
 Qual é o nome da maior floresta tropical do mundo?|Floresta Amazônica|Floresta do Congo|Taiga Siberiana|Floresta Negra|A
 Qual é o nome do maior rio da África?|Nilo|Congo|Zambeze|Níger|A
