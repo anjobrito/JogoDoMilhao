@@ -58,6 +58,15 @@ jobs:
           PY
           timeout 30s xvfb-run -a java -Dprism.order=sw -Dfile.encoding=UTF-8 -cp build/ci:build/test jogodomilhao.GuiSmoke
 
+      - name: Publish HUD screenshots at common television resolutions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hud-resolution-previews
+          path: build/hud-previews/*.png
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Validate question banks
         shell: bash
         run: |
