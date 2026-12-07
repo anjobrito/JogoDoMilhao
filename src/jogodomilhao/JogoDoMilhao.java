@@ -157,32 +157,60 @@ public class JogoDoMilhao extends Application {
         transitionPlayer = loadSound("transition.mp3", false);
     }
 
-    // Start screen
+    // Start screen: keep the custom background and match the reference layout.
     private void showStartScreen() {
         BorderPane root = new BorderPane();
-        root.setPadding(new Insets(40));
+        root.setPadding(Insets.EMPTY);
         applyStartScreenBackground(root);
-        Label title = new Label("💰 JOGO DO MILHÃO 💰");
-        title.setFont(Font.font("Arial Black", FontWeight.BOLD, 56));
-        title.setTextFill(Color.GOLD);
-        BorderPane.setAlignment(title, Pos.CENTER);
-        root.setTop(title);
 
-        VBox menu = new VBox(18);
+        // The logo is already part of the user's splash image. Only show a text
+        // fallback when no image was found, so it is never drawn twice.
+        if (root.getBackground() == null
+                || root.getBackground().getImages().isEmpty()) {
+            Label fallbackTitle = new Label("JOGO DO MILHÃO");
+            fallbackTitle.setFont(Font.font("Arial Black", FontWeight.BOLD, 46));
+            fallbackTitle.setTextFill(Color.GOLD);
+            BorderPane.setAlignment(fallbackTitle, Pos.CENTER);
+            root.setTop(fallbackTitle);
+        }
+
+        AnchorPane overlay = new AnchorPane();
+        root.setCenter(overlay);
+
+        Button btnStart = createMenuButton("INICIO");
+        Button btnExit = createMenuButton("SAIR");
+
+        // Two flat red buttons, centered horizontally near the bottom.
+        HBox menu = new HBox(128, btnStart, btnExit);
         menu.setAlignment(Pos.CENTER);
-        Button btnStart = createMenuButton("▶ Jogar");
-        Button btnExit = createMenuButton("❌ Sair");
-        final ComboBox<String> cmbLang = new ComboBox<>();
+        menu.setPrefSize(468, 51);
+        menu.setMinSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+        menu.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+        menu.layoutXProperty().bind(
+                overlay.widthProperty().subtract(menu.widthProperty()).divide(2).subtract(22));
+        menu.layoutYProperty().bind(overlay.heightProperty().multiply(0.806));
+
+        // Language selector stays independent of the central buttons.
+        ComboBox<String> cmbLang = new ComboBox<>();
         cmbLang.getItems().addAll("Português 🇧🇷", "English 🇺🇸");
-        cmbLang.setValue("en".equals(chosenLanguage) ? "English 🇺🇸" : "Português 🇧🇷");
-        cmbLang.setPrefWidth(260);
+        cmbLang.setPromptText("language");
+        if ("en".equals(chosenLanguage)) {
+            cmbLang.setValue("English 🇺🇸");
+        }
+        cmbLang.setPrefSize(232, 24);
+        cmbLang.setMinSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+        cmbLang.setStyle("-fx-background-color: white; -fx-background-radius: 0;"
+                + " -fx-border-color: transparent; -fx-border-width: 0;"
+                + " -fx-background-insets: 0; -fx-focus-color: transparent;"
+                + " -fx-faint-focus-color: transparent; -fx-font-family: Arial;"
+                + " -fx-font-size: 12px; -fx-font-style: italic;");
+        AnchorPane.setRightAnchor(cmbLang, 40.0);
+        AnchorPane.setBottomAnchor(cmbLang, 44.0);
+
         cmbLang.setOnAction(e -> {
+            if (cmbLang.getValue() == null) return;
             playClick();
-            if (cmbLang.getValue().startsWith("English")) {
-                chosenLanguage = "en";
-            } else {
-                chosenLanguage = "pt";
-            }
+            chosenLanguage = cmbLang.getValue().startsWith("English") ? "en" : "pt";
         });
 
         btnStart.setOnAction(e -> {
@@ -200,8 +228,7 @@ public class JogoDoMilhao extends Application {
             primaryStage.close();
         });
 
-        menu.getChildren().addAll(btnStart, btnExit,cmbLang);
-        root.setCenter(menu);
+        overlay.getChildren().addAll(menu, cmbLang);
         startScene = new Scene(root, 1100, 700);
         primaryStage.setScene(startScene);
         primaryStage.setTitle("Jogo do Milhão");
@@ -281,12 +308,21 @@ public class JogoDoMilhao extends Application {
 
     private Button createMenuButton(String text) {
         Button b = new Button(text);
-        b.setFont(Font.font("Arial Black", FontWeight.BOLD, 30));
+        b.setFont(Font.font("Arial", FontWeight.BOLD, 12));
         b.setTextFill(Color.WHITE);
-        b.setPrefWidth(300);
-        b.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
-        b.setOnMouseEntered(e -> b.setStyle("-fx-background-color: #f44336; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"));
-        b.setOnMouseExited(e -> b.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"));
+        b.setPrefSize(170, 51);
+        b.setMinSize(170, 51);
+        b.setMaxSize(170, 51);
+        String flatButton = "-fx-background-color: #ef1c25;"
+                + " -fx-background-radius: 0; -fx-border-color: transparent;"
+                + " -fx-border-width: 0; -fx-background-insets: 0;"
+                + " -fx-border-insets: 0; -fx-focus-color: transparent;"
+                + " -fx-faint-focus-color: transparent; -fx-font-style: italic;"
+                + " -fx-padding: 0; -fx-cursor: hand;";
+        String hoverButton = flatButton.replace("#ef1c25", "#fa3941");
+        b.setStyle(flatButton);
+        b.setOnMouseEntered(e -> b.setStyle(hoverButton));
+        b.setOnMouseExited(e -> b.setStyle(flatButton));
         return b;
     }
 
