@@ -75,6 +75,8 @@ public class JogoDoMilhao extends Application {
     private Scene startScene;
     private MediaPlayer introPlayer, clickPlayer, terrorPlayer, errorPlayer, correctPlayer, areYouSurePlayer, transitionPlayer;
     private String chosenLanguage = "pt";
+    // Keep the active session reachable for lifecycle management and testing.
+    private GameScreen activeGame;
 
     @Override
     public void start(Stage stage) {
@@ -398,8 +400,8 @@ public class JogoDoMilhao extends Application {
     }
 
     private void showGameScreen(String language) {
-        GameScreen game = new GameScreen(language);
-        game.start(primaryStage, this::showStartScreen);
+        activeGame = new GameScreen(language);
+        activeGame.start(primaryStage, this::showStartScreen);
     }
 
     // -------------------- GameScreen --------------------
