@@ -77,6 +77,20 @@ public final class RegressionChecks {
         List<JogoDoMilhao.Question> game = field(g, "questions");
         List<Integer> prizes = field(g, "prizes");
         verify(pool.size() == expectedSize, language + " bank size: " + pool.size());
+        // Guard the newly expanded four-level bank against accidental deletion
+        // or future reclassification that breaks prize progression.
+        int easy = 0, medium = 0, hard = 0, expert = 0;
+        for (JogoDoMilhao.Question q : pool) {
+            if (q.difficulty == JogoDoMilhao.Difficulty.EASY) easy++;
+            else if (q.difficulty == JogoDoMilhao.Difficulty.MEDIUM) medium++;
+            else if (q.difficulty == JogoDoMilhao.Difficulty.HARD) hard++;
+            else if (q.difficulty == JogoDoMilhao.Difficulty.EXPERT) expert++;
+        }
+        verify(easy == 24, language + " EASY tier count: " + easy);
+        verify(medium == ("pt".equals(language) ? 105 : 116),
+                language + " MEDIUM tier count: " + medium);
+        verify(hard == 21, language + " HARD tier count: " + hard);
+        verify(expert == 15, language + " EXPERT tier count: " + expert);
         verify(game.size() == 1, "Only first question should be reserved");
         verify(prizes.size() == 10 && prizes.get(9) == 1000000,
                 "Prize ladder must end at 1,000,000");
@@ -150,6 +164,50 @@ public final class RegressionChecks {
 
         System.out.println(language.toUpperCase() + ": " + pool.size()
                 + " questions checked; randomized answers, ten rounds, history, fallback: OK");
+    }
+
+    private static void testNewCultureQuestions(String language) throws Exception {
+        Object g = screen(language);
+        call(g, "loadPrizes", new Class<?>[0]);
+        call(g, "loadQuestions", new Class<?>[0]);
+        List<JogoDoMilhao.Question> pool = field(g, "questionPool");
+        // Samples from all three new themes, including both Forrest Gump
+        // questions and a high-difficulty film question.
+        String[][] samples = "pt".equals(language)
+                ? new String[][] {
+                    {"No filme Forrest Gump, como a inteligência de Forrest", "Com QI abaixo da média", "EASY"},
+                    {"No filme Forrest Gump, em qual esporte Forrest", "Tênis de mesa", "HARD"},
+                    {"Qual personagem da Turma da Mônica costuma trocar", "Cebolinha", "EASY"},
+                    {"Qual cachorro azul estrelou as primeiras", "Bidu", "HARD"},
+                    {"Qual piloto brasileiro conquistou três títulos", "Ayrton Senna", "EASY"},
+                    {"Qual escritora brasileira publicou Quarto de Despejo", "Carolina Maria de Jesus", "EXPERT"},
+                    {"No filme Blade Runner (1982)", "Tyrell Corporation", "EXPERT"}
+                }
+                : new String[][] {
+                    {"In Forrest Gump, how is Forrest's intelligence", "As having a below-average IQ", "EASY"},
+                    {"In Forrest Gump, which sport does Forrest", "Table tennis", "HARD"},
+                    {"Which character from Brazil's Monica's Gang", "Cebolinha", "EASY"},
+                    {"Which blue dog starred in Mauricio de Sousa", "Bidu", "HARD"},
+                    {"Which Brazilian driver won three Formula One", "Ayrton Senna", "EASY"},
+                    {"Which Brazilian writer published Child of the Dark", "Carolina Maria de Jesus", "EXPERT"},
+                    {"In Blade Runner (1982)", "Tyrell Corporation", "EXPERT"}
+                };
+        for (String[] sample : samples) {
+            JogoDoMilhao.Question found = null;
+            for (JogoDoMilhao.Question q : pool) {
+                if (q.text.startsWith(sample[0])) {
+                    found = q;
+                    break;
+                }
+            }
+            verify(found != null, "Missing new question: " + sample[0]);
+            verify(correctAnswer(found).equals(sample[1]),
+                    "Wrong answer key for new question: " + sample[0]);
+            verify(found.difficulty.name().equals(sample[2]),
+                    "Incorrect difficulty for new question: " + sample[0]);
+        }
+        System.out.println("PASS: " + language.toUpperCase()
+                + " new Brazilian culture, personalities and film question samples");
     }
 
     private static void testHistoryCycle() throws Exception {
@@ -254,8 +312,10 @@ public final class RegressionChecks {
     public static void main(String[] args) throws Exception {
         Path isolatedHome = Files.createTempDirectory("jogodomilhao-regression-");
         System.setProperty("user.home", isolatedHome.toString());
-        testBank("pt", 129);
-        testBank("en", 140);
+        testBank("pt", 165);
+        testNewCultureQuestions("pt");
+        testBank("en", 176);
+        testNewCultureQuestions("en");
         testHistoryCycle();
         testTierExhaustion("pt");
         testTierExhaustion("en");
