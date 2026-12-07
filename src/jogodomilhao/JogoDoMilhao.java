@@ -842,15 +842,10 @@ public class JogoDoMilhao extends Application {
         }
 
         private Difficulty difficultyForRound(int round) {
-            if (round <= 2) {
-                return Difficulty.EASY;
-            }
-            if (round <= 6) {
-                return Difficulty.MEDIUM;
-            }
-            if (round <= 8) {
-                return Difficulty.HARD;
-            }
+            // Ten rounds: 1-3 EASY, 4-6 MEDIUM, 7-9 HARD, 10 EXPERT.
+            if (round <= 2) return Difficulty.EASY;
+            if (round <= 5) return Difficulty.MEDIUM;
+            if (round <= 8) return Difficulty.HARD;
             return Difficulty.EXPERT;
         }
 
@@ -861,39 +856,42 @@ public class JogoDoMilhao extends Application {
             applyPersistentQuestionUsage();
 
             Question first = selectUnusedQuestion(difficultyForRound(0));
-            if (first != null) {
-                questions.add(first);
-            }
+            if (first != null) questions.add(first);
         }
 
         private Question selectUnusedQuestion(Difficulty difficulty) {
-            /*
-             * Repetition policy:
-             * 1) Prefer an unseen question from the requested difficulty.
-             * 2) If that difficulty is exhausted, use an unseen question from the
-             *    nearest difficulty instead of repeating one already shown.
-             * 3) Only when the ENTIRE language bank has been shown do we start a
-             *    new global cycle.
-             */
+            // Do not allow an EXPERT question to appear in the EASY rounds.
+            // History is cycled *within* the requested difficulty when depleted.
+            // Current-game reservations always win over any recycle operation.
             List<Question> candidates = findUnusedCandidates(difficulty);
-
-            if (candidates.isEmpty()) {
-                candidates = findUnusedCandidatesFromNearestDifficulty(difficulty);
-            }
-
-            if (candidates.isEmpty() && !hasAnyUnseenQuestion() && hasUnreservedQuestion()) {
+            if (candidates.isEmpty() && !hasAnyUnseenQuestion()) {
+                // Entire language bank seen: begin a new history cycle, but
+                // keep the current game's previously displayed questions.
                 resetPersistentQuestionHistory();
                 candidates = findUnusedCandidates(difficulty);
-
-                if (candidates.isEmpty()) {
-                    candidates = findUnusedCandidatesFromNearestDifficulty(difficulty);
-                }
             }
-
             if (candidates.isEmpty()) {
+                // This category alone may be exhausted before the others.
+                // Recycle only this level, preserving the other levels' history.
+                boolean cleared = false;
+                for (Question q : questionPool) {
+                    String key = questionKey(q);
+                    if (q.difficulty == difficulty
+                            && !sessionReservedQuestionKeys.contains(key)) {
+                        cleared |= persistentUsedQuestionKeys.remove(key);
+                    }
+                }
+                if (cleared) {
+                    applyPersistentQuestionUsage();
+                    savePersistentQuestionUsage();
+                }
+                candidates = findUnusedCandidates(difficulty);
+            }
+            if (candidates.isEmpty()) {
+                // All questions of this tier were already used in this game;
+                // never serve a harder question just to fill the round.
                 return null;
             }
-
             Question selected = candidates.get(random.nextInt(candidates.size()));
             sessionReservedQuestionKeys.add(questionKey(selected));
             return shuffleAnswers(selected);
@@ -912,37 +910,6 @@ public class JogoDoMilhao extends Application {
             }
 
             return candidates;
-        }
-
-        private List<Question> findUnusedCandidatesFromNearestDifficulty(Difficulty requested) {
-            Difficulty[] order;
-
-            switch (requested) {
-                case EASY:
-                    order = new Difficulty[]{Difficulty.MEDIUM, Difficulty.HARD, Difficulty.EXPERT};
-                    break;
-                case MEDIUM:
-                    order = new Difficulty[]{Difficulty.EASY, Difficulty.HARD, Difficulty.EXPERT};
-                    break;
-                case HARD:
-                    order = new Difficulty[]{Difficulty.MEDIUM, Difficulty.EXPERT, Difficulty.EASY};
-                    break;
-                case EXPERT:
-                    order = new Difficulty[]{Difficulty.HARD, Difficulty.MEDIUM, Difficulty.EASY};
-                    break;
-                default:
-                    order = new Difficulty[]{Difficulty.EASY, Difficulty.MEDIUM, Difficulty.HARD, Difficulty.EXPERT};
-                    break;
-            }
-
-            for (Difficulty candidateDifficulty : order) {
-                List<Question> candidates = findUnusedCandidates(candidateDifficulty);
-                if (!candidates.isEmpty()) {
-                    return candidates;
-                }
-            }
-
-            return new ArrayList<>();
         }
 
         private boolean hasAnyUnseenQuestion() {
