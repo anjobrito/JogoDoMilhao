@@ -179,12 +179,29 @@ public final class RegressionChecks {
                 "Cycle rollover lost current round question");
     }
 
+    private static void testSoundResolution() throws Exception {
+        JogoDoMilhao app = new JogoDoMilhao();
+        Method method = JogoDoMilhao.class.getDeclaredMethod("locateSound", String.class);
+        method.setAccessible(true);
+        for (String name : new String[]{
+                "intro.mp3", "areyousure.mp3", "correct.mp3",
+                "error.mp3", "terror.mp3", "transition.mp3"}) {
+            String located = (String) method.invoke(app, name);
+            String expected = Paths.get(System.getProperty("user.dir"),
+                    "sounds", name).toAbsolutePath().toUri().toString();
+            verify(expected.equals(located),
+                    "Custom local sound must take precedence: " + name);
+        }
+        System.out.println("PASS: Original six local sound files take precedence.");
+    }
+
     public static void main(String[] args) throws Exception {
         Path isolatedHome = Files.createTempDirectory("jogodomilhao-regression-");
         System.setProperty("user.home", isolatedHome.toString());
         testBank("pt", 129);
         testBank("en", 140);
         testHistoryCycle();
+        testSoundResolution();
         System.out.println("PASS: " + assertions + " headless regression assertions");
     }
 }
