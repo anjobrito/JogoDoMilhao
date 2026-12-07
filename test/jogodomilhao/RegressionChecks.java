@@ -113,6 +113,13 @@ public final class RegressionChecks {
                         new Class<?>[]{JogoDoMilhao.Difficulty.class}, difficulty);
             }
             verify(next != null, language + " question missing at round " + round);
+            JogoDoMilhao.Difficulty expected = round < 3 ? JogoDoMilhao.Difficulty.EASY
+                    : round < 6 ? JogoDoMilhao.Difficulty.MEDIUM
+                    : round < 9 ? JogoDoMilhao.Difficulty.HARD
+                    : JogoDoMilhao.Difficulty.EXPERT;
+            verify(next.difficulty == expected,
+                    "Difficulty regression at round " + (round + 1)
+                    + " in " + language + ": expected " + expected + ", got " + next.difficulty);
             verify(shown.add(next.text), "Repeated question in single game");
             call(g, "markQuestionAsUsed", new Class<?>[]{JogoDoMilhao.Question.class}, next);
         }
@@ -179,6 +186,55 @@ public final class RegressionChecks {
                 "Cycle rollover lost current round question");
     }
 
+    private static void testTierExhaustion(String language) throws Exception {
+        Object game = screen(language);
+        call(game, "loadPrizes", new Class<?>[0]);
+        call(game, "loadQuestions", new Class<?>[0]);
+        List<JogoDoMilhao.Question> pool = field(game, "questionPool");
+        Set<String> used = field(game, "persistentUsedQuestionKeys");
+        Set<String> reserved = field(game, "sessionReservedQuestionKeys");
+
+        // Simulate several sessions that used every EASY question, while
+        // MEDIUM/HARD/EXPERT questions are still unseen.
+        used.clear();
+        int easyCount = 0;
+        for (JogoDoMilhao.Question question : pool) {
+            if (question.difficulty == JogoDoMilhao.Difficulty.EASY) {
+                used.add(question.text.trim().toLowerCase(java.util.Locale.ROOT));
+                easyCount++;
+            }
+        }
+        verify(easyCount >= 5, "Missing EASY bank in " + language);
+        call(game, "savePersistentQuestionUsage", new Class<?>[0]);
+
+        JogoDoMilhao.Question first = (JogoDoMilhao.Question) call(
+                game, "selectUnusedQuestion",
+                new Class<?>[]{JogoDoMilhao.Difficulty.class},
+                JogoDoMilhao.Difficulty.EASY);
+        verify(first != null && first.difficulty == JogoDoMilhao.Difficulty.EASY,
+                "An exhausted easy bucket must never serve a harder question");
+        verify(!reserved.isEmpty(), "Current-game reservations lost after tier recycle");
+
+        // Even after skipping, the replacement must be EASY and unique.
+        JogoDoMilhao.Question second = (JogoDoMilhao.Question) call(
+                game, "selectUnusedQuestion",
+                new Class<?>[]{JogoDoMilhao.Difficulty.class},
+                JogoDoMilhao.Difficulty.EASY);
+        verify(second != null && second.difficulty == JogoDoMilhao.Difficulty.EASY,
+                "Skipped EASY question must stay in its tier");
+        verify(!first.text.equals(second.text), "Tier recycle repeated in current game");
+
+        Object freshSession = screen(language);
+        call(freshSession, "loadPrizes", new Class<?>[0]);
+        call(freshSession, "loadQuestions", new Class<?>[0]);
+        List<JogoDoMilhao.Question> freshQuestions = field(freshSession, "questions");
+        verify(freshQuestions.size() == 1
+                        && freshQuestions.get(0).difficulty == JogoDoMilhao.Difficulty.EASY,
+                "Restart should open with a genuinely EASY question");
+        System.out.println("PASS: " + language.toUpperCase()
+                + " difficulty tier recovery and no cross-tier fallback");
+    }
+
     private static void testSoundResolution() throws Exception {
         JogoDoMilhao app = new JogoDoMilhao();
         Method method = JogoDoMilhao.class.getDeclaredMethod("locateSound", String.class);
@@ -201,6 +257,8 @@ public final class RegressionChecks {
         testBank("pt", 129);
         testBank("en", 140);
         testHistoryCycle();
+        testTierExhaustion("pt");
+        testTierExhaustion("en");
         testSoundResolution();
         System.out.println("PASS: " + assertions + " headless regression assertions");
     }
