@@ -174,7 +174,9 @@ public class JogoDoMilhao extends Application {
             root.setTop(fallbackTitle);
         }
 
-        AnchorPane overlay = new AnchorPane();
+        // Pane honors explicit responsive position bindings (AnchorPane would
+        // relocate managed children and reject writes to bound layoutX/Y).
+        Pane overlay = new Pane();
         root.setCenter(overlay);
 
         Button btnStart = createMenuButton("INICIO");
@@ -204,8 +206,10 @@ public class JogoDoMilhao extends Application {
                 + " -fx-background-insets: 0; -fx-focus-color: transparent;"
                 + " -fx-faint-focus-color: transparent; -fx-font-family: Arial;"
                 + " -fx-font-size: 12px; -fx-font-style: italic;");
-        AnchorPane.setRightAnchor(cmbLang, 40.0);
-        AnchorPane.setBottomAnchor(cmbLang, 44.0);
+        cmbLang.layoutXProperty().bind(
+                overlay.widthProperty().subtract(272.0));
+        cmbLang.layoutYProperty().bind(
+                overlay.heightProperty().subtract(68.0));
 
         cmbLang.setOnAction(e -> {
             if (cmbLang.getValue() == null) return;
