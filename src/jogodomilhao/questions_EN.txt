@@ -11,7 +11,7 @@ What language has the most native speakers worldwide?|Mandarin Chinese|English|S
 What is the tallest mountain in the world?|Mount Everest|K2|Kangchenjunga|Lhotse|A
 What is the currency of Japan?|Yen|Dollar|Euro|Peso|A
 Who discovered penicillin?|Alexander Fleming|Louis Pasteur|Marie Curie|Isaac Newton|A
-What is the longest river in the world?|Nile|Amazon|Yangtze|Mississippi|B
+Which river has the greatest average water discharge in the world?|Nile|Amazon|Yangtze|Mississippi|B
 What is the main ingredient in sushi?|Rice|Fish|Seaweed|Soy Sauce|A
 Who painted the ceiling of the Sistine Chapel?|Michelangelo|Leonardo da Vinci|Raphael|Donatello|A
 Which animal is known as the "King of the Jungle"?|Lion|Tiger|Elephant|Cheetah|A
@@ -37,8 +37,8 @@ What is the boiling point of water in Celsius?|100|0|212|50|A
 Which planet is closest to the Sun?|Mercury|Venus|Earth|Mars|A
 What is the main ingredient of guacamole?|Avocado|Tomato|Onion|Pepper|A
 Who is known as the "Father of Modern Physics"?|Albert Einstein|Isaac Newton|Galileo Galilei|Nikola Tesla|A
-Which country has the most population?|China|India|USA|Indonesia|A
-What is the largest desert in the world?|Sahara|Gobi|Kalahari|Arabian|A
+Which country is the most populous in the world?|China|India|USA|Indonesia|B
+What is the largest hot desert in the world?|Sahara|Gobi|Kalahari|Arabian|A
 What is the symbol for gold on the periodic table?|Au|Ag|Gd|Ga|A
 Who painted "Starry Night"?|Vincent Van Gogh|Claude Monet|Pablo Picasso|Salvador Dalí|A
 Which organ pumps blood through the body?|Heart|Lungs|Kidneys|Liver|A
@@ -56,11 +56,11 @@ Who is the author of "The Hobbit"?|J.R.R. Tolkien|C.S. Lewis|George R.R. Martin|
 What is the largest planet in our solar system?|Jupiter|Saturn|Neptune|Earth|A
 What is the fastest land animal?|Cheetah|Lion|Tiger|Leopard|A
 What is the main gas responsible for global warming?|Carbon dioxide|Oxygen|Methane|Nitrogen|A
-Who discovered America?|Christopher Columbus|Vasco da Gama|Ferdinand Magellan|Leif Erikson|A
+Which European navigator reached the Caribbean in 1492?|Christopher Columbus|Vasco da Gama|Ferdinand Magellan|Leif Erikson|A
 Which country is known for the Great Wall?|China|Japan|India|Mongolia|A
 What is the freezing point of water in Fahrenheit?|32|0|100|212|A
 Who was the first woman to fly solo across the Atlantic Ocean?|Amelia Earhart|Marie Curie|Harriet Quimby|Bessie Coleman|A
-Which planet has rings?|Saturn|Jupiter|Mars|Venus|A
+Which planet is especially known for its prominent ring system?|Saturn|Jupiter|Mars|Venus|A
 What is the name of the longest river in South America?|Amazon|Nile|Yangtze|Mississippi|A
 Which country hosts the annual Oktoberfest festival?|Germany|Austria|Switzerland|Netherlands|A
 What is the hardest rock?|Diamond|Granite|Marble|Quartz|A
@@ -102,3 +102,40 @@ What is the name of the giant robot in "Pacific Rim"?|Gipsy Danger|Cherno Alpha|
 Who is the female lead in "Titanic"?|Rose|Jack|Cal|Molly|A
 Which movie features a magical school called Hogwarts?|Harry Potter|Percy Jackson|Twilight|The Chronicles of Narnia|A
 Who is the protagonist in "Black Panther"?|T'Challa|Killmonger|Shuri|Nakia|A
+# --- Difficulty bank (format: LEVEL|QUESTION|A|B|C|D|CORRECT) ---
+EASY|How many sides does a triangle have?|3|4|5|6|A
+EASY|Which planet do humans live on?|Mars|Earth|Venus|Jupiter|B
+EASY|How many minutes are in one hour?|30|45|60|90|C
+EASY|Which of these animals is a mammal?|Shark|Dolphin|Sardine|Octopus|B
+EASY|What is 9 x 7?|54|56|63|72|C
+EASY|On which continent is Brazil located?|Europe|South America|Africa|Asia|B
+EASY|Which instrument measures temperature?|Barometer|Thermometer|Hygrometer|Altimeter|B
+EASY|What color is produced by mixing blue and yellow?|Green|Purple|Orange|Brown|A
+EASY|Which of these is a physical state of water?|Solar plasma|Solid|Metal|Vacuum|B
+EASY|Who wrote the Harry Potter series?|J.K. Rowling|Agatha Christie|Virginia Woolf|Jane Austen|A
+EASY|What is Earth's natural satellite?|Moon|Sun|Mars|Venus|A
+EASY|Which Roman numeral represents ten?|V|X|L|C|B
+HARD|Which 1494 treaty divided newly explored lands between Portugal and Spain?|Treaty of Utrecht|Treaty of Tordesillas|Treaty of Madrid|Treaty of Versailles|B
+HARD|Which physicist formulated the equations that unified electricity and magnetism in the 19th century?|James Clerk Maxwell|Michael Faraday|Niels Bohr|Erwin Schrödinger|A
+HARD|Which element has atomic number 74?|Tungsten|Titanium|Tantalum|Tellurium|A
+HARD|Which civilization built Machu Picchu?|Aztec|Maya|Inca|Olmec|C
+HARD|Which philosopher wrote Critique of Pure Reason?|Immanuel Kant|David Hume|René Descartes|Baruch Spinoza|A
+HARD|Which scientist formulated the three laws of planetary motion?|Johannes Kepler|Tycho Brahe|Edwin Hubble|Blaise Pascal|A
+HARD|Which strait separates Asia from North America?|Gibraltar|Bering|Bosporus|Magellan|B
+HARD|Which composer wrote the Ninth Symphony featuring the Ode to Joy theme?|Mozart|Bach|Beethoven|Haydn|C
+HARD|Which African country was historically known as Abyssinia?|Ethiopia|Eritrea|Sudan|Somalia|A
+HARD|Which organelle is primarily responsible for ATP production during aerobic respiration?|Ribosome|Lysosome|Mitochondrion|Golgi apparatus|C
+HARD|Which Orwell novel depicts a farm governed by animals after a revolution?|1984|Animal Farm|Down and Out in Paris and London|Burmese Days|B
+HARD|Which scientist discovered the neutron in 1932?|James Chadwick|Ernest Rutherford|J.J. Thomson|Enrico Fermi|A
+EXPERT|Which quantum-mechanical principle states that position and momentum cannot both be known with arbitrary precision?|Pauli exclusion principle|Heisenberg uncertainty principle|Huygens principle|Archimedes principle|B
+EXPERT|Which mathematician proved Fermat's Last Theorem in 1994?|Andrew Wiles|John Nash|Grigori Perelman|Terence Tao|A
+EXPERT|Which Byzantine emperor commissioned the Corpus Juris Civilis?|Justinian I|Constantine XI|Theodosius I|Heraclius|A
+EXPERT|Which moon of Saturn has a dense nitrogen-rich atmosphere?|Enceladus|Mimas|Titan|Iapetus|C
+EXPERT|In linguistics, what is the smallest unit of sound that can distinguish meaning?|Morpheme|Phoneme|Grapheme|Lexeme|B
+EXPERT|Which Dutch painter created The Night Watch?|Rembrandt|Vermeer|Frans Hals|Rubens|A
+EXPERT|Which Chinese dynasty ruled during Zheng He's major maritime expeditions?|Tang|Song|Ming|Qing|C
+EXPERT|What is the mass threshold above which a white dwarf cannot remain stable called?|Roche limit|Chandrasekhar limit|Eddington limit|Schwarzschild radius|B
+EXPERT|Which Argentine writer authored the short-story collection Ficciones?|Jorge Luis Borges|Julio Cortázar|Adolfo Bioy Casares|Ernesto Sabato|A
+EXPERT|Which thermodynamic process occurs without heat exchange with the surroundings?|Isothermal|Isobaric|Adiabatic|Isochoric|C
+EXPERT|Which 1815 battle marked Napoleon Bonaparte's final defeat?|Austerlitz|Trafalgar|Waterloo|Leipzig|C
+EXPERT|Which scientist introduced entropy in his formulation of the second law of thermodynamics?|Rudolf Clausius|Max Planck|Ludwig Boltzmann|Sadi Carnot|A
