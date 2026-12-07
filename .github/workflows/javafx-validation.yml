@@ -46,6 +46,14 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y xvfb
           fi
+          # Simulate a user-modified, uncommitted local PNG while the classpath
+          # still contains the default JPG, to guard against visual regressions.
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          Path('src/jogodomilhao/images/show_do_milhao_start.png').write_bytes(
+              base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAIAAADZSiLoAAAAF0lEQVR4nGM0TpvJwMDAwMDAxAADCBYAIYoBOFs1ScUAAAAASUVORK5CYII='))
+          PY
           timeout 30s xvfb-run -a java -Dprism.order=sw -Dfile.encoding=UTF-8 -cp build/ci:build/test jogodomilhao.GuiSmoke
 
       - name: Validate question banks
