@@ -212,10 +212,16 @@ public final class VictoryScreen {
         // Scale the actual preferred size, not the full monitor height.
         // This keeps the whole scene (including both actions) visible on
         // 800x600, 720p, 4:3, 1080p and 4K televisions.
-        double contentHeight = Math.max(1, card.prefHeight(780));
-        double widthScale = (Math.max(400, width) - 38) / 780.0;
-        double heightScale = (Math.max(300, height) - 32) / contentHeight;
-        double factor = Math.max(0.38, Math.min(1.65,
+        // VBox.prefHeight() may underestimate the final CSS/layout size
+        // of wrapped labels and buttons. Use the *actual* layout bounds
+        // whenever available, with breathing room for window decorations.
+        double contentHeight = Math.max(card.prefHeight(780),
+                card.getLayoutBounds().getHeight());
+        double contentWidth = Math.max(780, card.getLayoutBounds().getWidth());
+        double widthScale = (Math.max(400, width) - 60) / contentWidth;
+        double heightScale = (Math.max(300, height) - 65)
+                / Math.max(1, contentHeight * 1.04);
+        double factor = Math.max(0.35, Math.min(1.65,
                 Math.min(widthScale, heightScale)));
         card.setScaleX(factor);
         card.setScaleY(factor);
