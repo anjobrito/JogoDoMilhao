@@ -126,6 +126,10 @@ public final class VictoryScreen {
         root.getChildren().add(particles);
 
         Scene scene = new Scene(root, 1100, 700);
+        // Refine the fit once JavaFX has measured wrapped text and the ingot;
+        // the layout dimensions are unaffected by the scale transform.
+        card.layoutBoundsProperty().addListener((obs, before, after) ->
+                resize(card, bullion, background, scene.getWidth(), scene.getHeight()));
         final List<Confetti> confetti = new ArrayList<>();
         final Random random = new Random(32179);
         final Color[] colors = {
