@@ -199,17 +199,33 @@ public class JogoDoMilhao extends Application {
         if ("en".equals(chosenLanguage)) {
             cmbLang.setValue("English 🇺🇸");
         }
-        cmbLang.setPrefSize(232, 24);
+        cmbLang.setPrefSize(232, 32);
         cmbLang.setMinSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
-        cmbLang.setStyle("-fx-background-color: white; -fx-background-radius: 0;"
-                + " -fx-border-color: transparent; -fx-border-width: 0;"
-                + " -fx-background-insets: 0; -fx-focus-color: transparent;"
-                + " -fx-faint-focus-color: transparent; -fx-font-family: Arial;"
-                + " -fx-font-size: 12px; -fx-font-style: italic;");
+        // Blue steel and a muted gold bezel to echo the original logo.
+        cmbLang.setStyle("-fx-background-color: "
+                + "linear-gradient(to bottom, #3b5288 0%, #182e63 30%, #071536 100%);"
+                + " -fx-background-radius: 7; -fx-background-insets: 0;"
+                + " -fx-border-color: #c2943a; -fx-border-width: 1.5;"
+                + " -fx-border-radius: 7; -fx-border-insets: 0;"
+                + " -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"
+                + " -fx-mark-color: #f9d66d; -fx-cursor: hand;"
+                + " -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 8, 0.25, 0, 3);");
+        ListCell<String> selectedLanguage = new ListCell<String>() {
+            @Override
+            protected void updateItem(String value, boolean empty) {
+                super.updateItem(value, empty);
+                setText(empty || value == null ? "IDIOMA / LANGUAGE" : value);
+            }
+        };
+        selectedLanguage.setStyle("-fx-background-color: transparent;"
+                + " -fx-text-fill: #ffe4a3; -fx-font-family: 'Arial Black';"
+                + " -fx-font-size: 12px; -fx-font-weight: bold;"
+                + " -fx-padding: 0 4 0 9;");
+        cmbLang.setButtonCell(selectedLanguage);
         cmbLang.layoutXProperty().bind(
                 overlay.widthProperty().subtract(272.0));
         cmbLang.layoutYProperty().bind(
-                overlay.heightProperty().subtract(68.0));
+                overlay.heightProperty().subtract(76.0));
 
         cmbLang.setOnAction(e -> {
             if (cmbLang.getValue() == null) return;
@@ -312,22 +328,62 @@ public class JogoDoMilhao extends Application {
 
     private Button createMenuButton(String text) {
         Button b = new Button(text);
-        b.setFont(Font.font("Arial", FontWeight.BOLD, 12));
-        b.setTextFill(Color.WHITE);
+        b.setFont(Font.font("Arial Black", FontWeight.BOLD, 18));
+        b.setTextFill(Color.web("#19294c"));
         b.setPrefSize(170, 51);
         b.setMinSize(170, 51);
         b.setMaxSize(170, 51);
-        String flatButton = "-fx-background-color: #ef1c25;"
-                + " -fx-background-radius: 0; -fx-border-color: transparent;"
-                + " -fx-border-width: 0; -fx-background-insets: 0;"
-                + " -fx-border-insets: 0; -fx-focus-color: transparent;"
-                + " -fx-faint-focus-color: transparent; -fx-font-style: italic;"
-                + " -fx-padding: 0; -fx-cursor: hand;";
-        String hoverButton = flatButton.replace("#ef1c25", "#fa3941");
-        b.setStyle(flatButton);
-        b.setOnMouseEntered(e -> b.setStyle(hoverButton));
-        b.setOnMouseExited(e -> b.setStyle(flatButton));
+
+        String normal = metallicMenuButtonStyle(false, false);
+        String hovered = metallicMenuButtonStyle(true, false);
+        String pressed = metallicMenuButtonStyle(false, true);
+        b.setStyle(normal);
+
+        // Small physical movement enhances the metal/plaque effect without
+        // affecting the menu layout or the existing click handlers.
+        b.setOnMouseEntered(e -> {
+            b.setStyle(hovered);
+            b.setTranslateY(-2);
+        });
+        b.setOnMouseExited(e -> {
+            b.setStyle(normal);
+            b.setTranslateY(0);
+        });
+        b.setOnMousePressed(e -> {
+            b.setStyle(pressed);
+            b.setTranslateY(1);
+        });
+        b.setOnMouseReleased(e -> {
+            b.setStyle(b.isHover() ? hovered : normal);
+            b.setTranslateY(b.isHover() ? -2 : 0);
+        });
         return b;
+    }
+
+    // The two gradients create a bronze metal rim and a polished gold face.
+    // Keep this styling exclusive to the welcome screen buttons.
+    private String metallicMenuButtonStyle(boolean hover, boolean pressed) {
+        String face = pressed
+                ? "linear-gradient(to bottom, #9b6516 0%, #c28b20 30%, #a66a0b 72%, #76420b 100%)"
+                : hover
+                ? "linear-gradient(to bottom, #fff9d3 0%, #fff0a1 14%, #ffe063 35%, #f3b92b 68%, #c88112 100%)"
+                : "linear-gradient(to bottom, #fff2b5 0%, #ffe088 13%, #f9ca4b 32%, #d99b20 66%, #ad6a11 100%)";
+        String shadow = pressed
+                ? "dropshadow(gaussian, rgba(0,0,0,0.40), 5, 0.25, 0, 1)"
+                : hover
+                ? "dropshadow(gaussian, rgba(245,187,54,0.65), 13, 0.32, 0, 2)"
+                : "dropshadow(gaussian, rgba(0,0,0,0.58), 12, 0.28, 0, 5)";
+        return "-fx-background-color: "
+                + "linear-gradient(to bottom, #3c270f 0%, #af7930 32%, #5c330c 100%), "
+                + face + ";"
+                + " -fx-background-insets: 0, 2; -fx-background-radius: 10, 8;"
+                + " -fx-border-color: #48270c; -fx-border-width: 1;"
+                + " -fx-border-radius: 10; -fx-border-insets: 0;"
+                + " -fx-font-family: 'Arial Black'; -fx-font-weight: bold;"
+                + " -fx-font-size: 18px; -fx-text-fill: #19294c;"
+                + " -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"
+                + " -fx-padding: 0; -fx-cursor: hand;"
+                + " -fx-effect: " + shadow + ";";
     }
 
     private void playClick() {
