@@ -149,12 +149,47 @@ jobs:
             '@echo off',
             'setlocal',
             'cd /d "%~dp0"',
-            '"%~dp0runtime\bin\java.exe" -Dfile.encoding=UTF-8 -cp "%~dp0JogoDoMilhao.jar" jogodomilhao.JogoDoMilhao',
-            'if errorlevel 1 (',
-            '  echo.',
-            '  echo O jogo nao iniciou. Confira se voce extraiu o ZIP por completo.',
-            '  pause',
-            ')'
+            'set "JAVA_BIN=%~dp0runtime\bin\java.exe"',
+            'set "APP_JAR=%~dp0JogoDoMilhao.jar"',
+            'set "JAVAFX_JAR=%~dp0runtime\lib\ext\jfxrt.jar"',
+            'if not exist "%JAVA_BIN%" goto missing_runtime',
+            'if not exist "%JAVAFX_JAR%" goto missing_javafx',
+            'if not exist "%APP_JAR%" goto missing_jar',
+            'rem Run the bundled Java 8 in isolation from other applications.',
+            'set "JAVA_TOOL_OPTIONS="',
+            'set "_JAVA_OPTIONS="',
+            'set "JDK_JAVA_OPTIONS="',
+            'echo [Jogo do Milhao] Runtime incluido no pacote:',
+            '"%JAVA_BIN%" -version',
+            'if errorlevel 1 goto runtime_failed',
+            'if /I "%~1"=="--check-java" (',
+            '  echo [OK] Runtime Java 8 e JavaFX encontrados.',
+            '  exit /b 0',
+            ')',
+            'echo [Jogo do Milhao] Iniciando jogo...',
+            '"%JAVA_BIN%" -Dfile.encoding=UTF-8 -cp "%APP_JAR%" jogodomilhao.JogoDoMilhao',
+            'set "EXIT_CODE=%ERRORLEVEL%"',
+            'if not "%EXIT_CODE%"=="0" goto game_failed',
+            'exit /b 0',
+            ':missing_runtime',
+            'echo ERRO: runtime\bin\java.exe nao encontrado. Extraia o ZIP inteiro.',
+            'goto failed',
+            ':missing_javafx',
+            'echo ERRO: runtime\lib\ext\jfxrt.jar nao encontrado.',
+            'goto failed',
+            ':missing_jar',
+            'echo ERRO: JogoDoMilhao.jar nao encontrado. Extraia o ZIP inteiro.',
+            'goto failed',
+            ':runtime_failed',
+            'echo ERRO: Java incluido no pacote nao pode iniciar.',
+            'goto failed',
+            ':game_failed',
+            'echo ERRO: o jogo terminou com codigo %EXIT_CODE%.',
+            'echo Execute Iniciar-Jogo.bat --check-java para verificar o Java incluido.',
+            ':failed',
+            'echo.',
+            'pause',
+            'exit /b 1'
           )
           $launcher | Set-Content "dist/JogoDoMilhao-Windows/Iniciar-Jogo.bat" -Encoding ascii
 
@@ -164,6 +199,9 @@ jobs:
             '1. Extraia TODO o conteudo do arquivo ZIP para uma pasta comum.',
             '2. Abra a pasta extraida.',
             '3. De dois cliques em Iniciar-Jogo.bat.',
+            '   Nao execute o JAR diretamente nem inicializadores antigos.',
+            '4. Para verificar o Java incluido sem abrir o jogo:',
+            '   Iniciar-Jogo.bat --check-java',
             '',
             'Nao e necessario instalar Java nem NetBeans.',
             'Nao execute o arquivo dentro do ZIP.',
@@ -198,6 +236,21 @@ jobs:
           }
           & "$root/runtime/bin/java.exe" -version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          # Simulate foreign Java 9 flags from IDE tools. The portable
+          # launcher must use its Java 8 FX and isolate these environment values.
+          $env:JAVA_TOOL_OPTIONS = '--module-path C:\invalid-modules'
+          $env:_JAVA_OPTIONS = '--module-path C:\invalid-modules'
+          & "$root/Iniciar-Jogo.bat" --check-java
+          if ($LASTEXITCODE -ne 0) {
+            throw "The standalone launcher failed to isolate foreign Java options"
+          }
+          Remove-Item Env:JAVA_TOOL_OPTIONS -ErrorAction SilentlyContinue
+          Remove-Item Env:_JAVA_OPTIONS -ErrorAction SilentlyContinue
+          $batchText = Get-Content "$root/Iniciar-Jogo.bat" -Raw
+          if ($batchText -match '--module-path') {
+            throw "The Java 8 standalone launcher must not use module options"
+          }
 
       - name: Publish Windows ZIP
         uses: actions/upload-artifact@v4
