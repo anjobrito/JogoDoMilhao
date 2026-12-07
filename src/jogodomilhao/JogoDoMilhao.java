@@ -216,17 +216,28 @@ public class JogoDoMilhao extends Application {
      * builds, independently of the current working directory.
      */
     private void applyStartScreenBackground(BorderPane root) {
-        URL imageUrl = getClass().getResource(
-                "/jogodomilhao/images/show_do_milhao_start.jpg");
-        if (imageUrl == null) {
-            imageUrl = getClass().getResource("/images/show_do_milhao_start.jpg");
+        URL imageUrl = null;
+        // Preserve the user's existing PNG presentation; support the older JPG too.
+        String[] imageResources = {
+            "/jogodomilhao/images/show_do_milhao_start.png",
+            "/jogodomilhao/images/show_do_milhao_start.jpg",
+            "/images/show_do_milhao_start.png",
+            "/images/show_do_milhao_start.jpg"
+        };
+        for (String resource : imageResources) {
+            imageUrl = getClass().getResource(resource);
+            if (imageUrl != null) break;
         }
         if (imageUrl == null) {
             Path workDir = Paths.get(System.getProperty("user.dir", ".")).toAbsolutePath();
             Path[] candidates = {
+                workDir.resolve("src/jogodomilhao/images/show_do_milhao_start.png"),
                 workDir.resolve("src/jogodomilhao/images/show_do_milhao_start.jpg"),
+                workDir.resolve("jogodomilhao/images/show_do_milhao_start.png"),
                 workDir.resolve("jogodomilhao/images/show_do_milhao_start.jpg"),
+                workDir.resolve("images/show_do_milhao_start.png"),
                 workDir.resolve("images/show_do_milhao_start.jpg"),
+                workDir.resolve("src/images/show_do_milhao_start.png"),
                 workDir.resolve("src/images/show_do_milhao_start.jpg")
             };
             for (Path candidate : candidates) {
@@ -262,7 +273,7 @@ public class JogoDoMilhao extends Application {
             }
         } else {
             System.err.println("Imagem de apresentação não encontrada: "
-                    + "jogodomilhao/images/show_do_milhao_start.jpg");
+                    + "jogodomilhao/images/show_do_milhao_start.png / .jpg");
         }
 
         // Fallback only if the expected artwork cannot be loaded.
