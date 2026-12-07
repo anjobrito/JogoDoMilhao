@@ -1,0 +1,56 @@
+name: JavaFX 8 build and question validation
+
+on:
+  push:
+    branches:
+      - feature/difficulty-responsive-ui
+  pull_request:
+    branches:
+      - JogoDoMilhao
+  workflow_dispatch:
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 8 with JavaFX
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '8'
+          java-package: jdk+fx
+      - name: Compile all JavaFX sources
+        run: |
+          mkdir -p build/ci
+          find src -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 -d build/ci
+      - name: Validate question banks
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from collections import Counter
+          for lang in ('PT', 'EN'):
+              path = Path('questions_' + lang + '.txt')
+              seen = set()
+              counts = Counter()
+              for number, raw in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+                  line = raw.strip()
+                  if not line or line.startswith('#'):
+                      continue
+                  columns = line.split('|')
+                  assert len(columns) in (6, 7), (path, number, 'invalid column count')
+                  offset = 1 if len(columns) == 7 else 0
+                  difficulty = columns[0] if offset else 'MEDIUM'
+                  assert difficulty in ('EASY', 'MEDIUM', 'HARD', 'EXPERT'), (path, number, 'invalid difficulty')
+                  assert columns[-1] in ('A', 'B', 'C', 'D'), (path, number, 'invalid answer')
+                  assert all(column.strip() for column in columns[offset:]), (path, number, 'empty field')
+                  key = columns[offset].strip().casefold()
+                  assert key not in seen, (path, number, 'duplicate question')
+                  seen.add(key)
+                  counts[difficulty] += 1
+              assert len(seen) >= 10, (path, 'not enough questions')
+              assert all(counts[level] for level in ('EASY','MEDIUM','HARD','EXPERT')), (path, 'missing difficulty level')
+              print(f'{lang}: {len(seen)} valid unique questions; difficulties: {dict(counts)}')
+          PY
