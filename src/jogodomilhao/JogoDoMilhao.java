@@ -710,14 +710,25 @@ public class JogoDoMilhao extends Application {
         private Button createAnswerButton(String text) {
             Button b = new Button(text);
             b.setMaxWidth(Double.MAX_VALUE);
-            b.setMinHeight(52);
+            // Unlike a fixed-height button, USE_PREF_SIZE grows with wraps.
+            b.setMinHeight(Region.USE_PREF_SIZE);
+            b.setPrefHeight(Region.USE_COMPUTED_SIZE);
             b.setWrapText(true);
-            b.setFont(Font.font("Arial Black", FontWeight.BOLD, 30));
+            b.setFont(Font.font("Arial Black", FontWeight.BOLD, 23));
             b.setAlignment(Pos.CENTER_LEFT);
             b.setTextFill(Color.WHITE);
-            b.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
-            b.setOnMouseEntered(e -> { if (roundActive && lastSelectedButton != b) b.setStyle("-fx-background-color: #f44336; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"); });
-            b.setOnMouseExited(e -> { if (roundActive && lastSelectedButton != b) b.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"); });
+            b.setPadding(new Insets(10, 18, 10, 18));
+            b.setStyle(HudTheme.answerStyle("normal"));
+            b.setOnMouseEntered(e -> {
+                if (roundActive && lastSelectedButton != b && !b.isDisabled()) {
+                    b.setStyle(HudTheme.answerStyle("hover"));
+                }
+            });
+            b.setOnMouseExited(e -> {
+                if (roundActive && lastSelectedButton != b && !b.isDisabled()) {
+                    b.setStyle(HudTheme.answerStyle("normal"));
+                }
+            });
             return b;
         }
 
@@ -1074,6 +1085,7 @@ public class JogoDoMilhao extends Application {
             markQuestionAsUsed(q);
 
             lblQuestion.setText(q.text);
+            if (questionViewport != null) questionViewport.setVvalue(0);
             btnA.setText("A) " + q.a);
             btnB.setText("B) " + q.b);
             btnC.setText("C) " + q.c);
@@ -1172,12 +1184,9 @@ public class JogoDoMilhao extends Application {
             ft.setToValue(0.0);
             ft.setDelay(Duration.seconds(1.0));
             ft.setOnFinished(e -> {
-                VBox botoesBox = new VBox(15, btnA, btnB, btnC, btnD);
-                botoesBox.setAlignment(Pos.CENTER);
-                VBox center = new VBox(20, lblQuestion, botoesBox);
-                center.setAlignment(Pos.CENTER);
-                center.setPadding(new Insets(30));
-                rootGame.setCenter(center);
+                // Restore the same scroll-safe content (never reparent answers).
+                rootGame.setCenter(questionViewport);
+                questionViewport.setVvalue(0);
                 after.run();
             });
             ft.play();
@@ -1253,7 +1262,7 @@ public class JogoDoMilhao extends Application {
                 resetButtonColors();
                 lastSelectedButton = btn;
                 awaitingConfirmation = true;
-                btn.setStyle("-fx-background-color: #F9A825; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
+                btn.setStyle(HudTheme.answerStyle("selected"));
                 if (areYouSurePlayer != null) try {
                     areYouSurePlayer.stop();
                     areYouSurePlayer.play();
@@ -1323,10 +1332,10 @@ public class JogoDoMilhao extends Application {
 
                 // Mostra o erro e a resposta correta simultaneamente na própria tela.
                 // A alternativa escolhida fica cinza e a correta fica verde.
-                btn.setStyle("-fx-background-color: #616161; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
+                btn.setStyle(HudTheme.answerStyle("wrong"));
                 Button correctButton = buttonForAnswer(q.correct);
                 if (correctButton != null) {
-                    correctButton.setStyle("-fx-background-color: #2E7D32; -fx-background-radius: 20; -fx-border-color: gold; -fx-border-width: 3;");
+                    correctButton.setStyle(HudTheme.answerStyle("correct"));
                 }
 
                 // Bloqueia novos cliques sem aplicar o efeito visual de botão desabilitado.
@@ -1388,70 +1397,91 @@ public class JogoDoMilhao extends Application {
         }
 
         private void applyResponsiveFonts() {
-            if (sceneGame == null || lblQuestion == null) {
-                return;
+            if (sceneGame == null || lblQuestion == null || questionContent == null) return;
+
+            double width = Math.max(640, sceneGame.getWidth());
+            double height = Math.max(480, sceneGame.getHeight());
+            boolean compact = width < 1190 || height < 780;
+            boolean minimal = width < 900 || height < 650;
+
+            rootGame.setPadding(minimal
+                    ? new Insets(6, 8, 6, 8)
+                    : new Insets(12, 18, 11, 18));
+            if (ladderPanel != null) {
+                boolean showLadder = width >= 1160 && height >= 670;
+                ladderPanel.setVisible(showLadder);
+                ladderPanel.setManaged(showLadder);
+            }
+            questionContent.setSpacing(minimal ? 7 : compact ? 10 : 16);
+            questionContent.setPadding(minimal
+                    ? new Insets(5, 8, 5, 8)
+                    : new Insets(12, 14, 12, 14));
+            answersContent.setSpacing(minimal ? 6 : compact ? 8 : 12);
+            if (helpBar != null) {
+                helpBar.setHgap(minimal ? 7 : 12);
+                helpBar.setVgap(minimal ? 6 : 8);
             }
 
-            double width = Math.max(sceneGame.getWidth(), 800);
-            double height = Math.max(sceneGame.getHeight(), 600);
-            double scale = Math.min(width / 1920.0, height / 1080.0);
-            scale = Math.max(0.72, Math.min(scale, 1.20));
+            // Adapt font sizes to pixel resolution AND available panel width.
+            // All text may wrap vertically; ScrollPane is the last-resort
+            // safeguard on 4:3, 720p and projector-sized displays.
+            double scale = Math.max(0.70, Math.min(1.80,
+                    Math.min(width / 1440.0, height / 900.0)));
+            double contentWidth = width - (width >= 1160 && height >= 670 ? 280 : 30);
+            double availableWidth = Math.max(340, contentWidth - (minimal ? 32 : 64));
+            double maxQuestionHeight = Math.max(88, height * 0.21);
+            fitLabelFont(lblQuestion, Math.min(42, 32 * scale), 17,
+                    availableWidth, maxQuestionHeight);
 
-            double contentWidth = Math.max(520, width - 320);
-            double questionWidth = Math.min(contentWidth * 0.92, 1250);
-            double answerWidth = Math.min(contentWidth * 0.82, 1100);
+            for (Button answer : Arrays.asList(btnA, btnB, btnC, btnD)) {
+                fitButtonFont(answer, Math.min(34, 26 * scale), 15, availableWidth);
+                answer.setPrefWidth(availableWidth);
+            }
 
-            fitLabelFont(lblQuestion, 34 * scale, 16, questionWidth, Math.max(100, height * 0.20));
-            fitButtonFont(btnA, 30 * scale, 14, answerWidth);
-            fitButtonFont(btnB, 30 * scale, 14, answerWidth);
-            fitButtonFont(btnC, 30 * scale, 14, answerWidth);
-            fitButtonFont(btnD, 30 * scale, 14, answerWidth);
+            if (hudBackdrop != null) hudBackdrop.resizePattern(width, height);
         }
 
         private void fitLabelFont(Label label, double preferredSize, double minSize,
                                   double maxWidth, double maxHeight) {
             double size = Math.max(minSize, preferredSize);
-
             while (size > minSize) {
                 Font font = Font.font("Arial Black", FontWeight.BOLD, size);
                 Text probe = new Text(label.getText());
                 probe.setFont(font);
-                probe.setWrappingWidth(Math.max(100, maxWidth - 30));
-
-                if (probe.getLayoutBounds().getHeight() <= maxHeight) {
+                probe.setWrappingWidth(Math.max(100, maxWidth - 42));
+                if (probe.getLayoutBounds().getHeight() <= maxHeight - 30) {
                     label.setFont(font);
                     return;
                 }
                 size -= 1.0;
             }
-
             label.setFont(Font.font("Arial Black", FontWeight.BOLD, minSize));
         }
 
-        private void fitButtonFont(Button button, double preferredSize, double minSize, double maxWidth) {
+        private void fitButtonFont(Button button, double preferredSize,
+                                   double minSize, double maxWidth) {
             double size = Math.max(minSize, preferredSize);
-            double usableWidth = Math.max(200, maxWidth - 50);
-
+            // Limit an answer to approximately three lines at a typical
+            // screen size. The control itself expands if it needs more.
+            double textWidth = Math.max(180, maxWidth - 55);
             while (size > minSize) {
                 Font font = Font.font("Arial Black", FontWeight.BOLD, size);
                 Text probe = new Text(button.getText());
                 probe.setFont(font);
-
-                if (probe.getLayoutBounds().getWidth() <= usableWidth) {
+                probe.setWrappingWidth(textWidth);
+                if (probe.getLayoutBounds().getHeight() <= size * 3.8) {
                     button.setFont(font);
                     return;
                 }
                 size -= 1.0;
             }
-
             button.setFont(Font.font("Arial Black", FontWeight.BOLD, minSize));
         }
 
         private void resetButtonColors() {
-            btnA.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
-            btnB.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
-            btnC.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
-            btnD.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
+            for (Button answer : Arrays.asList(btnA, btnB, btnC, btnD)) {
+                if (answer != null) answer.setStyle(HudTheme.answerStyle("normal"));
+            }
         }
 
         private void stopCorrectAnswerBlink() {
@@ -1464,10 +1494,10 @@ public class JogoDoMilhao extends Application {
         private void blinkButton(Button btn, String colorHex) {
             stopCorrectAnswerBlink();
             correctAnswerBlink = new Timeline(
-                    new KeyFrame(Duration.seconds(0.2), e -> btn.setStyle(
-                            "-fx-background-color: transparent; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;")),
-                    new KeyFrame(Duration.seconds(0.4), e -> btn.setStyle(
-                            "-fx-background-color: " + colorHex + "; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"))
+                    new KeyFrame(Duration.seconds(0.2),
+                            e -> btn.setStyle(HudTheme.answerStyle("blink"))),
+                    new KeyFrame(Duration.seconds(0.4),
+                            e -> btn.setStyle(HudTheme.answerStyle("correct")))
             );
             correctAnswerBlink.setCycleCount(Timeline.INDEFINITE);
             correctAnswerBlink.play();
