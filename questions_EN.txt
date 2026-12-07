@@ -60,7 +60,7 @@ Which European navigator reached the Caribbean in 1492?|Christopher Columbus|Vas
 Which country is known for the Great Wall?|China|Japan|India|Mongolia|A
 What is the freezing point of water in Fahrenheit?|32|0|100|212|A
 Who was the first woman to fly solo across the Atlantic Ocean?|Amelia Earhart|Marie Curie|Harriet Quimby|Bessie Coleman|A
-Which planet has rings?|Saturn|Jupiter|Mars|Venus|A
+Which planet is especially known for its prominent ring system?|Saturn|Jupiter|Mars|Venus|A
 What is the name of the longest river in South America?|Amazon|Nile|Yangtze|Mississippi|A
 Which country hosts the annual Oktoberfest festival?|Germany|Austria|Switzerland|Netherlands|A
 What is the hardest rock?|Diamond|Granite|Marble|Quartz|A
