@@ -431,6 +431,12 @@ public class JogoDoMilhao extends Application {
         private ListView<String> prizeListView;
         private BorderPane rootGame;
         private Scene sceneGame;
+        private ScrollPane questionViewport;
+        private VBox questionContent;
+        private VBox answersContent;
+        private VBox ladderPanel;
+        private FlowPane helpBar;
+        private HudTheme.AnimatedBackdrop hudBackdrop;
 
         // Timer
         private static final int TIMER_SECONDS = 30;
@@ -453,21 +459,32 @@ public class JogoDoMilhao extends Application {
             loadQuestions();
 
             rootGame = new BorderPane();
-            rootGame.setPadding(new Insets(12));
-            rootGame.setStyle("-fx-background-color: linear-gradient(to bottom, #001850, #000a24);");
+            rootGame.setPadding(new Insets(13, 18, 12, 18));
+            rootGame.setStyle("-fx-background-color: transparent;");
 
-            HBox top = new HBox(10);
+            HBox top = new HBox(14);
             top.setAlignment(Pos.CENTER_LEFT);
-            Label title = new Label("💰 Jogo do Milhão 💰");
-            title.setFont(Font.font("Arial Black", FontWeight.BOLD, 46));
-            title.setTextFill(Color.GOLD);
+            top.setPadding(new Insets(10, 14, 10, 14));
+            top.setStyle(HudTheme.PANEL);
+            Label title = new Label("◆ SHOW DO MILHÃO");
+            title.setFont(Font.font("Arial Black", FontWeight.BOLD, 29));
+            title.setTextFill(Color.web("#ffe19a"));
             lblPrize = new Label("Prêmio atual: R$ 0");
-            lblPrize.setFont(Font.font("Arial", FontWeight.BOLD, 30));
-            lblPrize.setTextFill(Color.WHITE);
+            lblPrize.setFont(Font.font("Arial Black", FontWeight.BOLD, 22));
+            lblPrize.setTextFill(Color.web("#fff6d8"));
+            lblPrize.setPadding(new Insets(8, 15, 8, 15));
+            lblPrize.setStyle("-fx-background-color: linear-gradient(to bottom, #1c4f82, #08244c);"
+                    + " -fx-background-radius: 12; -fx-border-color: #d1a84e;"
+                    + " -fx-border-radius: 12; -fx-border-width: 1.4;");
 
             ComboBox<String> cmbLang = new ComboBox<>();
             cmbLang.getItems().addAll("Português", "English");
             cmbLang.setValue(language.equals("en") ? "English" : "Português");
+            cmbLang.setPrefWidth(150);
+            cmbLang.setStyle("-fx-background-color: #153768; -fx-background-radius: 8;"
+                    + " -fx-border-color: #c9a353; -fx-border-radius: 8;"
+                    + " -fx-border-width: 1; -fx-mark-color: #ffd47a;"
+                    + " -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
             cmbLangRef = cmbLang;
             cmbLang.setOnAction(e -> {
                 playClick();
@@ -482,16 +499,19 @@ public class JogoDoMilhao extends Application {
             top.getChildren().addAll(title, spacer, lblPrize, cmbLang);
             rootGame.setTop(top);
 
-            VBox center = new VBox(20);
-            center.setAlignment(Pos.TOP_CENTER);
-            center.setPadding(new Insets(30));
+            // A scrolling safety net prevents lost answers on 720p, 4:3 or
+            // unusually long question text. Normal 1080p fits without scroll.
+            questionContent = new VBox(12);
+            questionContent.setAlignment(Pos.TOP_CENTER);
+            questionContent.setPadding(new Insets(12, 14, 12, 14));
+            questionContent.setMaxWidth(Double.MAX_VALUE);
 
             lblQuestion = new Label("Carregando perguntas...");
             lblQuestion.setWrapText(true);
-            lblQuestion.setFont(Font.font("Arial Black", FontWeight.BOLD, 30));
-            lblQuestion.setTextFill(Color.WHITE);
-            lblQuestion.setStyle("-fx-background-color: #c62828; -fx-background-radius: 15;");
-            lblQuestion.setPadding(new Insets(15));
+            lblQuestion.setFont(Font.font("Arial Black", FontWeight.BOLD, 28));
+            lblQuestion.setTextFill(Color.web("#fff6df"));
+            lblQuestion.setStyle(HudTheme.QUESTION);
+            lblQuestion.setPadding(new Insets(19, 17, 19, 17));
             lblQuestion.setAlignment(Pos.CENTER);
             lblQuestion.setMaxWidth(Double.MAX_VALUE);
             lblQuestion.setMinHeight(Region.USE_PREF_SIZE);
@@ -501,67 +521,108 @@ public class JogoDoMilhao extends Application {
             btnC = createAnswerButton("C)");
             btnD = createAnswerButton("D)");
 
-            VBox botoesBox = new VBox(15, btnA, btnB, btnC, btnD);
-            botoesBox.setAlignment(Pos.CENTER);
-            center.getChildren().addAll(lblQuestion, botoesBox);
-            rootGame.setCenter(center);
+            answersContent = new VBox(10, btnA, btnB, btnC, btnD);
+            answersContent.setAlignment(Pos.CENTER);
+            answersContent.setMaxWidth(Double.MAX_VALUE);
+            questionContent.getChildren().addAll(lblQuestion, answersContent);
+            VBox.setVgrow(answersContent, Priority.ALWAYS);
 
-            VBox right = new VBox(8);
-            right.setPadding(new Insets(8));
+            questionViewport = new ScrollPane(questionContent);
+            questionViewport.setFitToWidth(true);
+            questionViewport.setPannable(true);
+            questionViewport.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+            questionViewport.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            questionViewport.setStyle("-fx-background: transparent;"
+                    + " -fx-background-color: transparent; -fx-padding: 0;");
+            rootGame.setCenter(questionViewport);
+
+            VBox right = new VBox(9);
+            ladderPanel = right;
+            right.setPadding(new Insets(13, 10, 12, 10));
             right.setAlignment(Pos.TOP_CENTER);
-            Label ladderTitle = new Label("Escada de prêmios");
-            ladderTitle.setFont(Font.font("Arial", FontWeight.BOLD, 28));
-            ladderTitle.setTextFill(Color.GOLD);
+            right.setPrefWidth(230);
+            right.setMinWidth(205);
+            right.setStyle(HudTheme.PANEL);
+            Label ladderTitle = new Label("◆ PRÊMIOS");
+            ladderTitle.setFont(Font.font("Arial Black", FontWeight.BOLD, 19));
+            ladderTitle.setTextFill(Color.web("#f9d578"));
             prizeListView = new ListView<>();
-            prizeListView.setPrefWidth(180);
+            prizeListView.setPrefWidth(218);
+            prizeListView.setMinWidth(192);
+            prizeListView.setFixedCellSize(38);
+            prizeListView.setFocusTraversable(false);
+            prizeListView.setStyle("-fx-background-color: #071a38;"
+                    + " -fx-control-inner-background: #071a38;"
+                    + " -fx-border-color: transparent; -fx-background-insets: 0;");
+            prizeListView.setCellFactory(list -> {
+                ListCell<String> cell = new ListCell<String>() {
+                    @Override
+                    protected void updateItem(String value, boolean empty) {
+                        super.updateItem(value, empty);
+                        setText(empty ? null : value);
+                    }
+                };
+                cell.setFont(Font.font("Arial Black", FontWeight.BOLD, 14));
+                cell.setAlignment(Pos.CENTER_LEFT);
+                cell.selectedProperty().addListener((obs, previous, selected) -> {
+                    cell.setStyle(selected
+                            ? "-fx-background-color: #d59a28; -fx-text-fill: #101d3c;"
+                            : "-fx-background-color: #0c254d; -fx-text-fill: #ffe6a8;");
+                });
+                cell.setStyle("-fx-background-color: #0c254d; -fx-text-fill: #ffe6a8;");
+                return cell;
+            });
             for (int i = prizes.size() - 1; i >= 0; i--) {
-                prizeListView.getItems().add((i + 1) + " - R$ " + String.format("%,d", prizes.get(i)).replace(',', '.'));
+                prizeListView.getItems().add((i + 1) + " - R$ "
+                        + String.format("%,d", prizes.get(i)).replace(',', '.'));
             }
+            VBox.setVgrow(prizeListView, Priority.ALWAYS);
             right.getChildren().addAll(ladderTitle, prizeListView);
             rootGame.setRight(right);
 
-            // Bottom: lifelines + timer + controls
-            HBox bottom = new HBox(10);
-            bottom.setAlignment(Pos.CENTER_LEFT);
-            bottom.setPadding(new Insets(10));
-            Button btnFifty = new Button("50:50");
-            Button btnSkip = new Button("Pular (" + skipsLeft + ")");
-            Button btnUniversitarios = new Button("🎓 Universitários");
-            Button btnExit = new Button("Desistir");
-            // Remove the white Modena frame without changing button actions.
-            String noButtonFrame = "-fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;";
-            btnFifty.setStyle(noButtonFrame);
-            btnSkip.setStyle(noButtonFrame);
-            btnUniversitarios.setStyle(noButtonFrame);
-            btnExit.setStyle(noButtonFrame);
+            // Custom vector symbols: split coin, jumping rabbit, graduation
+            // cap, and money bag. FlowPane wraps instead of cutting buttons.
+            Button btnFifty = HudTheme.helpButton("50:50", "fifty");
+            Button btnSkip = HudTheme.helpButton("Pular (" + skipsLeft + ")", "skip");
+            Button btnUniversitarios = HudTheme.helpButton("Universitários", "university");
+            Button btnExit = HudTheme.helpButton("Desistir", "leave");
             this.btnExitRef = btnExit;
-
             this.btnFiftyRef = btnFifty;
             this.btnSkipRef = btnSkip;
             this.btnUniversitariosRef = btnUniversitarios;
 
-            Region spacerBottom = new Region();
-            HBox.setHgrow(spacerBottom, Priority.ALWAYS);
-            bottom.getChildren().addAll(btnFifty, btnSkip, btnUniversitarios, spacerBottom, btnExit);
+            helpBar = new FlowPane(12, 8, btnFifty, btnSkip, btnUniversitarios, btnExit);
+            helpBar.setAlignment(Pos.CENTER);
+            helpBar.setPadding(new Insets(10, 12, 10, 12));
+            helpBar.setStyle(HudTheme.PANEL);
+            helpBar.prefWrapLengthProperty().bind(rootGame.widthProperty().subtract(52));
 
-            // Timer bar
             StackPane timerContainer = new StackPane();
-            timerContainer.setPrefHeight(36);
+            timerContainer.setMinHeight(48);
+            timerContainer.setPrefHeight(48);
             timerContainer.setMaxWidth(Double.MAX_VALUE);
-            timerContainer.setStyle("-fx-background-color: #333; -fx-background-radius: 6; -fx-padding:4;");
+            timerContainer.setStyle("-fx-background-color: #0b1b3a;"
+                    + " -fx-background-radius: 10; -fx-border-radius: 10;"
+                    + " -fx-border-color: #b78b39; -fx-border-width: 1.4;");
 
             timerBar = new Region();
-            timerBar.setStyle("-fx-background-color: gold; -fx-background-radius: 6;");
-            timerBar.setPrefHeight(36);
+            timerBar.setStyle("-fx-background-color: linear-gradient(to bottom,"
+                    + " #fff4ba, #f3c044 52%, #bb7915);"
+                    + " -fx-background-radius: 9;");
+            timerBar.setPrefHeight(43);
+            timerBar.setMaxHeight(43);
             timerBar.prefWidthProperty().bind(timerContainer.widthProperty().multiply(timerProgress));
 
             timerLabel = new Label();
-            timerLabel.setFont(Font.font("Arial Black", FontWeight.BOLD, 48));
-            timerLabel.setTextFill(Color.RED);
+            timerLabel.setFont(Font.font("Arial Black", FontWeight.BOLD, 25));
+            timerLabel.setTextFill(Color.web("#09224a"));
+            timerLabel.setStyle("-fx-effect: dropshadow(gaussian, rgba(255,255,255,0.75), 2, 0.2, 0, 0);");
 
             timerContainer.getChildren().addAll(timerBar, timerLabel);
-            BorderPane.setAlignment(timerContainer, Pos.CENTER);
-            rootGame.setBottom(new VBox(timerContainer, bottom));
+            StackPane.setAlignment(timerBar, Pos.CENTER_LEFT);
+            VBox footer = new VBox(8, timerContainer, helpBar);
+            footer.setPadding(new Insets(8, 0, 0, 0));
+            rootGame.setBottom(footer);
 
             // Handlers
             btnA.setOnAction(e -> handleAnswerClick(btnA, 'A', onGameEnd));
@@ -615,8 +676,14 @@ public class JogoDoMilhao extends Application {
                 btnUniversitarios.setDisable(true);
             });
 
-            rootGame.setCenter(center);
-            sceneGame = new Scene(rootGame, 1100, 700);
+            // Rotating geometric fractals sit behind (never over) the text.
+            hudBackdrop = new HudTheme.AnimatedBackdrop();
+            StackPane gameFrame = new StackPane(hudBackdrop, rootGame);
+            hudBackdrop.resizePattern(1100, 700);
+            rootGame.sceneProperty().addListener((obs, oldSceneValue, newSceneValue) -> {
+                if (newSceneValue == null) hudBackdrop.stop();
+            });
+            sceneGame = new Scene(gameFrame, 1100, 700);
             sceneGame.widthProperty().addListener((obs, oldValue, newValue) -> applyResponsiveFonts());
             sceneGame.heightProperty().addListener((obs, oldValue, newValue) -> applyResponsiveFonts());
             primaryStage.setScene(sceneGame);
