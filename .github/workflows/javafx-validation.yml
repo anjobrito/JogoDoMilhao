@@ -25,6 +25,10 @@ jobs:
         run: |
           mkdir -p build/ci
           find src -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 -d build/ci
+      - name: Verify legacy NetBeans Ant project with JDK 8 platform
+        run: |
+          ant -f build.xml "-Dplatforms.JDK_1.8.home=$JAVA_HOME" -Dplatform.active=JDK_1.8 compile
+
       - name: Run actual Java question logic regression checks
         run: |
           mkdir -p build/ci/jogodomilhao build/test
