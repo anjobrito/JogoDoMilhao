@@ -1285,11 +1285,18 @@ public class JogoDoMilhao extends Application {
                     }));
                     correctReveal.play();
                 } else {
-                    PauseTransition finalReveal = new PauseTransition(Duration.millis(900));
+                    // Do not open a blocking alert at R$ 1,000,000. The final
+                    // answer remains green briefly, then a dedicated celebration
+                    // screen takes over with working replay/menu actions.
+                    PauseTransition finalReveal = new PauseTransition(Duration.millis(1100));
                     finalReveal.setOnFinished(event -> {
+                        stopTimer();
                         stopCorrectAnswerBlink();
-                        GameAlert.show(primaryStage, " Parabéns! \n Você venceu o jogo com R$ " + currentPrize);
-                        onGameEndRef.run();
+                        if (terrorPlayer != null) terrorPlayer.stop();
+                        if (hudBackdrop != null) hudBackdrop.stop();
+                        VictoryScreen.show(primaryStage, language,
+                                () -> showGameScreen(language),
+                                () -> showStartScreen());
                     });
                     finalReveal.play();
                 }
