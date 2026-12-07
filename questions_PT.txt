@@ -136,7 +136,7 @@ MEDIUM|Em Castelo Rá-Tim-Bum, qual é o nome do menino aprendiz de feiticeiro q
 MEDIUM|Qual ser do folclore brasileiro é conhecido por ter os pés voltados para trás?|Saci-Pererê|Iara|Boto-cor-de-rosa|Curupira|D
 MEDIUM|Na Turma da Mônica, qual personagem gosta especialmente de comer melancia?|Magali|Mônica|Rosinha|Marina|A
 MEDIUM|No filme O Auto da Compadecida, quem acompanha João Grilo em suas aventuras?|Severino|Padre João|Chicó|Eurico|C
-HARD|Qual personagem do Sítio do Picapau Amarelo é representado por um sabugo de milho?|Visconde de Sabugosa|Rabicó|Pedrinho|Marquês de Rabicó|A
+HARD|Qual personagem do Sítio do Picapau Amarelo é representado por um sabugo de milho?|Visconde de Sabugosa|Rabicó|Pedrinho|Cuca|A
 HARD|Qual cachorro azul estrelou as primeiras tirinhas de Mauricio de Sousa, em 1959?|Floquinho|Monicão|Mingau|Bidu|D
 HARD|Em Castelo Rá-Tim-Bum, qual é o nome da cobra falante que mora no castelo?|Adelaide|Morgana|Celeste|Caipora|C
 EXPERT|Em Castelo Rá-Tim-Bum, como se chama a dupla de cientistas que realiza experimentos?|Nino e Etevaldo|Tíbio e Perônio|Bongô e Telekid|Victor e Dr. Abobrinha|B
