@@ -58,6 +58,10 @@ jobs:
           PY
           timeout 30s xvfb-run -a java -Dprism.order=sw -Dfile.encoding=UTF-8 -cp build/ci:build/test jogodomilhao.GuiSmoke
 
+      - name: Run full expert prize and victory screen integration test
+        run: |
+          timeout 35s xvfb-run -a java -Dprism.order=sw -Dfile.encoding=UTF-8 -cp build/ci:build/test jogodomilhao.VictorySmoke
+
       - name: Publish HUD screenshots at common television resolutions
         if: always()
         uses: actions/upload-artifact@v4
