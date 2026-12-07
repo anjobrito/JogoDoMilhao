@@ -131,7 +131,51 @@ public final class GuiSmoke extends Application {
                     expect(!button("Desistir").isDisabled(),
                             "Exit unavailable during active question");
                     System.out.println("PASS: Game start, transition, skip, 50:50, language switch and reset.");
-                    gameExit();
+                    String pendingQuestion = question().getText();
+                    String[] answerTexts = null;
+                    try {
+                        java.util.List<String> lines = java.nio.file.Files.readAllLines(
+                                java.nio.file.Paths.get("questions_EN.txt"),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                        for (String line : lines) {
+                            String[] parts = line.split("\\|", -1);
+                            if (parts.length == 7 && parts[1].trim().equals(pendingQuestion)) {
+                                answerTexts = new String[]{parts[2], parts[3], parts[4], parts[5]};
+                                String answer = answerTexts[parts[6].trim().charAt(0) - 'A'];
+                                Button matching = null;
+                                for (String label : new String[]{"A)", "B)", "C)", "D)"}) {
+                                    Button candidate = button(label);
+                                    if (candidate.getText().equals(label.substring(0, 1) + ") " + answer)) {
+                                        matching = candidate;
+                                        break;
+                                    }
+                                }
+                                expect(matching != null, "Correct answer not displayed among options");
+                                matching.fire();
+                                matching.fire();
+                                String prizeText = null;
+                                for (Node node : allNodes()) {
+                                    if (node instanceof Label && ((Label) node).getText().startsWith("Prêmio atual:")) {
+                                        prizeText = ((Label) node).getText();
+                                    }
+                                }
+                                expect(prizeText != null && prizeText.contains("1.000"),
+                                        "Correct answer must award first prize");
+                                later(4.0, () -> {
+                                    expect(!question().getText().equals(pendingQuestion),
+                                            "Next question did not appear after correct answer");
+                                    expect(button("Pular").getText().contains("(2)"),
+                                            "Skipped count changed on regular progression");
+                                    System.out.println("PASS: Double-click confirmation, correct prize and next round.");
+                                    gameExit();
+                                });
+                                return;
+                            }
+                        }
+                    } catch (java.io.IOException err) {
+                        throw new RuntimeException(err);
+                    }
+                    throw new AssertionError("Current English question missing from bank");
                 });
             });
         } catch (Throwable error) {
