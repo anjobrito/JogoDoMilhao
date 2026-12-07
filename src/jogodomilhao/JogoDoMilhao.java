@@ -90,6 +90,22 @@ public class JogoDoMilhao extends Application {
      * to a temporary local file before playback.
      */
     private String locateSound(String name) {
+        // Preserve the original behavior: custom sounds in the project
+        // directory take precedence over packaged defaults.
+        Path workDir = Paths.get(System.getProperty("user.dir", ".")).toAbsolutePath();
+        Path[] localLocations = {
+            workDir.resolve("sounds").resolve(name),
+            workDir.resolve("src/jogodomilhao/sounds").resolve(name),
+            workDir.resolve("src/sounds").resolve(name),
+            workDir.resolve("../sounds").resolve(name)
+        };
+        for (Path candidate : localLocations) {
+            if (Files.isRegularFile(candidate)) {
+                return candidate.toUri().toString();
+            }
+        }
+
+        // NetBeans / packaged JAR fallback when started outside the project folder.
         String[] classpathLocations = {
             "/jogodomilhao/sounds/" + name,
             "/sounds/" + name
@@ -109,19 +125,6 @@ public class JogoDoMilhao extends Application {
                 return extracted.toUri().toString();
             } catch (Exception ex) {
                 System.err.println("Falha ao preparar áudio " + resource + ": " + ex.getMessage());
-            }
-        }
-
-        Path workDir = Paths.get(System.getProperty("user.dir", ".")).toAbsolutePath();
-        Path[] locations = {
-            workDir.resolve("sounds").resolve(name),
-            workDir.resolve("src/jogodomilhao/sounds").resolve(name),
-            workDir.resolve("src/sounds").resolve(name),
-            workDir.resolve("../sounds").resolve(name)
-        };
-        for (Path candidate : locations) {
-            if (Files.isRegularFile(candidate)) {
-                return candidate.toUri().toString();
             }
         }
         System.err.println("Áudio não encontrado: " + name
@@ -216,67 +219,63 @@ public class JogoDoMilhao extends Application {
      * builds, independently of the current working directory.
      */
     private void applyStartScreenBackground(BorderPane root) {
-        URL imageUrl = null;
-        // Preserve the user's existing PNG presentation; support the older JPG too.
-        String[] imageResources = {
-            "/jogodomilhao/images/show_do_milhao_start.png",
-            "/jogodomilhao/images/show_do_milhao_start.jpg",
-            "/images/show_do_milhao_start.png",
-            "/images/show_do_milhao_start.jpg"
+        // Order matters: the locally customized PNG must not be masked
+        // by the default JPG present in the repository/classpath.
+        Path workDir = Paths.get(System.getProperty("user.dir", ".")).toAbsolutePath();
+        List<URL> candidates = new ArrayList<>();
+
+        Path[] localPngs = {
+            workDir.resolve("src/jogodomilhao/images/show_do_milhao_start.png"),
+            workDir.resolve("jogodomilhao/images/show_do_milhao_start.png"),
+            workDir.resolve("images/show_do_milhao_start.png"),
+            workDir.resolve("src/images/show_do_milhao_start.png")
         };
-        for (String resource : imageResources) {
-            imageUrl = getClass().getResource(resource);
-            if (imageUrl != null) break;
-        }
-        if (imageUrl == null) {
-            Path workDir = Paths.get(System.getProperty("user.dir", ".")).toAbsolutePath();
-            Path[] candidates = {
-                workDir.resolve("src/jogodomilhao/images/show_do_milhao_start.png"),
-                workDir.resolve("src/jogodomilhao/images/show_do_milhao_start.jpg"),
-                workDir.resolve("jogodomilhao/images/show_do_milhao_start.png"),
-                workDir.resolve("jogodomilhao/images/show_do_milhao_start.jpg"),
-                workDir.resolve("images/show_do_milhao_start.png"),
-                workDir.resolve("images/show_do_milhao_start.jpg"),
-                workDir.resolve("src/images/show_do_milhao_start.png"),
-                workDir.resolve("src/images/show_do_milhao_start.jpg")
-            };
-            for (Path candidate : candidates) {
-                if (Files.isRegularFile(candidate)) {
-                    try {
-                        imageUrl = candidate.toUri().toURL();
-                        break;
-                    } catch (Exception ex) {
-                        System.err.println("Erro ao localizar imagem: " + ex.getMessage());
-                    }
-                }
+        for (Path path : localPngs) {
+            if (Files.isRegularFile(path)) {
+                try { candidates.add(path.toUri().toURL()); }
+                catch (Exception e) { System.err.println("Imagem PNG: " + e.getMessage()); }
             }
         }
 
-        if (imageUrl != null) {
+        URL classpathPng = getClass().getResource(
+                "/jogodomilhao/images/show_do_milhao_start.png");
+        if (classpathPng != null) candidates.add(classpathPng);
+
+        Path[] localJpgs = {
+            workDir.resolve("src/jogodomilhao/images/show_do_milhao_start.jpg"),
+            workDir.resolve("jogodomilhao/images/show_do_milhao_start.jpg"),
+            workDir.resolve("images/show_do_milhao_start.jpg"),
+            workDir.resolve("src/images/show_do_milhao_start.jpg")
+        };
+        for (Path path : localJpgs) {
+            if (Files.isRegularFile(path)) {
+                try { candidates.add(path.toUri().toURL()); }
+                catch (Exception e) { System.err.println("Imagem JPG: " + e.getMessage()); }
+            }
+        }
+        URL classpathJpg = getClass().getResource(
+                "/jogodomilhao/images/show_do_milhao_start.jpg");
+        if (classpathJpg != null) candidates.add(classpathJpg);
+
+        for (URL candidate : candidates) {
             try {
-                Image image = new Image(imageUrl.toExternalForm(), false);
-                if (!image.isError() && image.getWidth() > 0) {
-                    BackgroundSize backgroundSize = new BackgroundSize(
-                            100, 100, true, true, false, true);
+                Image image = new Image(candidate.toExternalForm(), false);
+                if (!image.isError() && image.getWidth() > 0 && image.getHeight() > 0) {
                     root.setBackground(new Background(new BackgroundImage(
-                            image, BackgroundRepeat.NO_REPEAT,
-                            BackgroundRepeat.NO_REPEAT,
-                            BackgroundPosition.CENTER, backgroundSize)));
-                    System.out.println("Imagem de apresentação carregada: " + imageUrl);
+                            image,
+                            BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
+                            BackgroundPosition.CENTER,
+                            new BackgroundSize(100, 100, true, true, false, true)
+                    )));
+                    System.out.println("Imagem de apresentação carregada: " + candidate);
                     return;
                 }
-                System.err.println("Falha ao abrir imagem de apresentação: "
-                        + image.getException());
-            } catch (Exception ex) {
-                System.err.println("Falha ao carregar imagem de apresentação: "
-                        + ex.getMessage());
+                System.err.println("Imagem inválida: " + candidate);
+            } catch (Exception e) {
+                System.err.println("Falha ao abrir imagem " + candidate + ": " + e.getMessage());
             }
-        } else {
-            System.err.println("Imagem de apresentação não encontrada: "
-                    + "jogodomilhao/images/show_do_milhao_start.png / .jpg");
         }
-
-        // Fallback only if the expected artwork cannot be loaded.
+        System.err.println("Imagem de apresentação não encontrada ou inválida.");
         root.setStyle("-fx-background-color: linear-gradient(to bottom, #001850, #000a24);");
     }
 
