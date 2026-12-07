@@ -248,7 +248,15 @@ public final class GuiSmoke extends Application {
                                     expect(button("Pular").getText().contains("(2)"),
                                             "Skipped count changed on regular progression");
                                     System.out.println("PASS: Double-click confirmation, correct prize and next round.");
-                                    gameExit();
+                                    testHudResolution(1280, 720, () ->
+                                        testHudResolution(1024, 768, () ->
+                                            testHudResolution(1920, 1080, () ->
+                                                testHudResolution(3840, 2160, () ->
+                                                    testSmallScreenLongQuestion(this::gameExit)
+                                                )
+                                            )
+                                        )
+                                    );
                                 });
                                 return;
                             }
@@ -262,6 +270,107 @@ public final class GuiSmoke extends Application {
         } catch (Throwable error) {
             fail(error);
         }
+    }
+
+    private javafx.scene.control.ScrollPane questionScroller() {
+        for (Node node : allNodes()) {
+            if (node instanceof javafx.scene.control.ScrollPane) {
+                return (javafx.scene.control.ScrollPane) node;
+            }
+        }
+        throw new AssertionError("Question viewport missing");
+    }
+
+    private void captureHud(int width, int height) {
+        if (width > 1920) return; // Limit screenshot memory, still test 4K layout.
+        try {
+            java.io.File folder = new java.io.File("build/hud-previews");
+            if (!folder.exists() && !folder.mkdirs()) {
+                throw new java.io.IOException("Cannot create screenshot directory");
+            }
+            javafx.scene.image.WritableImage shot = window.getScene().snapshot(null);
+            javax.imageio.ImageIO.write(
+                    javafx.embed.swing.SwingFXUtils.fromFXImage(shot, null),
+                    "png", new java.io.File(folder, "hud-" + width + "x" + height + ".png"));
+        } catch (Exception ex) {
+            throw new AssertionError("Unable to save resolution preview", ex);
+        }
+    }
+
+    private void testHudResolution(int width, int height, Runnable next) {
+        window.setFullScreen(false);
+        window.setWidth(width);
+        window.setHeight(height);
+        later(0.7, () -> {
+            Parent root = window.getScene().getRoot();
+            root.applyCss();
+            root.layout();
+            javafx.scene.control.ScrollPane scroll = questionScroller();
+            double viewportWidth = scroll.getViewportBounds().getWidth();
+            double viewportHeight = scroll.getViewportBounds().getHeight();
+            expect(viewportWidth > 260 && viewportHeight > 100,
+                    "Question viewport is too small at " + width + "x" + height);
+            expect(scroll.getHbarPolicy()
+                    == javafx.scene.control.ScrollPane.ScrollBarPolicy.NEVER,
+                    "Horizontal question scrolling is unacceptable");
+            expect(question().isWrapText(), "Question must wrap rather than clip");
+            double max = scroll.getContent().getLayoutBounds().getWidth();
+            expect(max <= viewportWidth + 4,
+                    "Question panel exceeds available width at " + width + "x" + height
+                            + " (panel=" + max + ", viewport=" + viewportWidth + ")");
+            for (String label : new String[]{"A)", "B)", "C)", "D)"}) {
+                Button answer = button(label);
+                expect(answer.isWrapText() && answer.getWidth() > 250,
+                        "Answer not legible at " + width + "x" + height + ": " + label);
+                expect(answer.getBoundsInParent().getMaxX() <= max + 2,
+                        "Answer extends beyond its scroll-safe panel: " + label);
+            }
+            expect(button("Pular").getGraphic() != null,
+                    "Vector skip icon lost after changing resolution");
+            captureHud(width, height);
+            System.out.println("PASS: HUD viewport and all answers at "
+                    + width + "x" + height + ", viewport=" + viewportWidth + "x" + viewportHeight);
+            next.run();
+        });
+    }
+
+    private void testSmallScreenLongQuestion(Runnable next) {
+        Label label = question();
+        String original = label.getText();
+        Button[] answers = {button("A)"), button("B)"), button("C)"), button("D)")};
+        String[] text = new String[4];
+        for (int i = 0; i < answers.length; i++) text[i] = answers[i].getText();
+        label.setText("Pergunta longa de teste de legibilidade em telas menores: "
+                + "este enunciado deve continuar visível por completo, em múltiplas linhas, "
+                + "sem desaparecer atrás do cronômetro ou da escada de prêmios, "
+                + "inclusive em televisores de resolução reduzida.");
+        for (int i = 0; i < answers.length; i++) {
+            answers[i].setText(text[i] + " — complemento de teste para verificar o ajuste "
+                    + "automático de textos longos sem cortes visuais de respostas.");
+        }
+        window.setFullScreen(false);
+        window.setWidth(800);
+        window.setHeight(600);
+        later(0.8, () -> {
+            javafx.scene.control.ScrollPane scroller = questionScroller();
+            expect(scroller.getViewportBounds().getHeight() > 90,
+                    "Long question viewport disappeared at 800x600");
+            expect(scroller.getVbarPolicy()
+                    == javafx.scene.control.ScrollPane.ScrollBarPolicy.AS_NEEDED,
+                    "Missing vertical scroll fallback");
+            scroller.setVvalue(1.0);
+            later(0.3, () -> {
+                expect(button("D)").getWidth() > 250 && button("D)").isWrapText(),
+                        "Last answer is not accessible in a long question");
+                label.setText(original);
+                for (int i = 0; i < answers.length; i++) {
+                    answers[i].setText(text[i]);
+                }
+                scroller.setVvalue(0.0);
+                System.out.println("PASS: Long question and long answers remain scroll-accessible on 800x600");
+                next.run();
+            });
+        });
     }
 
     private void gameExit() {
