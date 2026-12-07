@@ -147,7 +147,7 @@ MEDIUM|In the Brazilian TV show Castelo Rá-Tim-Bum, what is the name of the you
 MEDIUM|Which Brazilian folklore creature is known for having feet that point backward?|Saci-Pererê|Iara|Pink river dolphin|Curupira|D
 MEDIUM|Which Monica's Gang character is especially fond of watermelon?|Magali|Mônica|Rosinha|Marina|A
 MEDIUM|In the Brazilian film O Auto da Compadecida, who accompanies João Grilo on his adventures?|Severino|Father João|Chicó|Eurico|C
-HARD|Which Sítio do Picapau Amarelo character is made from an ear of corn?|Visconde de Sabugosa|Rabicó|Pedrinho|Marquês de Rabicó|A
+HARD|Which Sítio do Picapau Amarelo character is made from an ear of corn?|Visconde de Sabugosa|Rabicó|Pedrinho|Cuca|A
 HARD|Which blue dog starred in Mauricio de Sousa's first comic strips in 1959?|Floquinho|Monicão|Mingau|Bidu|D
 HARD|In Castelo Rá-Tim-Bum, what is the name of the talking snake living in the castle?|Adelaide|Morgana|Celeste|Caipora|C
 EXPERT|In Castelo Rá-Tim-Bum, what are the names of the two scientists who conduct experiments?|Nino and Etevaldo|Tíbio and Perônio|Bongô and Telekid|Victor and Dr. Abobrinha|B
