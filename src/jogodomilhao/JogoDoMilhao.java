@@ -423,6 +423,7 @@ public class JogoDoMilhao extends Application {
 
         // UI
         private Label lblPrize;
+        private Label hudTitle;
         private Label lblQuestion;
         private Button btnA, btnB, btnC, btnD;
         private Button btnFiftyRef, btnSkipRef, btnUniversitariosRef, btnExitRef;
@@ -466,9 +467,9 @@ public class JogoDoMilhao extends Application {
             top.setAlignment(Pos.CENTER_LEFT);
             top.setPadding(new Insets(10, 14, 10, 14));
             top.setStyle(HudTheme.PANEL);
-            Label title = new Label("◆ SHOW DO MILHÃO");
-            title.setFont(Font.font("Arial Black", FontWeight.BOLD, 29));
-            title.setTextFill(Color.web("#ffe19a"));
+            hudTitle = new Label("◆ SHOW DO MILHÃO");
+            hudTitle.setFont(Font.font("Arial Black", FontWeight.BOLD, 29));
+            hudTitle.setTextFill(Color.web("#ffe19a"));
             lblPrize = new Label("Prêmio atual: R$ 0");
             lblPrize.setFont(Font.font("Arial Black", FontWeight.BOLD, 22));
             lblPrize.setTextFill(Color.web("#fff6d8"));
@@ -496,7 +497,7 @@ public class JogoDoMilhao extends Application {
 
             Region spacer = new Region();
             HBox.setHgrow(spacer, Priority.ALWAYS);
-            top.getChildren().addAll(title, spacer, lblPrize, cmbLang);
+            top.getChildren().addAll(hudTitle, spacer, lblPrize, cmbLang);
             rootGame.setTop(top);
 
             // A scrolling safety net prevents lost answers on 720p, 4:3 or
@@ -514,6 +515,7 @@ public class JogoDoMilhao extends Application {
             lblQuestion.setPadding(new Insets(19, 17, 19, 17));
             lblQuestion.setAlignment(Pos.CENTER);
             lblQuestion.setMaxWidth(Double.MAX_VALUE);
+            lblQuestion.setMinWidth(0);
             lblQuestion.setMinHeight(Region.USE_PREF_SIZE);
 
             btnA = createAnswerButton("A)");
@@ -710,6 +712,7 @@ public class JogoDoMilhao extends Application {
         private Button createAnswerButton(String text) {
             Button b = new Button(text);
             b.setMaxWidth(Double.MAX_VALUE);
+            b.setMinWidth(0);
             // Unlike a fixed-height button, USE_PREF_SIZE grows with wraps.
             b.setMinHeight(Region.USE_PREF_SIZE);
             b.setPrefHeight(Region.USE_COMPUTED_SIZE);
@@ -1412,6 +1415,14 @@ public class JogoDoMilhao extends Application {
                 ladderPanel.setVisible(showLadder);
                 ladderPanel.setManaged(showLadder);
             }
+            if (hudTitle != null) {
+                hudTitle.setText(minimal ? "◆ MILHÃO" : "◆ SHOW DO MILHÃO");
+                hudTitle.setFont(Font.font("Arial Black", FontWeight.BOLD,
+                        minimal ? 17 : compact ? 22 : 29));
+            }
+            lblPrize.setFont(Font.font("Arial Black", FontWeight.BOLD,
+                    minimal ? 15 : compact ? 19 : 22));
+            if (cmbLangRef != null) cmbLangRef.setPrefWidth(minimal ? 115 : 150);
             questionContent.setSpacing(minimal ? 7 : compact ? 10 : 16);
             questionContent.setPadding(minimal
                     ? new Insets(5, 8, 5, 8)
