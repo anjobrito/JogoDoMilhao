@@ -54,3 +54,96 @@ jobs:
               assert all(counts[level] for level in ('EASY','MEDIUM','HARD','EXPERT')), (path, 'missing difficulty level')
               print(f'{lang}: {len(seen)} valid unique questions; difficulties: {dict(counts)}')
           PY
+
+package-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 8 with JavaFX for Windows
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '8'
+          java-package: jdk+fx
+
+      - name: Compile and assemble portable Windows folder
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "build/classes", "dist/JogoDoMilhao-Windows" | Out-Null
+          $sources = @(Get-ChildItem -Path "src" -Recurse -Filter "*.java" | ForEach-Object { $_.FullName })
+          if ($sources.Count -eq 0) { throw "Java source files not found" }
+          & javac -encoding UTF-8 -d "build/classes" $sources
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force -Path "build/classes/jogodomilhao" | Out-Null
+          Copy-Item "src/jogodomilhao/images" "build/classes/jogodomilhao/images" -Recurse -Force
+          & jar cfe "dist/JogoDoMilhao-Windows/JogoDoMilhao.jar" jogodomilhao.JogoDoMilhao -C "build/classes" .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item -Path "questions_PT.txt","questions_EN.txt" -Destination "dist/JogoDoMilhao-Windows" -Force
+          Copy-Item -Path "sounds" -Destination "dist/JogoDoMilhao-Windows/sounds" -Recurse -Force
+          $jre = Join-Path $env:JAVA_HOME "jre"
+          if (-not (Test-Path $jre)) { throw "Bundled Java 8 runtime not found" }
+          Copy-Item -Path $jre -Destination "dist/JogoDoMilhao-Windows/runtime" -Recurse -Force
+
+          $launcher = @(
+            '@echo off',
+            'setlocal',
+            'cd /d "%~dp0"',
+            '"%~dp0runtime\bin\java.exe" -Dfile.encoding=UTF-8 -cp "%~dp0JogoDoMilhao.jar" jogodomilhao.JogoDoMilhao',
+            'if errorlevel 1 (',
+            '  echo.',
+            '  echo O jogo nao iniciou. Confira se voce extraiu o ZIP por completo.',
+            '  pause',
+            ')'
+          )
+          $launcher | Set-Content "dist/JogoDoMilhao-Windows/Iniciar-Jogo.bat" -Encoding ascii
+
+          $readme = @(
+            'JOGO DO MILHAO - WINDOWS (PORTATIL)',
+            '',
+            '1. Extraia TODO o conteudo do arquivo ZIP para uma pasta comum.',
+            '2. Abra a pasta extraida.',
+            '3. De dois cliques em Iniciar-Jogo.bat.',
+            '',
+            'Nao e necessario instalar Java nem NetBeans.',
+            'Nao execute o arquivo dentro do ZIP.',
+            'Para diagnosticar problemas, rode Iniciar-Jogo.bat pelo Prompt.',
+            'As perguntas ficam em questions_PT.txt e questions_EN.txt.',
+            'Os sons ficam na pasta sounds.',
+            'O jogo grava o historico de perguntas em %USERPROFILE%\.jogodomilhao.',
+            'A versao e de teste e ainda exige validacao visual.'
+          )
+          $readme | Set-Content "dist/JogoDoMilhao-Windows/LEIA-ME.txt" -Encoding ascii
+
+      - name: Validate bundled runtime and jar
+        shell: pwsh
+        run: |
+          $root = "dist/JogoDoMilhao-Windows"
+          foreach ($path in @(
+            "$root/runtime/bin/java.exe",
+            "$root/runtime/lib/ext/jfxrt.jar",
+            "$root/JogoDoMilhao.jar",
+            "$root/questions_PT.txt",
+            "$root/questions_EN.txt",
+            "$root/sounds/intro.mp3",
+            "$root/Iniciar-Jogo.bat"
+          )) {
+            if (-not (Test-Path $path)) { throw "Missing distribution file: $path" }
+          }
+          $members = & jar tf "$root/JogoDoMilhao.jar"
+          foreach ($entry in @("jogodomilhao/JogoDoMilhao.class",
+                               "jogodomilhao/GameAlert.class",
+                               "jogodomilhao/images/show_do_milhao_start.jpg")) {
+            if ($members -notcontains $entry) { throw "Missing jar entry: $entry" }
+          }
+          & "$root/runtime/bin/java.exe" -version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Publish Windows ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: JogoDoMilhao-Windows-portatil
+          path: dist/JogoDoMilhao-Windows/
+          if-no-files-found: error
+          retention-days: 14
