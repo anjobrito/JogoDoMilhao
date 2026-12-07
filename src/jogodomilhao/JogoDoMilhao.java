@@ -284,9 +284,9 @@ public class JogoDoMilhao extends Application {
         b.setFont(Font.font("Arial Black", FontWeight.BOLD, 30));
         b.setTextFill(Color.WHITE);
         b.setPrefWidth(300);
-        b.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;");
-        b.setOnMouseEntered(e -> b.setStyle("-fx-background-color: #f44336; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;"));
-        b.setOnMouseExited(e -> b.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;"));
+        b.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
+        b.setOnMouseEntered(e -> b.setStyle("-fx-background-color: #f44336; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"));
+        b.setOnMouseExited(e -> b.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"));
         return b;
     }
 
@@ -432,6 +432,12 @@ public class JogoDoMilhao extends Application {
             Button btnSkip = new Button("Pular (" + skipsLeft + ")");
             Button btnUniversitarios = new Button("🎓 Universitários");
             Button btnExit = new Button("Desistir");
+            // Remove the white Modena frame without changing button actions.
+            String noButtonFrame = "-fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;";
+            btnFifty.setStyle(noButtonFrame);
+            btnSkip.setStyle(noButtonFrame);
+            btnUniversitarios.setStyle(noButtonFrame);
+            btnExit.setStyle(noButtonFrame);
             this.btnExitRef = btnExit;
 
             this.btnFiftyRef = btnFifty;
@@ -546,9 +552,9 @@ public class JogoDoMilhao extends Application {
             b.setFont(Font.font("Arial Black", FontWeight.BOLD, 30));
             b.setAlignment(Pos.CENTER_LEFT);
             b.setTextFill(Color.WHITE);
-            b.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;");
-            b.setOnMouseEntered(e -> { if (roundActive && lastSelectedButton != b) b.setStyle("-fx-background-color: #f44336; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;"); });
-            b.setOnMouseExited(e -> { if (roundActive && lastSelectedButton != b) b.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;"); });
+            b.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
+            b.setOnMouseEntered(e -> { if (roundActive && lastSelectedButton != b) b.setStyle("-fx-background-color: #f44336; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"); });
+            b.setOnMouseExited(e -> { if (roundActive && lastSelectedButton != b) b.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"); });
             return b;
         }
 
@@ -1084,7 +1090,7 @@ public class JogoDoMilhao extends Application {
                 resetButtonColors();
                 lastSelectedButton = btn;
                 awaitingConfirmation = true;
-                btn.setStyle("-fx-background-color: #F9A825; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;");
+                btn.setStyle("-fx-background-color: #F9A825; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
                 if (areYouSurePlayer != null) try {
                     areYouSurePlayer.stop();
                     areYouSurePlayer.play();
@@ -1154,7 +1160,7 @@ public class JogoDoMilhao extends Application {
 
                 // Mostra o erro e a resposta correta simultaneamente na própria tela.
                 // A alternativa escolhida fica cinza e a correta fica verde.
-                btn.setStyle("-fx-background-color: #616161; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;");
+                btn.setStyle("-fx-background-color: #616161; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
                 Button correctButton = buttonForAnswer(q.correct);
                 if (correctButton != null) {
                     correctButton.setStyle("-fx-background-color: #2E7D32; -fx-background-radius: 20; -fx-border-color: gold; -fx-border-width: 3;");
@@ -1279,10 +1285,10 @@ public class JogoDoMilhao extends Application {
         }
 
         private void resetButtonColors() {
-            btnA.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;");
-            btnB.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;");
-            btnC.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;");
-            btnD.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;");
+            btnA.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
+            btnB.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
+            btnC.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
+            btnD.setStyle("-fx-background-color: #d32f2f; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;");
         }
 
         private void stopCorrectAnswerBlink() {
@@ -1296,9 +1302,9 @@ public class JogoDoMilhao extends Application {
             stopCorrectAnswerBlink();
             correctAnswerBlink = new Timeline(
                     new KeyFrame(Duration.seconds(0.2), e -> btn.setStyle(
-                            "-fx-background-color: transparent; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;")),
+                            "-fx-background-color: transparent; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;")),
                     new KeyFrame(Duration.seconds(0.4), e -> btn.setStyle(
-                            "-fx-background-color: " + colorHex + "; -fx-background-radius: 20; -fx-border-color: white; -fx-border-width: 2;"))
+                            "-fx-background-color: " + colorHex + "; -fx-background-radius: 20; -fx-border-color: transparent; -fx-border-width: 0; -fx-border-insets: 0; -fx-background-insets: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"))
             );
             correctAnswerBlink.setCycleCount(Timeline.INDEFINITE);
             correctAnswerBlink.play();
