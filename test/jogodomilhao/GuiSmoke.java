@@ -327,6 +327,20 @@ public final class GuiSmoke extends Application {
             }
             expect(button("Pular").getGraphic() != null,
                     "Vector skip icon lost after changing resolution");
+            // Compare real font metrics against the rendered button's width.
+            // This detects the 'Universitár...' clipping reported on screen.
+            Button university = button("Universitários");
+            javafx.scene.text.Text universityText =
+                    new javafx.scene.text.Text(university.getText());
+            universityText.setFont(university.getFont());
+            double required = universityText.getLayoutBounds().getWidth()
+                    + university.getGraphic().getBoundsInParent().getWidth()
+                    + university.getGraphicTextGap()
+                    + university.getPadding().getLeft()
+                    + university.getPadding().getRight() + 8;
+            expect(university.getWidth() + 1 >= required,
+                    "Universitários text is clipped at " + width + "x" + height
+                    + ": button=" + university.getWidth() + ", requires=" + required);
             captureHud(width, height);
             System.out.println("PASS: HUD viewport and all answers at "
                     + width + "x" + height + ", viewport=" + viewportWidth + "x" + viewportHeight);
@@ -368,8 +382,94 @@ public final class GuiSmoke extends Application {
                 }
                 scroller.setVvalue(0.0);
                 System.out.println("PASS: Long question and long answers remain scroll-accessible on 800x600");
-                next.run();
+                testStyledAlert(next);
             });
+        });
+    }
+
+    private void testStyledAlert(Runnable onDone) {
+        javafx.stage.Stage alert = GameAlert.createDialog(window,
+                "Você desistiu! \n Você saiu do jogo com R$ 1000");
+        alert.show();
+        later(0.35, () -> {
+            javafx.scene.Parent root = alert.getScene().getRoot();
+            root.applyCss();
+            root.layout();
+            javafx.scene.control.Label title = (javafx.scene.control.Label)
+                    root.lookup("#game-alert-title");
+            javafx.scene.control.Label value = (javafx.scene.control.Label)
+                    root.lookup("#game-alert-value");
+            javafx.scene.control.Label body = (javafx.scene.control.Label)
+                    root.lookup("#game-alert-message");
+            javafx.scene.control.Button close = (javafx.scene.control.Button)
+                    root.lookup("#game-alert-ok");
+            javafx.scene.control.ScrollPane scroll =
+                    (javafx.scene.control.ScrollPane) root.lookup("#game-alert-scroll");
+
+            expect(title != null && title.getText().equals("VOCÊ DESISTIU"),
+                    "Dialog must show contextual heading");
+            expect(value != null && value.getText().equals("R$ 1.000"),
+                    "Dialog must preserve and format the exact award");
+            expect(body != null && body.isWrapText()
+                            && body.getText().contains("Você saiu do jogo com"),
+                    "Message must be legible and preserve its meaning");
+            expect(close != null && close.getText().equals("CONTINUAR")
+                            && !close.getStyle().contains("red"),
+                    "Dialog button must match the gold theme");
+            expect(scroll != null && scroll.isFitToWidth()
+                            && scroll.getVbarPolicy()
+                                == javafx.scene.control.ScrollPane.ScrollBarPolicy.AS_NEEDED,
+                    "Dialog text needs vertical scrolling to avoid clipping");
+            expect(alert.getOwner() == window && alert.getWidth() <=
+                            javafx.stage.Screen.getPrimary().getVisualBounds().getWidth(),
+                    "Dialog must belong to the active game and fit the screen");
+
+            try {
+                java.io.File folder = new java.io.File("build/hud-previews");
+                if (!folder.exists() && !folder.mkdirs()) {
+                    throw new java.io.IOException("Cannot create preview directory");
+                }
+                javafx.scene.image.WritableImage screenshot = alert.getScene().snapshot(null);
+                javax.imageio.ImageIO.write(
+                        javafx.embed.swing.SwingFXUtils.fromFXImage(screenshot, null),
+                        "png", new java.io.File(folder, "dialog-desistencia.png"));
+            } catch (Exception e) {
+                throw new AssertionError("Unable to capture dialog", e);
+            }
+
+            close.fire();
+            expect(!alert.isShowing(), "OK should dismiss the modal");
+            testLongStyledAlert(onDone);
+        });
+    }
+
+    private void testLongStyledAlert(Runnable onDone) {
+        javafx.stage.Stage alert = GameAlert.createDialog(window,
+                "Resposta errada!\n\nA resposta correta era: D) "
+                + "Esta é uma resposta de teste muito longa e deve permanecer "
+                + "totalmente acessível por meio de rolagem na janela de mensagens."
+                + "\n\nVocê saiu com R$ 25000");
+        alert.show();
+        later(0.3, () -> {
+            javafx.scene.Parent root = alert.getScene().getRoot();
+            root.applyCss();
+            root.layout();
+            javafx.scene.control.Label title = (javafx.scene.control.Label)
+                    root.lookup("#game-alert-title");
+            javafx.scene.control.Label value = (javafx.scene.control.Label)
+                    root.lookup("#game-alert-value");
+            javafx.scene.control.Label body = (javafx.scene.control.Label)
+                    root.lookup("#game-alert-message");
+            expect(title != null && title.getText().equals("RESPOSTA INCORRETA"),
+                    "Wrong answer message heading changed");
+            expect(body != null && body.isWrapText()
+                            && body.getText().contains("resposta de teste muito longa"),
+                    "Long answer should not be cut");
+            expect(value != null && value.getText().equals("R$ 25.000"),
+                    "Long result award is incorrect");
+            alert.close();
+            System.out.println("PASS: Styled modal results, payout, long messages and close button.");
+            onDone.run();
         });
     }
 
