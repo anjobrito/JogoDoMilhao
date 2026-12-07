@@ -95,10 +95,12 @@ public final class GuiSmoke extends Application {
             expect(presentation.getBackground() != null
                             && !presentation.getBackground().getImages().isEmpty(),
                     "Welcome artwork did not load");
-            String welcomeUrl = presentation.getBackground().getImages().get(0)
-                    .getImage().getUrl();
-            expect(welcomeUrl != null && welcomeUrl.endsWith(".png"),
-                    "User's local PNG must be preferred over bundled JPG: " + welcomeUrl);
+            javafx.scene.image.Image displayedArtwork =
+                    presentation.getBackground().getImages().get(0).getImage();
+            // The test creates a 3x3 customized PNG; the bundled JPG is larger.
+            // JavaFX 8 lacks Image.getUrl(), so check which pixels were loaded.
+            expect(displayedArtwork.getWidth() == 3 && displayedArtwork.getHeight() == 3,
+                    "User's local PNG must be preferred over bundled JPG");
             System.out.println("PASS: Personalized PNG welcome artwork takes precedence.");
 
             button("▶ Jogar").fire();
