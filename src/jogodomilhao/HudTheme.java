@@ -81,8 +81,18 @@ public final class HudTheme {
         result.setFont(Font.font("Arial Black", FontWeight.BOLD, 15));
         result.setMinHeight(49);
         result.setMaxHeight(58);
-        result.setMinWidth(RegionSize.MIN_HELP_WIDTH);
-        result.setPrefWidth(176);
+        // The university label used to be truncated ("Universitár...").
+        // Reserve the full text + icon width; FlowPane wraps on narrow TVs.
+        javafx.scene.text.Text measure = new javafx.scene.text.Text(label);
+        measure.setFont(result.getFont());
+        double textWidth = Math.ceil(measure.getLayoutBounds().getWidth());
+        double iconWidth = Math.ceil(result.getGraphic().getBoundsInParent().getWidth());
+        double minimum = "university".equals(kind) ? 252.0 : 176.0;
+        double exactWidth = Math.max(minimum, textWidth + iconWidth + 10 + 44);
+        result.setMinWidth(exactWidth);
+        result.setPrefWidth(exactWidth);
+        result.setMaxWidth(exactWidth);
+        result.setTooltip(new javafx.scene.control.Tooltip(label));
         result.setTextFill(Color.web("#fff6d9"));
         final String normal = helpStyle(kind, false);
         final String bright = helpStyle(kind, true);
