@@ -111,9 +111,33 @@ public final class GuiSmoke extends Application {
                     "User's local PNG must be preferred over bundled JPG");
             System.out.println("PASS: Personalized PNG welcome artwork takes precedence.");
 
-            assertNoWhiteFrame("▶ Jogar");
-            assertNoWhiteFrame("❌ Sair");
-            button("▶ Jogar").fire();
+            assertNoWhiteFrame("INICIO");
+            assertNoWhiteFrame("SAIR");
+            expect(button("INICIO").getWidth() == 170
+                            && button("INICIO").getHeight() == 51,
+                    "Start button size must match reference proportions");
+            expect(button("SAIR").getWidth() == 170
+                            && button("SAIR").getHeight() == 51,
+                    "Exit button size must match reference proportions");
+            expect(button("INICIO").getParent() instanceof javafx.scene.layout.HBox,
+                    "Start menu buttons must be on the same horizontal row");
+            javafx.scene.layout.HBox startMenu =
+                    (javafx.scene.layout.HBox) button("INICIO").getParent();
+            expect(startMenu.getChildren().contains(button("SAIR")),
+                    "Both welcome buttons must be in the same horizontal menu");
+            expect(Math.abs(startMenu.getLayoutX() - (
+                    (window.getScene().getWidth() - 468) / 2.0 - 22)) <= 2,
+                    "Welcome menu horizontal alignment changed");
+            expect(Math.abs(startMenu.getLayoutY()
+                    - window.getScene().getHeight() * 0.806) <= 2,
+                    "Welcome menu vertical alignment changed");
+            ComboBox<String> startLanguage = language();
+            expect(startLanguage.getLayoutX() >= window.getScene().getWidth() * 0.65
+                            && startLanguage.getLayoutY() > startMenu.getLayoutY(),
+                    "Language selector must sit in the lower-right corner");
+            expect(startLanguage.getItems().size() == 2,
+                    "Both language options must remain available");
+            button("INICIO").fire();
             later(3.4, () -> {
                 expect(window.getScene().getRoot() instanceof BorderPane,
                         "Game stage missing");
