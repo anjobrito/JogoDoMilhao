@@ -54,8 +54,9 @@ public final class GuiSmoke extends Application {
     private void assertNoWhiteFrame(String label) {
         String style = button(label).getStyle();
         expect(style != null && !style.contains("-fx-border-color: white")
-                        && style.contains("-fx-border-width: 0")
-                        && style.contains("-fx-background-insets: 0"),
+                        && style.contains("-fx-background-insets:")
+                        && (style.contains("-fx-border-width: 0")
+                            || style.contains("-fx-border-color: #48270c")),
                 "White outline still present on button " + label + ": " + style);
     }
 
@@ -113,6 +114,19 @@ public final class GuiSmoke extends Application {
 
             assertNoWhiteFrame("INICIO");
             assertNoWhiteFrame("SAIR");
+            for (String name : new String[]{"INICIO", "SAIR"}) {
+                Button menuButton = button(name);
+                String style = menuButton.getStyle();
+                expect(style.contains("-fx-font-family: 'Arial Black'")
+                                && style.contains("linear-gradient")
+                                && style.contains("#48270c"),
+                        "Welcome button lost metallic gold style: " + name);
+                expect(menuButton.getOnMouseEntered() != null
+                                && menuButton.getOnMouseExited() != null
+                                && menuButton.getOnMousePressed() != null
+                                && menuButton.getOnMouseReleased() != null,
+                        "Metallic button hover/press feedback missing: " + name);
+            }
             expect(button("INICIO").getWidth() == 170
                             && button("INICIO").getHeight() == 51,
                     "Start button size must match reference proportions");
@@ -137,6 +151,11 @@ public final class GuiSmoke extends Application {
                     "Language selector must sit in the lower-right corner");
             expect(startLanguage.getItems().size() == 2,
                     "Both language options must remain available");
+            expect(startLanguage.getStyle().contains("#c2943a")
+                            && startLanguage.getStyle().contains("linear-gradient")
+                            && startLanguage.getButtonCell() != null
+                            && startLanguage.getButtonCell().getStyle().contains("Arial Black"),
+                    "Welcome language selector lost blue-gold metallic finish");
             button("INICIO").fire();
             later(3.4, () -> {
                 expect(window.getScene().getRoot() instanceof BorderPane,
