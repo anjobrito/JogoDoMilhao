@@ -25,6 +25,17 @@ jobs:
         run: |
           mkdir -p build/ci
           find src -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 -d build/ci
+      - name: Run actual Java question logic regression checks
+        run: |
+          mkdir -p build/ci/jogodomilhao build/test
+          cp src/jogodomilhao/questions_PT.txt src/jogodomilhao/questions_EN.txt build/ci/jogodomilhao/
+          cp -r src/jogodomilhao/images build/ci/jogodomilhao/images
+          cp -r src/jogodomilhao/sounds build/ci/jogodomilhao/sounds
+          find test -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 -cp build/ci -d build/test
+          java -Dfile.encoding=UTF-8 -cp build/ci:build/test jogodomilhao.RegressionChecks
+          cmp questions_PT.txt src/jogodomilhao/questions_PT.txt
+          cmp questions_EN.txt src/jogodomilhao/questions_EN.txt
+
       - name: Validate question banks
         shell: bash
         run: |
