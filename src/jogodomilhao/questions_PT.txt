@@ -128,3 +128,39 @@ EXPERT|Qual escritor argentino é autor da coletânea de contos Ficções?|Jorge
 EXPERT|Qual processo termodinâmico ocorre sem troca de calor com o ambiente?|Isotérmico|Isobárico|Adiabático|Isocórico|C
 EXPERT|Qual batalha de 1815 marcou a derrota final de Napoleão Bonaparte?|Austerlitz|Trafalgar|Waterloo|Leipzig|C
 EXPERT|Qual cientista introduziu o conceito de entropia na formulação da segunda lei da termodinâmica?|Rudolf Clausius|Max Planck|Ludwig Boltzmann|Sadi Carnot|A
+EASY|Qual personagem da Turma da Mônica costuma trocar o R pelo L ao falar?|Cascão|Cebolinha|Franjinha|Chico Bento|B
+EASY|Qual personagem da Turma da Mônica é conhecido por evitar tomar banho?|Chico Bento|Cebolinha|Franjinha|Cascão|D
+EASY|No folclore brasileiro, quem usa um gorro vermelho e tem uma perna só?|Saci-Pererê|Curupira|Boitatá|Boto-cor-de-rosa|A
+EASY|Qual personagem do Sítio do Picapau Amarelo é uma boneca de pano que fala?|Narizinho|Cuca|Emília|Dona Benta|C
+MEDIUM|Em Castelo Rá-Tim-Bum, qual é o nome do menino aprendiz de feiticeiro que mora no castelo?|Etevaldo|Nino|Bongô|Telekid|B
+MEDIUM|Qual ser do folclore brasileiro é conhecido por ter os pés voltados para trás?|Saci-Pererê|Iara|Boto-cor-de-rosa|Curupira|D
+MEDIUM|Na Turma da Mônica, qual personagem gosta especialmente de comer melancia?|Magali|Mônica|Rosinha|Marina|A
+MEDIUM|No filme O Auto da Compadecida, quem acompanha João Grilo em suas aventuras?|Severino|Padre João|Chicó|Eurico|C
+HARD|Qual personagem do Sítio do Picapau Amarelo é representado por um sabugo de milho?|Visconde de Sabugosa|Rabicó|Pedrinho|Marquês de Rabicó|A
+HARD|Qual cachorro azul estrelou as primeiras tirinhas de Mauricio de Sousa, em 1959?|Floquinho|Monicão|Mingau|Bidu|D
+HARD|Em Castelo Rá-Tim-Bum, qual é o nome da cobra falante que mora no castelo?|Adelaide|Morgana|Celeste|Caipora|C
+EXPERT|Em Castelo Rá-Tim-Bum, como se chama a dupla de cientistas que realiza experimentos?|Nino e Etevaldo|Tíbio e Perônio|Bongô e Telekid|Victor e Dr. Abobrinha|B
+EASY|Qual piloto brasileiro conquistou três títulos mundiais de Fórmula 1 e morreu em 1994?|Nelson Piquet|Ayrton Senna|Rubens Barrichello|Emerson Fittipaldi|B
+EASY|Qual jogador brasileiro é conhecido como o Rei do Futebol?|Garrincha|Romário|Zico|Pelé|D
+EASY|Qual cantora brasileira ficou conhecida como a Rainha do Rock Brasileiro?|Rita Lee|Elis Regina|Gal Costa|Maria Bethânia|A
+EASY|Qual apresentadora brasileira recebeu o apelido de Rainha dos Baixinhos?|Eliana|Angélica|Xuxa|Hebe Camargo|C
+MEDIUM|Qual cartunista brasileiro criou a Turma da Mônica?|Ziraldo|Henfil|Angeli|Mauricio de Sousa|D
+MEDIUM|Qual atriz brasileira concorreu ao Oscar por sua atuação no filme Central do Brasil?|Glória Pires|Fernanda Montenegro|Marília Pêra|Sônia Braga|B
+MEDIUM|Qual compositora brasileira escreveu a marcha carnavalesca Ó Abre Alas?|Carmen Miranda|Elis Regina|Chiquinha Gonzaga|Dolores Duran|C
+MEDIUM|Qual escritor brasileiro é o autor do romance Capitães da Areia?|Jorge Amado|José de Alencar|Graciliano Ramos|Lima Barreto|A
+HARD|Qual cantor e compositor foi um dos principais nomes da Tropicália ao lado de Gilberto Gil?|Milton Nascimento|Caetano Veloso|Roberto Carlos|Djavan|B
+HARD|Qual cientista brasileiro identificou o parasita causador da doença de Chagas?|Carlos Chagas|Oswaldo Cruz|Adolfo Lutz|Vital Brazil|A
+HARD|Qual cineasta brasileiro dirigiu Deus e o Diabo na Terra do Sol, lançado em 1964?|Walter Salles|Nelson Pereira dos Santos|Fernando Meirelles|Glauber Rocha|D
+EXPERT|Qual escritora brasileira publicou Quarto de Despejo: Diário de uma Favelada, em 1960?|Clarice Lispector|Cecília Meireles|Carolina Maria de Jesus|Lygia Fagundes Telles|C
+EASY|No filme Forrest Gump, como a inteligência de Forrest é descrita durante a infância?|Com QI abaixo da média|Como a de um cientista genial|Como a de um agente secreto|Como a de um professor universitário|A
+EASY|Em Toy Story, qual brinquedo se apresenta como patrulheiro espacial?|Woody|Rex|Buzz Lightyear|Sr. Cabeça de Batata|C
+EASY|Em Star Wars, qual pequeno mestre Jedi tem pele verde e orelhas pontudas?|Obi-Wan Kenobi|Yoda|Mace Windu|Qui-Gon Jinn|B
+EASY|Em Harry Potter, como se chama a coruja de estimação de Harry?|Fawkes|Bicuço|Scabbers|Edwiges|D
+MEDIUM|Em De Volta para o Futuro, qual carro é transformado em uma máquina do tempo?|DeLorean|Ferrari Testarossa|Ford Mustang|Chevrolet Camaro|A
+MEDIUM|No filme Matrix (1999), qual pílula Neo escolhe para descobrir a verdade?|Azul|Verde|Amarela|Vermelha|D
+MEDIUM|No universo do Pantera Negra, qual é o nome do reino governado por T'Challa?|Asgard|Wakanda|Genosha|Latvéria|B
+MEDIUM|No filme Procurando Nemo, como se chama o pai de Nemo?|Dory|Gill|Marlin|Bruce|C
+HARD|Em O Senhor dos Anéis, qual hobbit acompanha Frodo até o Monte da Perdição?|Pippin|Merry|Bilbo|Samwise Gamgee|D
+HARD|No filme Forrest Gump, em qual esporte Forrest representa os Estados Unidos internacionalmente?|Basquete|Beisebol|Tênis de mesa|Natação|C
+HARD|Em Jurassic Park (1993), qual é a profissão do Dr. Alan Grant?|Paleontólogo|Astrônomo|Veterinário|Arqueólogo|A
+EXPERT|No filme Blade Runner (1982), qual corporação fabrica os replicantes?|Umbrella Corporation|Tyrell Corporation|Weyland-Yutani|Cyberdyne Systems|B
