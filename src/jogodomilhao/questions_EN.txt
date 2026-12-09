@@ -289,3 +289,30 @@ MEDIUM|Which Renaissance artist painted The Birth of Venus?|Sandro Botticelli|Ca
 MEDIUM|On the web, what does the acronym HTML stand for?|High Transfer Machine Link|Home Text Media Layout|Hyper Tool Management Logic|HyperText Markup Language|D
 MEDIUM|Which digits are used in the binary numeral system?|Two and three|Five and ten|Zero and one|One and two|C
 MEDIUM|Which programmer created the Linux operating system kernel?|Dennis Ritchie|Linus Torvalds|Bill Gates|Steve Wozniak|B
+HARD|Triton is a large moon of which planet in our Solar System?|Jupiter|Saturn|Uranus|Neptune|D
+HARD|Which dwarf planet lies in the main asteroid belt between Mars and Jupiter?|Eris|Haumea|Ceres|Pluto|C
+HARD|In what year was the Hubble Space Telescope launched?|2015|1990|1977|2001|B
+HARD|In a redox reaction, what happens to a species that is oxidized?|It loses electrons|It gains electrons|It necessarily loses protons|It gains neutrons|A
+HARD|Atoms of the same element with different numbers of neutrons are called what?|Isobars|Isotones|Allotropes|Isotopes|D
+HARD|What is the molecular formula of benzene?|CH4|C6H12O6|C6H6|C2H6|C
+HARD|Which substance is an important component of fungal cell walls?|Lignin|Chitin|Pure cellulose|Peptidoglycan|B
+HARD|During which stage of mitosis do sister chromatids normally separate?|Anaphase|Prophase|Metaphase|Telophase|A
+HARD|Which type of cell division halves the chromosome number to form gametes?|Mitosis|Binary fission|Budding|Meiosis|D
+HARD|In what year was the Treaty of Tordesillas signed?|1580|1453|1494|1500|C
+HARD|In what year did King John of England seal Magna Carta?|1492|1215|1066|1348|B
+HARD|In what year did Haiti declare independence from France?|1804|1776|1848|1910|A
+HARD|In what year did São Paulo's Modern Art Week take place?|1888|1937|1950|1922|D
+HARD|In what year did the War of Canudos in Bahia end?|1914|1930|1897|1822|C
+HARD|In which Brazilian city did the Vaccine Revolt take place in 1904?|Belo Horizonte|Rio de Janeiro|Salvador|Recife|B
+HARD|Who directed the 1941 film Citizen Kane?|Orson Welles|Alfred Hitchcock|Billy Wilder|John Ford|A
+HARD|Which Japanese filmmaker directed Seven Samurai (1954)?|Yasujirō Ozu|Hayao Miyazaki|Takeshi Kitano|Akira Kurosawa|D
+HARD|Who directed 2001: A Space Odyssey (1968)?|Ridley Scott|George Lucas|Stanley Kubrick|Steven Spielberg|C
+HARD|In classic Star Trek, what is Captain Kirk's USS Enterprise registry number?|NCC-2000|NCC-1701|NCC-74656|NCC-1864|B
+HARD|In Doctor Who, what does TARDIS originally stand for?|Time And Relative Dimension In Space|Travel And Rapid Discovery In Space|Temporal And Rotational Device In Space|Time And Radio Detection In Space|A
+HARD|Which actor played Gollum through motion capture in The Lord of the Rings trilogy?|Elijah Wood|Ian McKellen|Viggo Mortensen|Andy Serkis|D
+HARD|What is the decimal value of binary number 1010?|12|14|10|8|C
+HARD|What is Euclid's algorithm traditionally used to calculate?|An approximate square root|Greatest common divisor|Least common multiple directly|Digits of pi|B
+HARD|In SQL, which operation combines rows from two tables using a matching condition?|JOIN|DELETE|TRUNCATE|ROLLBACK|A
+HARD|Which Italian writer authored The Name of the Rose?|Italo Calvino|Primo Levi|Dante Alighieri|Umberto Eco|D
+HARD|In Dune, what is the desert planet famous for the spice called?|Giedi Prime|Kaitain|Arrakis|Caladan|C
+HARD|In the novel Frankenstein, what is the first name of the scientist who creates the creature?|Robert|Victor|Henry|Edward|B
