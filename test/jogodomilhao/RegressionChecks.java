@@ -86,11 +86,11 @@ public final class RegressionChecks {
             else if (q.difficulty == JogoDoMilhao.Difficulty.HARD) hard++;
             else if (q.difficulty == JogoDoMilhao.Difficulty.EXPERT) expert++;
         }
-        verify(easy == 48, language + " EASY tier count: " + easy);
-        verify(medium == ("pt".equals(language) ? 57 : 68),
+        verify(easy == 120, language + " EASY tier count: " + easy);
+        verify(medium == ("pt".equals(language) ? 99 : 110),
                 language + " MEDIUM tier count: " + medium);
-        verify(hard == 45, language + " HARD tier count: " + hard);
-        verify(expert == 15, language + " EXPERT tier count: " + expert);
+        verify(hard == 72, language + " HARD tier count: " + hard);
+        verify(expert == 24, language + " EXPERT tier count: " + expert);
         verify(game.size() == 1, "Only first question should be reserved");
         verify(prizes.size() == 10 && prizes.get(9) == 1000000,
                 "Prize ladder must end at 1,000,000");
@@ -388,6 +388,129 @@ public final class RegressionChecks {
         }
     }
 
+
+    /**
+     * 24 complete games without skipping use all 72 HARD questions and
+     * all 24 EXPERT questions exactly once. Additional targeted scenarios
+     * spend both skips at the same difficulty and prove its cycle capacity.
+     *
+     * Each run has its own fresh persistent history. Unlike the seven-game
+     * smoke test, this verifies the new capacities, not merely one week
+     * of user sessions.
+     */
+    private static void testExpandedCapacity(
+            String language, JogoDoMilhao.Difficulty skipTier, int games)
+            throws Exception {
+        String previousHome = System.getProperty("user.home");
+        Path isolated = Files.createTempDirectory("jdm-capacity-" + language + "-");
+        System.setProperty("user.home", isolated.toString());
+        try {
+            Set<String> seen = new HashSet<>();
+            for (int match = 0; match < games; match++) {
+                Object g = screen(language);
+                call(g, "loadPrizes", new Class<?>[0]);
+                call(g, "loadQuestions", new Class<?>[0]);
+                List<JogoDoMilhao.Question> first = field(g, "questions");
+                verify(first.size() == 1,
+                        "Capacity test: failed to open match " + (match + 1));
+                for (int round = 0; round < 10; round++) {
+                    JogoDoMilhao.Difficulty tier = (JogoDoMilhao.Difficulty)
+                            call(g, "difficultyForRound", new Class<?>[]{int.class}, round);
+                    JogoDoMilhao.Question q = round == 0 ? first.get(0)
+                            : (JogoDoMilhao.Question) call(g,
+                                    "selectUnusedQuestion",
+                                    new Class<?>[]{JogoDoMilhao.Difficulty.class}, tier);
+                    verify(q != null && q.difficulty == tier,
+                            "Missing or wrong-tier question at match " + (match + 1));
+                    verify(seen.add(q.text.toLowerCase(java.util.Locale.ROOT)),
+                            "Repeated question before advertised capacity: " + q.text);
+                    call(g, "markQuestionAsUsed",
+                            new Class<?>[]{JogoDoMilhao.Question.class}, q);
+                    if (tier == skipTier
+                            && (round == 0 || round == 4 || round == 7 || round == 9)) {
+                        for (int skip = 0; skip < 2; skip++) {
+                            JogoDoMilhao.Question replacement =
+                                    (JogoDoMilhao.Question) call(g,
+                                            "selectUnusedQuestion",
+                                            new Class<?>[]{JogoDoMilhao.Difficulty.class}, tier);
+                            verify(replacement != null && replacement.difficulty == tier,
+                                    "No skip replacement in " + tier);
+                            verify(seen.add(replacement.text.toLowerCase(
+                                            java.util.Locale.ROOT)),
+                                    "Repeated skipped question before capacity: " + replacement.text);
+                            call(g, "markQuestionAsUsed",
+                                    new Class<?>[]{JogoDoMilhao.Question.class}, replacement);
+                        }
+                    }
+                }
+                Path history = (Path) call(g, "getQuestionHistoryFile", new Class<?>[0]);
+                List<String> saved = Files.readAllLines(history, StandardCharsets.UTF_8);
+                verify(saved.size() == seen.size(),
+                        "Expanded history did not grow; " + match
+                                + " matches, saved=" + saved.size()
+                                + ", shown=" + seen.size());
+            }
+            int expected = games * (skipTier == null ? 10 : 12);
+            verify(seen.size() == expected,
+                    "Expected " + expected + " unique shown questions, got " + seen.size());
+            System.out.println("PASS: expanded bank " + language + ", "
+                    + games + " continuous games, "
+                    + (skipTier == null ? "without skips" : "two skips in " + skipTier)
+                    + ", " + expected + " unique questions");
+        } finally {
+            System.setProperty("user.home", previousHome);
+        }
+    }
+
+    private static void testNewExpandedQuestions(String language) throws Exception {
+        Object g = screen(language);
+        call(g, "loadPrizes", new Class<?>[0]);
+        call(g, "loadQuestions", new Class<?>[0]);
+        List<JogoDoMilhao.Question> pool = field(g, "questionPool");
+        String[][] samples = language.equals("pt")
+                ? new String[][] {
+                    {"Quantos vértices possui um cubo?", "Oito", "EASY"},
+                    {"Qual instrumento de percussão é formado por dois discos", "Pratos", "EASY"},
+                    {"Qual aparelho é utilizado para medir a pressão atmosférica?", "Barômetro", "EASY"},
+                    {"Qual organela celular", "", ""},
+                    {"Qual elemento químico tem símbolo K", "Potássio", "MEDIUM"},
+                    {"Em Forrest Gump, qual amigo de Forrest", "Bubba", "MEDIUM"},
+                    {"Qual é a fórmula molecular do benzeno?", "C6H6", "HARD"},
+                    {"Qual escritor italiano é o autor de O Nome da Rosa?", "Umberto Eco", "HARD"},
+                    {"Qual exoplaneta descoberto em 1995", "51 Pegasi b", "EXPERT"},
+                    {"Quem dirigiu o longa de animação japonês Akira", "Katsuhiro Otomo", "EXPERT"}
+                }
+                : new String[][] {
+                    {"How many vertices does a cube have?", "Eight", "EASY"},
+                    {"Which percussion instrument consists of two metal disks", "Cymbals", "EASY"},
+                    {"Which instrument measures atmospheric pressure?", "Barometer", "EASY"},
+                    {"Which cell structure modifies and packages proteins", "Golgi apparatus", "MEDIUM"},
+                    {"Which chemical element has the symbol K?", "Potassium", "MEDIUM"},
+                    {"In Forrest Gump, which friend dreams", "Bubba", "MEDIUM"},
+                    {"What is the molecular formula of benzene?", "C6H6", "HARD"},
+                    {"Which Italian writer authored The Name of the Rose?", "Umberto Eco", "HARD"},
+                    {"Which exoplanet discovered in 1995", "51 Pegasi b", "EXPERT"},
+                    {"Who directed the 1988 Japanese animated feature Akira?", "Katsuhiro Otomo", "EXPERT"}
+                };
+        for (String[] sample : samples) {
+            if (sample[1].isEmpty()) continue;
+            JogoDoMilhao.Question found = null;
+            for (JogoDoMilhao.Question q : pool) {
+                if (q.text.startsWith(sample[0])) {
+                    found = q;
+                    break;
+                }
+            }
+            verify(found != null, "New expansion missing: " + sample[0]);
+            verify(correctAnswer(found).equals(sample[1]),
+                    "Incorrect new answer: " + sample[0]);
+            verify(found.difficulty.name().equals(sample[2]),
+                    "Incorrect tier: " + sample[0]);
+        }
+        System.out.println("PASS: bilingual new question answer keys, Brazilian culture, "
+                + "film, geography, science and expert trivia");
+    }
+
     private static void testSoundResolution() throws Exception {
         JogoDoMilhao app = new JogoDoMilhao();
         Method method = JogoDoMilhao.class.getDeclaredMethod("locateSound", String.class);
@@ -407,10 +530,12 @@ public final class RegressionChecks {
     public static void main(String[] args) throws Exception {
         Path isolatedHome = Files.createTempDirectory("jogodomilhao-regression-");
         System.setProperty("user.home", isolatedHome.toString());
-        testBank("pt", 165);
+        testBank("pt", 315);
         testNewCultureQuestions("pt");
-        testBank("en", 176);
+        testNewExpandedQuestions("pt");
+        testBank("en", 326);
         testNewCultureQuestions("en");
+        testNewExpandedQuestions("en");
         testHistoryCycle();
         testTierExhaustion("pt");
         testTierExhaustion("en");
@@ -422,6 +547,13 @@ public final class RegressionChecks {
                 testSevenHumanPlaythroughs(lang, tier, true);
                 testSevenHumanPlaythroughs(lang, tier, false);
             }
+        }
+        for (String lang : new String[]{"pt", "en"}) {
+            testExpandedCapacity(lang, null, 24);
+            testExpandedCapacity(lang, JogoDoMilhao.Difficulty.EASY, 24);
+            testExpandedCapacity(lang, JogoDoMilhao.Difficulty.MEDIUM, 19);
+            testExpandedCapacity(lang, JogoDoMilhao.Difficulty.HARD, 14);
+            testExpandedCapacity(lang, JogoDoMilhao.Difficulty.EXPERT, 8);
         }
         testSoundResolution();
         System.out.println("PASS: " + assertions + " headless regression assertions");
