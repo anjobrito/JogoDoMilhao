@@ -1,95 +1,316 @@
-Qual é a capital do Brasil?|São Paulo|Brasília|Rio de Janeiro|Salvador|B
-Quem escreveu "Dom Casmurro"?|Machado de Assis|José de Alencar|Carlos Drummond de Andrade|Jorge Amado|A
-Qual é o maior planeta do sistema solar?|Terra|Marte|Júpiter|Saturno|C
-Em que ano o Brasil foi descoberto?|1500|1492|1808|1822|A
-Qual o idioma oficial do Brasil?|Português|Espanhol|Inglês|Francês|A
-Qual é o símbolo químico do ouro?|Au|Ag|Fe|Pb|A
-Quem pintou "Mona Lisa"?|Vincent Van Gogh|Leonardo da Vinci|Pablo Picasso|Claude Monet|B
-Qual é o país mais populoso do mundo?|Índia|Estados Unidos|China|Rússia|C
-Qual é a moeda oficial do Japão?|Yen|Dólar|Euro|Peso|A
-Qual o elemento principal do ar que respiramos?|Oxigênio|Nitrogênio|Dióxido de Carbono|Hélio|B
-Qual é a capital da França?|Paris|Londres|Berlim|Madri|A
-Quem descobriu a América?|Cristóvão Colombo|Pedro Álvares Cabral|Vasco da Gama|Fernão de Magalhães|A
-Qual o maior oceano do planeta?|Atlântico|Índico|Ártico|Pacífico|D
-Em que continente fica a Argentina?|África|Europa|América do Sul|Ásia|C
-Qual é o time brasileiro com mais títulos da Copa Libertadores?|Santos|Palmeiras|Grêmio|São Paulo|B
-Quem foi o primeiro presidente do Brasil?|Getúlio Vargas|Juscelino Kubitschek|Deodoro da Fonseca|Dilma Rousseff|C
-Qual a fórmula química da água?|H2O|CO2|NaCl|O2|A
-Qual é a capital da Argentina?|Buenos Aires|Montevidéu|Santiago|Lima|A
-Qual o esporte mais popular do Brasil?|Futebol|Vôlei|Basquete|Tênis|A
-Qual é a maior floresta tropical do mundo?|Floresta Amazônica|Floresta Negra|Taiga|Cerrado|A
-Qual é o maior deserto do mundo?|Sahara|Gobi|Kalahari|Atacama|A
-Qual é o animal símbolo da Austrália?|Canguru|Leão|Elefante|Panda|A
-Qual é o planeta conhecido como "Planeta Vermelho"?|Júpiter|Marte|Vênus|Mercúrio|B
-Qual é a capital da Espanha?|Barcelona|Madri|Valência|Sevilha|B
-Quem escreveu "O Pequeno Príncipe"?|Antoine de Saint-Exupéry|Victor Hugo|Charles Dickens|Mark Twain|A
-Qual é o maior rio do mundo?|Nilo|Amazonas|Mississippi|Yangtzé|B
-Qual é o metal mais leve?|Ouro|Alumínio|Lítio|Cobre|C
-Qual a velocidade da luz em km/s?|300.000|150.000|1.000|50.000|A
-Quem foi o responsável pela teoria da relatividade?|Isaac Newton|Albert Einstein|Galileu Galilei|Nikola Tesla|B
-Qual é a capital da Itália?|Roma|Milão|Veneza|Florença|A
-Qual é o maior órgão do corpo humano?|Fígado|Coração|Pele|Pulmão|C
-Qual é a unidade básica da vida?|Átomo|Célula|Molécula|Organismo|B
-Qual é o maior estado brasileiro em área?|Amazonas|São Paulo|Bahia|Minas Gerais|A
-Qual a capital do estado de São Paulo?|Campinas|São Paulo|Santos|Sorocaba|B
-Qual o símbolo químico do ferro?|Fe|Ag|Cu|Pb|A
-Qual é o continente mais populoso?|África|Europa|Ásia|América|C
-Qual é o autor de "Memórias Póstumas de Brás Cubas"?|Machado de Assis|José de Alencar|Clarice Lispector|Graciliano Ramos|A
-Qual a montanha mais alta do mundo?|Everest|K2|Annapurna|Makalu|A
-Quem é conhecido como o "Pai da Medicina"?|Hipócrates|Galen|Avicena|Pasteur|A
-Qual é o nome do processo de transformação de lagarta em borboleta?|Metamorfose|Fotossíntese|Respiração|Evolução|A
-Qual é o nome da primeira mulher no espaço?|Valentina Tereshkova|Sally Ride|Mae Jemison|Peggy Whitson|A
-Qual o animal mais rápido do mundo?|Falcão-peregrino|Leopardo|Guepardo|Águia|A
-Qual é o principal ingrediente do guacamole?|Tomate|Abacate|Cebola|Pimenta|B
-Qual é a capital do Canadá?|Toronto|Vancouver|Ottawa|Montreal|C
-Qual a cor da esmeralda?|Verde|Azul|Vermelho|Amarelo|A
-Qual é a capital da Alemanha?|Berlim|Munique|Frankfurt|Hamburgo|A
-Qual é o nome da maior lua de Saturno?|Titã|Europa|Ganimedes|Calisto|A
-Qual é o nome do principal autor de "O Senhor dos Anéis"?|J.K. Rowling|J.R.R. Tolkien|George R.R. Martin|C.S. Lewis|B
-Qual é o símbolo químico da prata?|Ag|Au|Pt|Cu|A
-Qual é o nome do personagem principal de "Harry Potter"?|Ron Weasley|Hermione Granger|Harry Potter|Draco Malfoy|C
-Qual é o planeta mais próximo do sol?|Mercúrio|Vênus|Terra|Marte|A
-Qual a capital da Austrália?|Sydney|Melbourne|Canberra|Perth|C
-Quem inventou o telefone?|Alexander Graham Bell|Thomas Edison|Nikola Tesla|Guglielmo Marconi|A
-Qual a moeda dos Estados Unidos?|Dólar|Euro|Libra|Peso|A
-Qual é a capital da Rússia?|Moscou|São Petersburgo|Vladivostok|Kazan|A
-Qual é a maior ilha do mundo?|Groenlândia|Madagascar|Sumatra|Borneo|A
-Qual é o nome da força que mantém os planetas em órbita?|Gravidade|Magnetismo|Energia|Inércia|A
-Qual é a unidade de medida da intensidade elétrica?|Ampere|Volt|Watt|Ohm|A
-Qual o maior animal terrestre?|Elefante|Rinoceronte|Hipopótamo|Girafa|A
-Quem pintou "Guernica"?|Pablo Picasso|Salvador Dalí|Frida Kahlo|Diego Rivera|A
-Qual é o nome do maior oceano do mundo?|Pacífico|Atlântico|Índico|Ártico|A
-Qual é o nome do processo pelo qual as plantas produzem seu alimento?|Fotossíntese|Respiração|Transpiração|Germinação|A
-Qual é a capital do México?|Cidade do México|Guadalajara|Monterrey|Puebla|A
-Qual é o maior estado dos Estados Unidos?|Alasca|Texas|Califórnia|Montana|A
-Qual é o nome do inventor da lâmpada?|Thomas Edison|Nikola Tesla|Alexander Graham Bell|Benjamin Franklin|A
-Qual é o nome do escritor de "1984"?|George Orwell|Aldous Huxley|Ray Bradbury|Isaac Asimov|A
-Qual é o maior mamífero marinho?|Baleia-azul|Orca|Golfinho|Leão-marinho|A
-Qual é o nome da capital da Argentina?|Buenos Aires|Rosário|Córdoba|Mendoza|A
-Qual é o maior planeta do sistema solar?|Júpiter|Saturno|Netuno|Urano|A
-Qual é o nome da estrela mais próxima da Terra?|Sol|Sirius|Alpha Centauri|Vega|A
-Qual é o país com a maior produção de café?|Brasil|Colômbia|Etiópia|Vietnã|A
-Qual é o nome do maior deserto quente do mundo?|Sahara|Gobi|Kalahari|Sonora|A
-Qual é o maior lago do mundo?|Mar Cáspio|Lago Vitória|Lago Superior|Lago Michigan|A
-Qual é o nome da maior cadeia montanhosa do mundo?|Himalaia|Andes|Alpes|Rockies|A
-Qual é o nome do processo de divisão celular?|Mitose|Meiose|Fissão|Fusão|A
-Qual é a principal função dos glóbulos vermelhos?|Transportar oxigênio|Produzir anticorpos|Coagular sangue|Defender contra vírus|A
-Qual é o nome do país conhecido como "Terra do Sol Nascente"?|Japão|China|Coreia do Sul|Tailândia|A
-Qual é o maior órgão do corpo humano?|Pele|Fígado|Coração|Rim|A
-Qual é o nome do autor de "Cem Anos de Solidão"?|Gabriel García Márquez|Pablo Neruda|Mario Vargas Llosa|Jorge Luis Borges|A
-Qual é o nome da capital do Chile?|Santiago|Valparaíso|Concepción|Antofagasta|A
-Qual é o nome do processo pelo qual a água se transforma em vapor?|Evaporação|Condensação|Precipitação|Sublimação|A
-Qual é o nome do gás que as plantas liberam durante a fotossíntese?|Oxigênio|Dióxido de Carbono|Nitrogênio|Hélio|A
-Qual é o nome do maior país do mundo em área?|Rússia|Canadá|China|Estados Unidos|A
-Qual é o nome do animal mais pesado do mundo?|Baleia-azul|Elefante-africano|Tubarão-branco|Hipopótamo|A
-Qual é a capital da Índia?|Nova Délhi|Mumbai|Calcutá|Chennai|A
-Qual é o nome do inventor da internet?|Tim Berners-Lee|Bill Gates|Steve Jobs|Mark Zuckerberg|A
-Qual é o nome do planeta conhecido como "Planeta Azul"?|Terra|Netuno|Urano|Saturno|A
-Qual é o nome da maior floresta tropical do mundo?|Floresta Amazônica|Floresta do Congo|Taiga Siberiana|Floresta Negra|A
-Qual é o nome do maior rio da África?|Nilo|Congo|Zambeze|Níger|A
-Qual é o nome do maior animal terrestre?|Elefante-africano|Rinoceronte|Hipopótamo|Girafa|A
-Qual é o nome do maior sistema de recifes de coral do mundo?|Grande Barreira de Coral|Recife de Belize|Recife de Maldivas|Recife da Austrália Ocidental|A
-Qual é o nome da maior montanha da América do Sul?|Aconcágua|Pico da Neblina|Monte Roraima|Pico Bolívar|A
-Qual é o nome da maior capital da América Latina?|São Paulo|Buenos Aires|Cidade do México|Rio de Janeiro|A
-Qual é o nome do país que tem o maior número de línguas oficiais?|África do Sul|Suíça|Índia|Canadá|A
-Qual é o nome da maior capital do Brasil?|São Paulo|Rio de Janeiro|Brasília|Salvador|A
+EASY|Qual é a capital do Brasil?|São Paulo|Brasília|Rio de Janeiro|Salvador|B
+MEDIUM|Quem escreveu "Dom Casmurro"?|Machado de Assis|José de Alencar|Carlos Drummond de Andrade|Jorge Amado|A
+EASY|Qual é o maior planeta do sistema solar?|Terra|Marte|Júpiter|Saturno|C
+MEDIUM|Em que ano o Brasil foi descoberto?|1500|1492|1808|1822|A
+EASY|Qual o idioma oficial do Brasil?|Português|Espanhol|Inglês|Francês|A
+EASY|Qual é o símbolo químico do ouro?|Au|Ag|Fe|Pb|A
+MEDIUM|Quem pintou "Mona Lisa"?|Vincent Van Gogh|Leonardo da Vinci|Pablo Picasso|Claude Monet|B
+MEDIUM|Qual é o país mais populoso do mundo?|Índia|Estados Unidos|China|Rússia|C
+HARD|Qual é a moeda oficial do Japão?|Yen|Dólar|Euro|Peso|A
+MEDIUM|Qual o elemento principal do ar que respiramos?|Oxigênio|Nitrogênio|Dióxido de Carbono|Hélio|B
+EASY|Qual é a capital da França?|Paris|Londres|Berlim|Madri|A
+MEDIUM|Qual navegador europeu chegou ao Caribe em 1492?|Cristóvão Colombo|Pedro Álvares Cabral|Vasco da Gama|Fernão de Magalhães|A
+EASY|Qual o maior oceano do planeta?|Atlântico|Índico|Ártico|Pacífico|D
+EASY|Em que continente fica a Argentina?|África|Europa|América do Sul|Ásia|C
+HARD|Qual é o time brasileiro com mais títulos da Copa Libertadores?|Santos|Palmeiras|Grêmio|São Paulo|B
+HARD|Quem foi o primeiro presidente do Brasil?|Getúlio Vargas|Juscelino Kubitschek|Deodoro da Fonseca|Dilma Rousseff|C
+EASY|Qual a fórmula química da água?|H2O|CO2|NaCl|O2|A
+EASY|Qual é a capital da Argentina?|Buenos Aires|Montevidéu|Santiago|Lima|A
+EASY|Qual o esporte mais popular do Brasil?|Futebol|Vôlei|Basquete|Tênis|A
+EASY|Qual é a maior floresta tropical do mundo?|Floresta Amazônica|Floresta Negra|Taiga|Cerrado|A
+MEDIUM|Qual é o maior deserto quente do mundo?|Saara|Gobi|Kalahari|Atacama|A
+EASY|Qual é o animal símbolo da Austrália?|Canguru|Leão|Elefante|Panda|A
+EASY|Qual é o planeta conhecido como "Planeta Vermelho"?|Júpiter|Marte|Vênus|Mercúrio|B
+EASY|Qual é a capital da Espanha?|Barcelona|Madri|Valência|Sevilha|B
+HARD|Quem escreveu "O Pequeno Príncipe"?|Antoine de Saint-Exupéry|Victor Hugo|Charles Dickens|Mark Twain|A
+HARD|Qual rio possui a maior vazão média de água do mundo?|Nilo|Amazonas|Mississippi|Yangtzé|B
+HARD|Qual é o metal mais leve?|Ouro|Alumínio|Lítio|Cobre|C
+HARD|Qual a velocidade da luz em km/s?|300.000|150.000|1.000|50.000|A
+MEDIUM|Quem foi o responsável pela teoria da relatividade?|Isaac Newton|Albert Einstein|Galileu Galilei|Nikola Tesla|B
+EASY|Qual é a capital da Itália?|Roma|Milão|Veneza|Florença|A
+EASY|Qual é o maior órgão do corpo humano?|Fígado|Coração|Pele|Pulmão|C
+EASY|Qual é a unidade básica da vida?|Átomo|Célula|Molécula|Organismo|B
+MEDIUM|Qual é o maior estado brasileiro em área?|Amazonas|São Paulo|Bahia|Minas Gerais|A
+EASY|Qual a capital do estado de São Paulo?|Campinas|São Paulo|Santos|Sorocaba|B
+MEDIUM|Qual o símbolo químico do ferro?|Fe|Ag|Cu|Pb|A
+MEDIUM|Qual é o continente mais populoso?|África|Europa|Ásia|América|C
+HARD|Qual é o autor de "Memórias Póstumas de Brás Cubas"?|Machado de Assis|José de Alencar|Clarice Lispector|Graciliano Ramos|A
+MEDIUM|Qual a montanha mais alta do mundo?|Everest|K2|Annapurna|Makalu|A
+HARD|Quem é conhecido como o "Pai da Medicina"?|Hipócrates|Galen|Avicena|Pasteur|A
+MEDIUM|Qual é o nome do processo de transformação de lagarta em borboleta?|Metamorfose|Fotossíntese|Respiração|Evolução|A
+HARD|Qual é o nome da primeira mulher no espaço?|Valentina Tereshkova|Sally Ride|Mae Jemison|Peggy Whitson|A
+EASY|Qual o animal mais rápido do mundo?|Falcão-peregrino|Leopardo|Guepardo|Águia|A
+MEDIUM|Qual é o principal ingrediente do guacamole?|Tomate|Abacate|Cebola|Pimenta|B
+HARD|Qual é a capital do Canadá?|Toronto|Vancouver|Ottawa|Montreal|C
+EASY|Qual a cor da esmeralda?|Verde|Azul|Vermelho|Amarelo|A
+MEDIUM|Qual é a capital da Alemanha?|Berlim|Munique|Frankfurt|Hamburgo|A
+HARD|Qual é o nome da maior lua de Saturno?|Titã|Europa|Ganimedes|Calisto|A
+MEDIUM|Qual é o nome do principal autor de "O Senhor dos Anéis"?|J.K. Rowling|J.R.R. Tolkien|George R.R. Martin|C.S. Lewis|B
+MEDIUM|Qual é o símbolo químico da prata?|Ag|Au|Pt|Cu|A
+EASY|Qual é o nome do personagem principal de "Harry Potter"?|Ron Weasley|Hermione Granger|Harry Potter|Draco Malfoy|C
+EASY|Qual é o planeta mais próximo do sol?|Mercúrio|Vênus|Terra|Marte|A
+HARD|Qual a capital da Austrália?|Sydney|Melbourne|Canberra|Perth|C
+MEDIUM|Quem inventou o telefone?|Alexander Graham Bell|Thomas Edison|Nikola Tesla|Guglielmo Marconi|A
+EASY|Qual a moeda dos Estados Unidos?|Dólar|Euro|Libra|Peso|A
+MEDIUM|Qual é a capital da Rússia?|Moscou|São Petersburgo|Vladivostok|Kazan|A
+HARD|Qual é a maior ilha do mundo?|Groenlândia|Madagascar|Sumatra|Borneo|A
+MEDIUM|Qual é o nome da força que mantém os planetas em órbita?|Gravidade|Magnetismo|Energia|Inércia|A
+MEDIUM|Qual é a unidade de medida da intensidade elétrica?|Ampere|Volt|Watt|Ohm|A
+MEDIUM|Qual o maior animal terrestre?|Elefante|Rinoceronte|Hipopótamo|Girafa|A
+HARD|Quem pintou "Guernica"?|Pablo Picasso|Salvador Dalí|Frida Kahlo|Diego Rivera|A
+EASY|Qual oceano fica entre a América e a Europa?|Pacífico|Atlântico|Índico|Ártico|B
+MEDIUM|Qual é o nome do processo pelo qual as plantas produzem seu alimento?|Fotossíntese|Respiração|Transpiração|Germinação|A
+MEDIUM|Qual é a capital do México?|Cidade do México|Guadalajara|Monterrey|Puebla|A
+HARD|Qual é o maior estado dos Estados Unidos?|Alasca|Texas|Califórnia|Montana|A
+MEDIUM|Qual é o nome do inventor da lâmpada?|Thomas Edison|Nikola Tesla|Alexander Graham Bell|Benjamin Franklin|A
+HARD|Qual é o nome do escritor de "1984"?|George Orwell|Aldous Huxley|Ray Bradbury|Isaac Asimov|A
+MEDIUM|Qual é o maior mamífero marinho?|Baleia-azul|Orca|Golfinho|Leão-marinho|A
+HARD|Qual cidade argentina é conhecida como o berço da bandeira nacional?|Buenos Aires|Rosário|Córdoba|Mendoza|B
+MEDIUM|Qual é o nome da estrela mais próxima da Terra?|Sol|Sirius|Alpha Centauri|Vega|A
+MEDIUM|Qual é o país com a maior produção de café?|Brasil|Colômbia|Etiópia|Vietnã|A
+MEDIUM|Qual arquipélago brasileiro é conhecido por suas ilhas de origem vulcânica?|Fernando de Noronha|Marajó|Ilhabela|Abrolhos|A
+HARD|Qual é o maior lago do mundo?|Mar Cáspio|Lago Vitória|Lago Superior|Lago Michigan|A
+MEDIUM|Qual é o nome da maior cadeia montanhosa do mundo?|Himalaia|Andes|Alpes|Rockies|A
+MEDIUM|Qual é o nome do processo de divisão celular?|Mitose|Meiose|Fissão|Fusão|A
+MEDIUM|Qual é a principal função dos glóbulos vermelhos?|Transportar oxigênio|Produzir anticorpos|Coagular sangue|Defender contra vírus|A
+MEDIUM|Qual é o nome do país conhecido como "Terra do Sol Nascente"?|Japão|China|Coreia do Sul|Tailândia|A
+HARD|Qual é o nome do autor de "Cem Anos de Solidão"?|Gabriel García Márquez|Pablo Neruda|Mario Vargas Llosa|Jorge Luis Borges|A
+MEDIUM|Qual é o nome da capital do Chile?|Santiago|Valparaíso|Concepción|Antofagasta|A
+MEDIUM|Qual é o nome do processo pelo qual a água se transforma em vapor?|Evaporação|Condensação|Precipitação|Sublimação|A
+MEDIUM|Qual é o nome do gás que as plantas liberam durante a fotossíntese?|Oxigênio|Dióxido de Carbono|Nitrogênio|Hélio|A
+MEDIUM|Qual é o nome do maior país do mundo em área?|Rússia|Canadá|China|Estados Unidos|A
+MEDIUM|Qual é o nome do animal mais pesado do mundo?|Baleia-azul|Elefante-africano|Tubarão-branco|Hipopótamo|A
+MEDIUM|Qual é a capital da Índia?|Nova Délhi|Mumbai|Calcutá|Chennai|A
+HARD|Quem inventou a World Wide Web (WWW) em 1989?|Tim Berners-Lee|Bill Gates|Steve Jobs|Mark Zuckerberg|A
+MEDIUM|Qual é o nome do planeta conhecido como "Planeta Azul"?|Terra|Netuno|Urano|Saturno|A
+MEDIUM|Em qual país estão localizadas as ruínas de Machu Picchu?|Peru|Bolívia|Chile|Equador|A
+MEDIUM|Qual é o nome do maior rio da África?|Nilo|Congo|Zambeze|Níger|A
+MEDIUM|Qual cientista formulou as três leis do movimento na física clássica?|Isaac Newton|Albert Einstein|Galileu Galilei|Marie Curie|A
+HARD|Qual é o nome do maior sistema de recifes de coral do mundo?|Grande Barreira de Coral|Recife de Belize|Recife de Maldivas|Recife da Austrália Ocidental|A
+HARD|Qual é o nome da maior montanha da América do Sul?|Aconcágua|Pico da Neblina|Monte Roraima|Pico Bolívar|A
+MEDIUM|Qual é o nome da maior capital da América Latina?|São Paulo|Buenos Aires|Cidade do México|Rio de Janeiro|A
+HARD|Qual país reconheceu a língua de sinais sul-africana como seu 12º idioma oficial em 2023?|África do Sul|Suíça|Índia|Canadá|A
+MEDIUM|Qual é a capital estadual mais populosa do Brasil?|São Paulo|Rio de Janeiro|Brasília|Salvador|A
+# --- Banco por dificuldade (formato: NIVEL|PERGUNTA|A|B|C|D|CORRETA) ---
+EASY|Quantos lados tem um triângulo?|3|4|5|6|A
+EASY|Qual planeta habitamos?|Marte|Terra|Vênus|Júpiter|B
+EASY|Quantos minutos há em uma hora?|30|45|60|90|C
+EASY|Qual destes animais é um mamífero?|Tubarão|Golfinho|Sardinha|Polvo|B
+EASY|Qual é o resultado de 9 x 7?|54|56|63|72|C
+EASY|Em qual continente fica o Brasil?|Europa|América do Sul|África|Ásia|B
+EASY|Qual instrumento mede a temperatura?|Barômetro|Termômetro|Higrômetro|Altímetro|B
+EASY|Qual é a cor resultante da mistura de azul e amarelo?|Verde|Roxo|Laranja|Marrom|A
+EASY|Qual destes é um estado físico da água?|Plasma solar|Sólido|Metal|Vácuo|B
+EASY|Quem escreveu a série Harry Potter?|J.K. Rowling|Agatha Christie|Virginia Woolf|Jane Austen|A
+EASY|Qual é o satélite natural da Terra?|Lua|Sol|Marte|Vênus|A
+EASY|Qual número romano representa dez?|V|X|L|C|B
+HARD|Qual tratado de 1494 dividiu áreas de exploração entre Portugal e Espanha?|Tratado de Utrecht|Tratado de Tordesilhas|Tratado de Madri|Tratado de Versalhes|B
+HARD|Qual físico formulou as equações que unificaram eletricidade e magnetismo no século XIX?|James Clerk Maxwell|Michael Faraday|Niels Bohr|Erwin Schrödinger|A
+HARD|Em qual obra de Machado de Assis aparece o narrador Brás Cubas?|Quincas Borba|Dom Casmurro|Memórias Póstumas de Brás Cubas|Esaú e Jacó|C
+HARD|Qual elemento químico possui número atômico 74?|Tungstênio|Titânio|Tântalo|Telúrio|A
+HARD|Qual civilização construiu a cidade de Machu Picchu?|Asteca|Maia|Inca|Olmeca|C
+HARD|Qual filósofo escreveu a obra Crítica da Razão Pura?|Immanuel Kant|David Hume|René Descartes|Baruch Spinoza|A
+HARD|Qual cientista propôs as três leis do movimento planetário?|Johannes Kepler|Tycho Brahe|Edwin Hubble|Blaise Pascal|A
+HARD|Qual estreito separa a Ásia da América do Norte?|Gibraltar|Bering|Bósforo|Magalhães|B
+HARD|Qual compositor escreveu a Nona Sinfonia conhecida pelo tema Ode à Alegria?|Mozart|Bach|Beethoven|Haydn|C
+HARD|Qual país africano era historicamente conhecido como Abissínia?|Etiópia|Eritreia|Sudão|Somália|A
+HARD|Qual organela celular é responsável principalmente pela produção de ATP na respiração aeróbica?|Ribossomo|Lisossomo|Mitocôndria|Complexo de Golgi|C
+HARD|Qual romance de George Orwell apresenta a fazenda governada por animais após uma revolução?|1984|A Revolução dos Bichos|Na Pior em Paris e Londres|Dias na Birmânia|B
+EXPERT|Qual princípio da mecânica quântica afirma que posição e momento não podem ser simultaneamente determinados com precisão arbitrária?|Princípio de Pauli|Princípio da Incerteza de Heisenberg|Princípio de Huygens|Princípio de Arquimedes|B
+EXPERT|Qual matemático demonstrou em 1994 o Último Teorema de Fermat?|Andrew Wiles|John Nash|Grigori Perelman|Terence Tao|A
+EXPERT|Qual imperador bizantino ordenou a compilação do Corpus Juris Civilis?|Justiniano I|Constantino XI|Teodósio I|Heráclio|A
+EXPERT|Qual lua de Saturno possui uma atmosfera densa rica em nitrogênio?|Encélado|Mimas|Titã|Jápeto|C
+EXPERT|Em linguística, como se chama a menor unidade de som capaz de distinguir significado entre palavras?|Morfema|Fonema|Grafema|Lexema|B
+EXPERT|Qual pintor neerlandês criou a obra A Ronda Noturna?|Rembrandt|Vermeer|Frans Hals|Rubens|A
+EXPERT|Qual dinastia chinesa governava quando Zheng He realizou suas grandes expedições marítimas?|Tang|Song|Ming|Qing|C
+EXPERT|Qual é o nome do limite de massa acima do qual uma anã branca não pode permanecer estável?|Limite de Roche|Limite de Chandrasekhar|Limite de Eddington|Raio de Schwarzschild|B
+EXPERT|Qual escritor argentino é autor da coletânea de contos Ficções?|Jorge Luis Borges|Julio Cortázar|Adolfo Bioy Casares|Ernesto Sabato|A
+EXPERT|Qual processo termodinâmico ocorre sem troca de calor com o ambiente?|Isotérmico|Isobárico|Adiabático|Isocórico|C
+EXPERT|Qual batalha de 1815 marcou a derrota final de Napoleão Bonaparte?|Austerlitz|Trafalgar|Waterloo|Leipzig|C
+EXPERT|Qual cientista introduziu o conceito de entropia na formulação da segunda lei da termodinâmica?|Rudolf Clausius|Max Planck|Ludwig Boltzmann|Sadi Carnot|A
+EASY|Qual personagem da Turma da Mônica costuma trocar o R pelo L ao falar?|Cascão|Cebolinha|Franjinha|Chico Bento|B
+EASY|Qual personagem da Turma da Mônica é conhecido por evitar tomar banho?|Chico Bento|Cebolinha|Franjinha|Cascão|D
+EASY|No folclore brasileiro, quem usa um gorro vermelho e tem uma perna só?|Saci-Pererê|Curupira|Boitatá|Boto-cor-de-rosa|A
+EASY|Qual personagem do Sítio do Picapau Amarelo é uma boneca de pano que fala?|Narizinho|Cuca|Emília|Dona Benta|C
+MEDIUM|Em Castelo Rá-Tim-Bum, qual é o nome do menino aprendiz de feiticeiro que mora no castelo?|Etevaldo|Nino|Bongô|Telekid|B
+MEDIUM|Qual ser do folclore brasileiro é conhecido por ter os pés voltados para trás?|Saci-Pererê|Iara|Boto-cor-de-rosa|Curupira|D
+MEDIUM|Na Turma da Mônica, qual personagem gosta especialmente de comer melancia?|Magali|Mônica|Rosinha|Marina|A
+MEDIUM|No filme O Auto da Compadecida, quem acompanha João Grilo em suas aventuras?|Severino|Padre João|Chicó|Eurico|C
+HARD|Qual personagem do Sítio do Picapau Amarelo é representado por um sabugo de milho?|Visconde de Sabugosa|Rabicó|Pedrinho|Cuca|A
+HARD|Qual cachorro azul estrelou as primeiras tirinhas de Mauricio de Sousa, em 1959?|Floquinho|Monicão|Mingau|Bidu|D
+HARD|Em Castelo Rá-Tim-Bum, qual é o nome da cobra falante que mora no castelo?|Adelaide|Morgana|Celeste|Caipora|C
+EXPERT|Em Castelo Rá-Tim-Bum, como se chama a dupla de cientistas que realiza experimentos?|Nino e Etevaldo|Tíbio e Perônio|Bongô e Telekid|Victor e Dr. Abobrinha|B
+EASY|Qual piloto brasileiro conquistou três títulos mundiais de Fórmula 1 e morreu em 1994?|Nelson Piquet|Ayrton Senna|Rubens Barrichello|Emerson Fittipaldi|B
+EASY|Qual jogador brasileiro é conhecido como o Rei do Futebol?|Garrincha|Romário|Zico|Pelé|D
+EASY|Qual cantora brasileira ficou conhecida como a Rainha do Rock Brasileiro?|Rita Lee|Elis Regina|Gal Costa|Maria Bethânia|A
+EASY|Qual apresentadora brasileira recebeu o apelido de Rainha dos Baixinhos?|Eliana|Angélica|Xuxa|Hebe Camargo|C
+MEDIUM|Qual cartunista brasileiro criou a Turma da Mônica?|Ziraldo|Henfil|Angeli|Mauricio de Sousa|D
+MEDIUM|Qual atriz brasileira concorreu ao Oscar por sua atuação no filme Central do Brasil?|Glória Pires|Fernanda Montenegro|Marília Pêra|Sônia Braga|B
+MEDIUM|Qual compositora brasileira escreveu a marcha carnavalesca Ó Abre Alas?|Carmen Miranda|Elis Regina|Chiquinha Gonzaga|Dolores Duran|C
+MEDIUM|Qual escritor brasileiro é o autor do romance Capitães da Areia?|Jorge Amado|José de Alencar|Graciliano Ramos|Lima Barreto|A
+HARD|Qual cantor e compositor foi um dos principais nomes da Tropicália ao lado de Gilberto Gil?|Milton Nascimento|Caetano Veloso|Roberto Carlos|Djavan|B
+HARD|Qual cientista brasileiro identificou o parasita causador da doença de Chagas?|Carlos Chagas|Oswaldo Cruz|Adolfo Lutz|Vital Brazil|A
+HARD|Qual cineasta brasileiro dirigiu Deus e o Diabo na Terra do Sol, lançado em 1964?|Walter Salles|Nelson Pereira dos Santos|Fernando Meirelles|Glauber Rocha|D
+EXPERT|Qual escritora brasileira publicou Quarto de Despejo: Diário de uma Favelada, em 1960?|Clarice Lispector|Cecília Meireles|Carolina Maria de Jesus|Lygia Fagundes Telles|C
+EASY|No filme Forrest Gump, como a inteligência de Forrest é descrita durante a infância?|Com QI abaixo da média|Como a de um cientista genial|Como a de um agente secreto|Como a de um professor universitário|A
+EASY|Em Toy Story, qual brinquedo se apresenta como patrulheiro espacial?|Woody|Rex|Buzz Lightyear|Sr. Cabeça de Batata|C
+EASY|Em Star Wars, qual pequeno mestre Jedi tem pele verde e orelhas pontudas?|Obi-Wan Kenobi|Yoda|Mace Windu|Qui-Gon Jinn|B
+EASY|Em Harry Potter, como se chama a coruja de estimação de Harry?|Fawkes|Bicuço|Scabbers|Edwiges|D
+MEDIUM|Em De Volta para o Futuro, qual carro é transformado em uma máquina do tempo?|DeLorean|Ferrari Testarossa|Ford Mustang|Chevrolet Camaro|A
+MEDIUM|No filme Matrix (1999), qual pílula Neo escolhe para descobrir a verdade?|Azul|Verde|Amarela|Vermelha|D
+MEDIUM|No universo do Pantera Negra, qual é o nome do reino governado por T'Challa?|Asgard|Wakanda|Genosha|Latvéria|B
+MEDIUM|No filme Procurando Nemo, como se chama o pai de Nemo?|Dory|Gill|Marlin|Bruce|C
+HARD|Em O Senhor dos Anéis, qual hobbit acompanha Frodo até o Monte da Perdição?|Pippin|Merry|Bilbo|Samwise Gamgee|D
+HARD|No filme Forrest Gump, em qual esporte Forrest representa os Estados Unidos internacionalmente?|Basquete|Beisebol|Tênis de mesa|Natação|C
+HARD|Em Jurassic Park (1993), qual é a profissão do Dr. Alan Grant?|Paleontólogo|Astrônomo|Veterinário|Arqueólogo|A
+EXPERT|No filme Blade Runner (1982), qual corporação fabrica os replicantes?|Umbrella Corporation|Tyrell Corporation|Weyland-Yutani|Cyberdyne Systems|B
+EASY|No corpo humano, quais células transportam a maior parte do oxigênio no sangue?|Hemácias|Plaquetas|Neurônios|Osteócitos|A
+EASY|Qual aparelho é utilizado para medir a pressão atmosférica?|Termômetro|Bússola|Cronômetro|Barômetro|D
+EASY|Qual gás não inflamável é usado para encher balões de festa que flutuam?|Hidrogênio|Oxigênio|Hélio|Dióxido de carbono|C
+EASY|Qual órgão é responsável por filtrar o sangue e formar a urina?|Pâncreas|Rim|Estômago|Baço|B
+EASY|Qual é o nome da passagem da água líquida para o estado sólido?|Congelamento|Evaporação|Sublimação|Condensação|A
+EASY|Qual parte de uma planta absorve água e sais minerais do solo?|Flor|Fruto|Semente|Raiz|D
+EASY|Em qual continente fica o Egito?|América do Sul|Oceania|África|Europa|C
+EASY|Qual país europeu tem um território frequentemente comparado a uma bota?|Irlanda|Itália|Noruega|Grécia|B
+EASY|Qual é a capital de Portugal?|Lisboa|Porto|Coimbra|Faro|A
+EASY|Qual é a capital do estado brasileiro da Bahia?|Recife|Maceió|Aracaju|Salvador|D
+EASY|Qual folha aparece no centro da bandeira do Canadá?|Palmeira|Oliveira|Bordo|Carvalho|C
+EASY|Qual é a capital do estado brasileiro do Paraná?|Cascavel|Curitiba|Londrina|Maringá|B
+EASY|Qual ave é conhecida por viver em regiões frias e não conseguir voar?|Pinguim|Águia|Sabiá|Falcão|A
+EASY|Quantos braços tem um polvo?|Seis|Dez|Doze|Oito|D
+EASY|Qual animal tem o pescoço especialmente comprido?|Javali|Búfalo|Girafa|Hipopótamo|C
+EASY|A qual grupo de vertebrados pertencem os sapos?|Aves|Anfíbios|Répteis|Mamíferos|B
+EASY|Qual inseto costuma construir grandes montes de terra com galerias para sua colônia?|Cupim|Grilo|Borboleta|Libélula|A
+EASY|Que animal marinho possui uma carapaça rígida e cinco pares de patas, incluindo as pinças?|Água-viva|Polvo|Estrela-do-mar|Caranguejo|D
+EASY|Qual personagem é o ogro verde protagonista de uma série de animações?|Sullivan|Fiona|Shrek|Gru|C
+EASY|Qual é o nome do filhote de leão protagonista de O Rei Leão?|Rafiki|Simba|Scar|Mufasa|B
+EASY|Qual é o nome civil do Homem-Aranha mais conhecido dos quadrinhos da Marvel?|Peter Parker|Bruce Wayne|Clark Kent|Tony Stark|A
+EASY|Em Frozen, qual princesa possui poderes de gelo?|Anna|Moana|Rapunzel|Elsa|D
+EASY|Em Star Wars, qual pequeno droide é azul e branco e costuma acompanhar C-3PO?|K-2SO|IG-11|R2-D2|BB-8|C
+EASY|Nos filmes Meu Malvado Favorito, qual é a cor predominante dos Minions?|Vermelha|Amarela|Verde|Azul|B
+EASY|Qual instrumento de percussão é formado por dois discos metálicos que se chocam?|Pratos|Gongo|Tambor|Triângulo|A
+EASY|Qual instrumento de cordas costuma ser tocado com um arco?|Saxofone|Trompete|Clarinete|Violino|D
+EASY|Qual cantor ficou conhecido como o Rei do Pop?|Freddie Mercury|David Bowie|Michael Jackson|Elton John|C
+EASY|De qual cidade inglesa surgiu o grupo musical The Beatles?|Oxford|Liverpool|Manchester|Bristol|B
+EASY|Qual ritmo musical brasileiro está especialmente associado aos desfiles de escolas de samba?|Samba|Tango|Flamenco|Polca|A
+EASY|Qual é o nome dado a uma pessoa que canta profissionalmente?|Pianista|Maestro|Bailarino|Cantor|D
+EASY|Quantos jogadores de cada equipe ficam em quadra no voleibol tradicional?|Sete|Oito|Seis|Cinco|C
+EASY|Quantos anéis aparecem no símbolo dos Jogos Olímpicos?|Sete|Cinco|Quatro|Seis|B
+EASY|Qual esporte é praticado com raquete e uma bola amarela sobre uma quadra com rede?|Tênis|Basquete|Handebol|Natação|A
+EASY|No basquete, em que estrutura o jogador tenta acertar a bola para pontuar?|Trave|Rede de vôlei|Base|Cesta|D
+EASY|Qual é a cor do cartão que normalmente significa expulsão no futebol?|Verde|Azul|Vermelho|Amarelo|C
+EASY|Em qual esporte se disputa o nado borboleta?|Golfe|Natação|Judô|Esgrima|B
+EASY|Quanto é 9 multiplicado por 7?|63|56|72|64|A
+EASY|Quantos vértices possui um cubo?|Seis|Dez|Doze|Oito|D
+EASY|Quantos centímetros há em um metro?|60|1000|100|10|C
+EASY|Qual figura geométrica possui quatro lados de mesmo comprimento e quatro ângulos retos?|Pentágono|Quadrado|Trapézio|Triângulo|B
+EASY|Quantos itens compõem uma dúzia?|Doze|Dez|Oito|Vinte|A
+EASY|Qual destes números é par?|13|25|37|18|D
+EASY|Qual é o principal ingrediente do chocolate tradicional?|Milho|Trigo|Cacau|Arroz|C
+EASY|De qual fruta se obtém o azeite de oliva?|Pera|Azeitona|Uva|Maçã|B
+EASY|Qual ingrediente dá nome ao pão de queijo?|Queijo|Presunto|Chocolate|Coco|A
+EASY|Qual massa italiana costuma ser preparada em pequenos envelopes recheados?|Espaguete|Penne|Nhoque|Ravióli|D
+EASY|Qual alimento é produzido a partir da fermentação do leite?|Sal|Farinha|Iogurte|Açúcar|C
+EASY|Qual grão é o ingrediente principal do arroz-doce?|Milho|Arroz|Feijão|Trigo|B
+EASY|Em qual país fica a Acrópole de Atenas?|Grécia|Egito|Itália|Turquia|A
+EASY|Em qual ano o Brasil declarou sua independência de Portugal?|1889|1500|1930|1822|D
+EASY|Em qual ano o ser humano chegou à Lua pela primeira vez?|1979|1989|1969|1957|C
+EASY|Em que ano o navio Titanic afundou?|1945|1912|1900|1928|B
+EASY|Em que ano foi assinada a Lei Áurea, que aboliu formalmente a escravidão no Brasil?|1888|1822|1899|1932|A
+EASY|Em qual século ocorreram as primeiras viagens de Cristóvão Colombo às Américas?|Século XIII|Século XVII|Século XIX|Século XV|D
+EASY|Qual cidade brasileira abriga o famoso estádio do Maracanã?|Fortaleza|Manaus|Rio de Janeiro|Curitiba|C
+EASY|Qual é a moeda oficial do Brasil?|Dólar|Real|Peso|Euro|B
+EASY|Qual é a capital do estado brasileiro de Pernambuco?|Recife|Natal|João Pessoa|Teresina|A
+EASY|Qual é o nome do palácio onde trabalha o presidente da República no Brasil?|Palácio de Buckingham|Palácio de Versalhes|Palácio de Cristal|Palácio do Planalto|D
+EASY|Qual personagem da Turma da Mônica usa um vestido vermelho e tem um coelho de pelúcia?|Marina|Rosinha|Mônica|Magali|C
+EASY|Qual manifestação cultural brasileira é conhecida por usar berimbau e movimentos de luta e dança?|Balé clássico|Capoeira|Frevo|Tango|B
+EASY|Qual equipamento de computador é usado principalmente para digitar textos?|Teclado|Monitor|Impressora|Alto-falante|A
+EASY|Qual dispositivo é usado para tirar fotografias?|Calculadora|Roteador|Projetor|Câmera|D
+EASY|Que símbolo geralmente aparece no endereço de e-mail entre o nome do usuário e o domínio?|Cifrão ($)|Porcentagem (%)|Arroba (@)|Hashtag (#)|C
+EASY|Qual tecnologia permite conectar aparelhos a uma rede local sem usar cabos?|USB-A|Wi-Fi|HDMI|VGA|B
+EASY|Qual dispositivo eletrônico portátil normalmente combina chamadas, câmera e aplicativos?|Smartphone|Impressora|Scanner de mesa|Controle remoto|A
+EASY|Como se chama um código visual de quadradinhos que pode ser lido pela câmera do celular?|Código Morse|Placa-mãe|Disquete|QR Code|D
+EASY|Em Pinóquio, de que material é feito o personagem no início da história?|Papel|Vidro|Madeira|Ferro|C
+EASY|Qual detetive fictício foi criado pelo escritor Arthur Conan Doyle?|Indiana Jones|Sherlock Holmes|Hercule Poirot|James Bond|B
+EASY|Qual personagem perde um sapatinho de cristal em um conto de fadas?|Cinderela|Branca de Neve|Rapunzel|Chapeuzinho Vermelho|A
+EASY|Qual menino fictício é conhecido por não querer crescer?|Pinóquio|Aladim|Tom Sawyer|Peter Pan|D
+EASY|Em Alice no País das Maravilhas, qual animal Alice segue antes de entrar no mundo fantástico?|Lobo Cinzento|Raposa Vermelha|Coelho Branco|Gato Preto|C
+EASY|No romance Moby Dick, qual animal o capitão Ahab persegue?|Crocodilo|Baleia branca|Tubarão azul|Polvo gigante|B
+MEDIUM|Qual elemento químico tem símbolo K na tabela periódica?|Cobre|Criptônio|Potássio|Cálcio|C
+MEDIUM|Uma solução aquosa com pH 5 é classificada como quê?|Radioativa|Ácida|Básica|Neutra|B
+MEDIUM|Qual é a unidade de força no Sistema Internacional?|Newton|Joule|Watt|Pascal|A
+MEDIUM|Qual estrutura celular modifica e empacota proteínas destinadas à secreção?|Ribossomo|Lisossomo|Nucléolo|Complexo de Golgi|D
+MEDIUM|A qual grupo de mamíferos pertence o ornitorrinco, que põe ovos?|Primatas|Cetáceos|Monotremados|Marsupiais|C
+MEDIUM|Qual proteína das hemácias se liga ao oxigênio?|Insulina|Hemoglobina|Colágeno|Queratina|B
+MEDIUM|Qual lua de Júpiter é considerada candidata a abrigar um oceano sob a superfície gelada?|Europa|Fobos|Titã|Tritão|A
+MEDIUM|Qual fase da Lua ocorre quando a face visível a partir da Terra está totalmente iluminada?|Lua nova|Quarto crescente|Quarto minguante|Lua cheia|D
+MEDIUM|Em qual planeta do Sistema Solar uma rotação sobre o próprio eixo dura mais que uma volta ao redor do Sol?|Mercúrio|Netuno|Vênus|Marte|C
+MEDIUM|Qual rio europeu atravessa a cidade de Budapeste?|Tejo|Danúbio|Sena|Tâmisa|B
+MEDIUM|Quais continentes são separados pelo estreito de Gibraltar?|Europa e África|Ásia e Oceania|Europa e América|África e América|A
+MEDIUM|A qual país pertencem as Ilhas Galápagos?|Chile|México|Colômbia|Equador|D
+MEDIUM|Em qual ano caiu o Muro de Berlim?|1995|1961|1989|1972|C
+MEDIUM|Em qual ano começou a Revolução Francesa?|1917|1789|1815|1648|B
+MEDIUM|Qual inventor é associado à difusão da imprensa de tipos móveis na Europa no século XV?|Johannes Gutenberg|Alexander Graham Bell|Thomas Edison|Alfred Nobel|A
+MEDIUM|Qual presidente brasileiro inaugurou Brasília em 1960?|Getúlio Vargas|Jânio Quadros|João Goulart|Juscelino Kubitschek|D
+MEDIUM|Qual escritor brasileiro é o autor de O Cortiço?|José de Alencar|Euclides da Cunha|Aluísio Azevedo|Lima Barreto|C
+MEDIUM|A frase Ordem e Progresso na bandeira do Brasil tem inspiração em qual corrente filosófica?|Romantismo|Positivismo|Existencialismo|Estoicismo|B
+MEDIUM|Qual cantor foi vocalista da banda britânica Queen?|Freddie Mercury|Mick Jagger|Bono|Robert Plant|A
+MEDIUM|Quem compôs a melodia de Garota de Ipanema em parceria com Vinicius de Moraes?|Pixinguinha|Chico Science|Noel Rosa|Tom Jobim|D
+MEDIUM|Qual gênero musical de origem jamaicana ganhou destaque internacional com Bob Marley?|Flamenco|Fado|Reggae|Salsa|C
+MEDIUM|Em Forrest Gump, qual amigo de Forrest sonha em trabalhar com a pesca de camarões?|Dorothy|Bubba|Jenny|Tenente Dan|B
+MEDIUM|Quem dirigiu o filme E.T. - O Extraterrestre, de 1982?|Steven Spielberg|James Cameron|George Lucas|Tim Burton|A
+MEDIUM|Quem dirigiu a trilogia cinematográfica de O Senhor dos Anéis lançada entre 2001 e 2003?|Christopher Nolan|Guillermo del Toro|Ridley Scott|Peter Jackson|D
+MEDIUM|Na série de videogames The Legend of Zelda, qual é o nome da princesa de Hyrule que dá título à franquia?|Samus|Aerith|Zelda|Peach|C
+MEDIUM|Em Street Fighter, qual lutador é conhecido por executar o golpe Hadouken?|Liu Kang|Ryu|Scorpion|Sub-Zero|B
+MEDIUM|Qual programador criou o jogo eletrônico Tetris em 1984?|Alexey Pajitnov|Shigeru Miyamoto|John Carmack|Will Wright|A
+MEDIUM|Qual é a distância oficial da maratona moderna?|40 quilômetros|50 quilômetros|30 quilômetros|42,195 quilômetros|D
+MEDIUM|No tênis, o que significa a palavra love na contagem de pontos?|Trinta|Quarenta|Zero|Quinze|C
+MEDIUM|No futebol, o que é um hat-trick?|Três substituições simultâneas|Três gols do mesmo jogador em uma partida|Três escanteios seguidos|Três cartões para um time|B
+MEDIUM|De qual país é tradicional o prato fermentado chamado kimchi?|Coreia do Sul|Portugal|Argentina|Egito|A
+MEDIUM|Qual cereal é a base do prato italiano chamado risoto?|Milho|Aveia|Cevada|Arroz|D
+MEDIUM|No ceviche tradicional, qual ingrediente ácido costuma marinar o peixe?|Caldo de carne|Água de coco|Suco de limão|Leite|C
+MEDIUM|Quem escreveu Dom Quixote?|William Shakespeare|Miguel de Cervantes|Victor Hugo|Jules Verne|B
+MEDIUM|Qual é o nome do hobbit protagonista de O Hobbit, de J. R. R. Tolkien?|Bilbo Bolseiro|Samwise Gamgee|Peregrin Took|Meriadoc Brandybuck|A
+MEDIUM|No romance 1984, qual figura simboliza a vigilância permanente do Partido?|Professor Moriarty|Capitão Nemo|Drácula|Grande Irmão|D
+MEDIUM|Qual pintor surrealista criou A Persistência da Memória, conhecida pelos relógios derretendo?|Claude Monet|Paul Cézanne|Salvador Dalí|Henri Matisse|C
+MEDIUM|Qual pintor austríaco criou a obra O Beijo, famosa pelo uso do dourado?|Jackson Pollock|Gustav Klimt|Edvard Munch|Piet Mondrian|B
+MEDIUM|Qual artista renascentista pintou O Nascimento de Vênus?|Sandro Botticelli|Caravaggio|Rembrandt|Rafael Sanzio|A
+MEDIUM|Na web, o que significa a sigla HTML?|High Transfer Machine Link|Home Text Media Layout|Hyper Tool Management Logic|HyperText Markup Language|D
+MEDIUM|Quais algarismos são utilizados no sistema de numeração binário?|Dois e três|Cinco e dez|Zero e um|Um e dois|C
+MEDIUM|Qual programador criou o núcleo do sistema operacional Linux?|Dennis Ritchie|Linus Torvalds|Bill Gates|Steve Wozniak|B
+HARD|Tritão é uma grande lua de qual planeta do Sistema Solar?|Júpiter|Saturno|Urano|Netuno|D
+HARD|Qual planeta anão fica no cinturão principal de asteroides entre Marte e Júpiter?|Éris|Haumea|Ceres|Plutão|C
+HARD|Em que ano o Telescópio Espacial Hubble foi lançado?|2015|1990|1977|2001|B
+HARD|Em uma reação de oxirredução, o que ocorre com uma espécie que sofre oxidação?|Perde elétrons|Ganha elétrons|Perde prótons obrigatoriamente|Ganha nêutrons|A
+HARD|Átomos do mesmo elemento que têm números diferentes de nêutrons são chamados de quê?|Isóbaros|Isótonos|Alótropos|Isótopos|D
+HARD|Qual é a fórmula molecular do benzeno?|CH4|C6H12O6|C6H6|C2H6|C
+HARD|Qual substância compõe uma parte importante da parede celular dos fungos?|Lignina|Quitina|Celulose pura|Peptidoglicano|B
+HARD|Em qual fase da mitose as cromátides-irmãs normalmente se separam?|Anáfase|Prófase|Metáfase|Telófase|A
+HARD|Qual processo de divisão celular reduz pela metade o número de cromossomos para formar gametas?|Mitose|Bipartição|Brotamento|Meiose|D
+HARD|Em qual ano foi assinado o Tratado de Tordesilhas?|1580|1453|1494|1500|C
+HARD|Em que ano o rei João da Inglaterra selou a Magna Carta?|1492|1215|1066|1348|B
+HARD|Em que ano o Haiti declarou sua independência da França?|1804|1776|1848|1910|A
+HARD|Em que ano aconteceu a Semana de Arte Moderna de São Paulo?|1888|1937|1950|1922|D
+HARD|Em que ano terminou a Guerra de Canudos, na Bahia?|1914|1930|1897|1822|C
+HARD|Em qual cidade ocorreu a Revolta da Vacina em 1904?|Belo Horizonte|Rio de Janeiro|Salvador|Recife|B
+HARD|Quem dirigiu o filme Cidadão Kane, de 1941?|Orson Welles|Alfred Hitchcock|Billy Wilder|John Ford|A
+HARD|Qual cineasta japonês dirigiu Os Sete Samurais, de 1954?|Yasujirō Ozu|Hayao Miyazaki|Takeshi Kitano|Akira Kurosawa|D
+HARD|Quem dirigiu 2001: Uma Odisseia no Espaço, de 1968?|Ridley Scott|George Lucas|Stanley Kubrick|Steven Spielberg|C
+HARD|Na série clássica Star Trek, qual é o registro da nave USS Enterprise do capitão Kirk?|NCC-2000|NCC-1701|NCC-74656|NCC-1864|B
+HARD|Em Doctor Who, o que significa originalmente a sigla TARDIS?|Time And Relative Dimension In Space|Travel And Rapid Discovery In Space|Temporal And Rotational Device In Space|Time And Radio Detection In Space|A
+HARD|Qual ator interpretou Gollum por captura de movimento na trilogia O Senhor dos Anéis?|Elijah Wood|Ian McKellen|Viggo Mortensen|Andy Serkis|D
+HARD|Qual é o valor decimal do número binário 1010?|12|14|10|8|C
+HARD|O algoritmo de Euclides é utilizado tradicionalmente para calcular qual valor?|Raiz quadrada aproximada|Máximo divisor comum|Mínimo múltiplo comum diretamente|Número de pi|B
+HARD|Em SQL, qual operação combina registros de duas tabelas usando uma condição de relacionamento?|JOIN|DELETE|TRUNCATE|ROLLBACK|A
+HARD|Qual escritor italiano é o autor de O Nome da Rosa?|Italo Calvino|Primo Levi|Dante Alighieri|Umberto Eco|D
+HARD|No universo de Duna, qual é o nome do planeta desértico conhecido pela especiaria?|Giedi Prime|Kaitain|Arrakis|Caladan|C
+HARD|No romance Frankenstein, qual é o primeiro nome do cientista que cria a criatura?|Robert|Victor|Henry|Edward|B
+EXPERT|Qual exoplaneta descoberto em 1995 foi o primeiro confirmado em órbita de uma estrela semelhante ao Sol?|TRAPPIST-1e|51 Pegasi b|Proxima Centauri b|Kepler-186f|B
+EXPERT|Qual físico formulou o princípio da exclusão que se aplica a férmions?|Wolfgang Pauli|Max Planck|Erwin Schrödinger|Niels Bohr|A
+EXPERT|Quais acordos de 1648 encerraram a Guerra dos Trinta Anos?|Tratado de Versalhes|Tratado de Utrecht|Paz de Augsburgo|Paz de Vestfália|D
+EXPERT|Quem dirigiu o longa de animação japonês Akira, lançado em 1988?|Mamoru Oshii|Satoshi Kon|Katsuhiro Otomo|Hayao Miyazaki|C
+EXPERT|Qual músico brasileiro lançou o LP Chega de Saudade em 1959, marco da bossa nova?|Chico Buarque|João Gilberto|Caetano Veloso|Milton Nascimento|B
+EXPERT|Em que ano foi lançado o primeiro jogo The Legend of Zelda no Japão?|1986|1983|1991|1996|A
+EXPERT|Na série Neon Genesis Evangelion, quem ocupa o cargo de comandante da NERV?|Ryoji Kaji|Kozo Fuyutsuki|Shinji Ikari|Gendo Ikari|D
+EXPERT|Qual sultão otomano conquistou Constantinopla em 1453?|Selim I|Murad IV|Mehmed II|Suleimão I|C
+EXPERT|Em que ano a sonda espacial Voyager 1 foi lançada pela NASA?|1997|1977|1969|1986|B

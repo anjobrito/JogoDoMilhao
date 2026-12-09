@@ -1,104 +1,327 @@
-What is the capital of France?|Paris|Berlin|Madrid|Rome|A
-Which planet is known as the "Red Planet"?|Mars|Venus|Jupiter|Saturn|A
-Who wrote "Romeo and Juliet"?|William Shakespeare|Mark Twain|Charles Dickens|Jane Austen|A
-What is the largest ocean on Earth?|Pacific|Atlantic|Indian|Arctic|A
-What gas do plants absorb from the atmosphere?|Carbon dioxide|Oxygen|Nitrogen|Hydrogen|A
-Who was the first person to walk on the moon?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|John Glenn|A
-Which country is home to the Great Pyramid of Giza?|Egypt|Mexico|Peru|India|A
-What is the smallest country in the world by area?|Vatican City|Monaco|Nauru|San Marino|A
-What is the chemical symbol for water?|H2O|CO2|NaCl|O2|A
-What language has the most native speakers worldwide?|Mandarin Chinese|English|Spanish|Hindi|A
-What is the tallest mountain in the world?|Mount Everest|K2|Kangchenjunga|Lhotse|A
-What is the currency of Japan?|Yen|Dollar|Euro|Peso|A
-Who discovered penicillin?|Alexander Fleming|Louis Pasteur|Marie Curie|Isaac Newton|A
-What is the longest river in the world?|Nile|Amazon|Yangtze|Mississippi|B
-What is the main ingredient in sushi?|Rice|Fish|Seaweed|Soy Sauce|A
-Who painted the ceiling of the Sistine Chapel?|Michelangelo|Leonardo da Vinci|Raphael|Donatello|A
-Which animal is known as the "King of the Jungle"?|Lion|Tiger|Elephant|Cheetah|A
-What is the hardest natural substance on Earth?|Diamond|Gold|Iron|Quartz|A
-In which continent is the Sahara Desert located?|Africa|Asia|Australia|South America|A
-What is the process by which plants make their food?|Photosynthesis|Respiration|Digestion|Transpiration|A
-Which country is famous for inventing pizza?|Italy|France|USA|Mexico|A
-What does DNA stand for?|Deoxyribonucleic Acid|Dinucleic Acid|Deoxynucleic Acid|Dioxyribonucleic Acid|A
-Who is the author of "1984"?|George Orwell|Aldous Huxley|Ray Bradbury|J.K. Rowling|A
-Which element has the chemical symbol "O"?|Oxygen|Gold|Osmium|Silver|A
-What year did World War II end?|1945|1939|1918|1963|A
-Who was the first President of the United States?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams|A
-Which continent is Australia part of?|Australia|Asia|Europe|Africa|A
-What is the main language spoken in Brazil?|Portuguese|Spanish|French|English|A
-What is the freezing point of water in Celsius?|0|32|100|-1|A
-Which instrument has keys, pedals, and strings?|Piano|Guitar|Violin|Flute|A
-Who painted the Mona Lisa?|Leonardo da Vinci|Vincent Van Gogh|Pablo Picasso|Claude Monet|A
-What is the largest mammal in the world?|Blue Whale|Elephant|Giraffe|Hippopotamus|A
-What do bees produce?|Honey|Milk|Silk|Wax|A
-Which country is known as the Land of the Rising Sun?|Japan|China|Thailand|Korea|A
-Who invented the telephone?|Alexander Graham Bell|Thomas Edison|Nikola Tesla|Guglielmo Marconi|A
-What is the boiling point of water in Celsius?|100|0|212|50|A
-Which planet is closest to the Sun?|Mercury|Venus|Earth|Mars|A
-What is the main ingredient of guacamole?|Avocado|Tomato|Onion|Pepper|A
-Who is known as the "Father of Modern Physics"?|Albert Einstein|Isaac Newton|Galileo Galilei|Nikola Tesla|A
-Which country has the most population?|China|India|USA|Indonesia|A
-What is the largest desert in the world?|Sahara|Gobi|Kalahari|Arabian|A
-What is the symbol for gold on the periodic table?|Au|Ag|Gd|Ga|A
-Who painted "Starry Night"?|Vincent Van Gogh|Claude Monet|Pablo Picasso|Salvador Dalí|A
-Which organ pumps blood through the body?|Heart|Lungs|Kidneys|Liver|A
-What is the capital city of Australia?|Canberra|Sydney|Melbourne|Brisbane|A
-Which animal is known for its black and white stripes?|Zebra|Tiger|Panda|Skunk|A
-What is the tallest building in the world?|Burj Khalifa|Empire State Building|Shanghai Tower|One World Trade Center|A
-Which gas do humans breathe in?|Oxygen|Carbon dioxide|Nitrogen|Helium|A
-What does WWW stand for?|World Wide Web|World Web Wide|Wide World Web|Web World Wide|A
-What is the square root of 64?|8|6|7|9|A
-Which country is famous for the Eiffel Tower?|France|Italy|Germany|Spain|A
-What is the most spoken language in the world?|Mandarin|English|Spanish|Hindi|A
-What is the primary color that when mixed with blue makes green?|Yellow|Red|Black|White|A
-Which ocean is the Bermuda Triangle located in?|Atlantic|Pacific|Indian|Arctic|A
-Who is the author of "The Hobbit"?|J.R.R. Tolkien|C.S. Lewis|George R.R. Martin|J.K. Rowling|A
-What is the largest planet in our solar system?|Jupiter|Saturn|Neptune|Earth|A
-What is the fastest land animal?|Cheetah|Lion|Tiger|Leopard|A
-What is the main gas responsible for global warming?|Carbon dioxide|Oxygen|Methane|Nitrogen|A
-Who discovered America?|Christopher Columbus|Vasco da Gama|Ferdinand Magellan|Leif Erikson|A
-Which country is known for the Great Wall?|China|Japan|India|Mongolia|A
-What is the freezing point of water in Fahrenheit?|32|0|100|212|A
-Who was the first woman to fly solo across the Atlantic Ocean?|Amelia Earhart|Marie Curie|Harriet Quimby|Bessie Coleman|A
-Which planet has rings?|Saturn|Jupiter|Mars|Venus|A
-What is the name of the longest river in South America?|Amazon|Nile|Yangtze|Mississippi|A
-Which country hosts the annual Oktoberfest festival?|Germany|Austria|Switzerland|Netherlands|A
-What is the hardest rock?|Diamond|Granite|Marble|Quartz|A
-Who invented the light bulb?|Thomas Edison|Nikola Tesla|Alexander Graham Bell|Benjamin Franklin|A
-Which continent has the most countries?|Africa|Asia|Europe|South America|A
-What is the name of the first artificial satellite?|Sputnik|Explorer|Hubble|Voyager|A
-Who was the first human to journey into space?|Yuri Gagarin|Neil Armstrong|Buzz Aldrin|John Glenn|A
-Which ocean is the smallest?|Arctic|Atlantic|Indian|Pacific|A
-What is the name of the famous clock tower in London?|Big Ben|Eiffel Tower|Leaning Tower of Pisa|Statue of Liberty|A
-Which country is the origin of the Olympic Games?|Greece|Italy|Egypt|China|A
-What is the largest island in the world?|Greenland|Australia|Madagascar|Borneo|A
-Who is the author of "Pride and Prejudice"?|Jane Austen|Charlotte Brontë|Emily Dickinson|Mary Shelley|A
-Which animal is known to have the longest lifespan?|Tortoise|Elephant|Whale|Parrot|A
-What is the most abundant element in the Earth's atmosphere?|Nitrogen|Oxygen|Carbon dioxide|Hydrogen|A
-Which planet is known as the "Morning Star"?|Venus|Mars|Mercury|Jupiter|A
-What is the name of the fairy in "Peter Pan"?|Tinker Bell|Wendy|Tiger Lily|Captain Hook|A
-Who is the main protagonist in the "Harry Potter" series?|Harry Potter|Ron Weasley|Hermione Granger|Draco Malfoy|A
-Which superhero has a hammer called Mjolnir?|Thor|Iron Man|Captain America|Hulk|A
-In which movie does the character Jack Sparrow appear?|Pirates of the Caribbean|The Avengers|Star Wars|Lord of the Rings|A
-Who is the villain in "The Lion King"?|Scar|Mufasa|Simba|Timon|A
-What is the name of the robot in "Wall-E"?|Wall-E|Eve|R2-D2|C-3PO|A
-Who is the main character in "The Matrix"?|Neo|Morpheus|Trinity|Agent Smith|A
-Which superhero uses a shield with a star?|Captain America|Iron Man|Spider-Man|Black Panther|A
-What is the name of the city where Batman operates?|Gotham|Metropolis|Star City|Central City|A
-Who is the protagonist of the "Toy Story" movies?|Woody|Buzz Lightyear|Jessie|Rex|A
-Which movie features the song "Let It Go"?|Frozen|Moana|Tangled|Brave|A
-Who is the leader of the Autobots in "Transformers"?|Optimus Prime|Bumblebee|Megatron|Starscream|A
-What is the name of the princess in "Aladdin"?|Jasmine|Belle|Ariel|Cinderella|A
-Which movie features a character named Elsa?|Frozen|Tangled|Brave|Frozen II|A
-Who is the villain in "Star Wars: The Empire Strikes Back"?|Darth Vader|Emperor Palpatine|Boba Fett|Kylo Ren|A
-What is the name of the hobbit who carries the ring in "The Lord of the Rings"?|Frodo|Bilbo|Sam|Gollum|A
-Who plays Iron Man in the Marvel movies?|Robert Downey Jr.|Chris Evans|Chris Hemsworth|Mark Ruffalo|A
-Which movie features a talking donkey named Donkey?|Shrek|Madagascar|Kung Fu Panda|Zootopia|A
-Who is the protagonist in "The Hunger Games"?|Katniss Everdeen|Peeta Mellark|Gale Hawthorne|Primrose Everdeen|A
-Which movie is about a clownfish looking for his son?|Finding Nemo|Shark Tale|The Little Mermaid|Finding Dory|A
-Who is the director of "Jurassic Park"?|Steven Spielberg|James Cameron|Peter Jackson|George Lucas|A
-Which movie series features a character named "Forrest Gump"?|Forrest Gump|Cast Away|Saving Private Ryan|The Green Mile|A
-What is the name of the giant robot in "Pacific Rim"?|Gipsy Danger|Cherno Alpha|Striker Eureka|Crimson Typhoon|A
-Who is the female lead in "Titanic"?|Rose|Jack|Cal|Molly|A
-Which movie features a magical school called Hogwarts?|Harry Potter|Percy Jackson|Twilight|The Chronicles of Narnia|A
-Who is the protagonist in "Black Panther"?|T'Challa|Killmonger|Shuri|Nakia|A
+EASY|What is the capital of France?|Paris|Berlin|Madrid|Rome|A
+EASY|Which planet is known as the "Red Planet"?|Mars|Venus|Jupiter|Saturn|A
+MEDIUM|Who wrote "Romeo and Juliet"?|William Shakespeare|Mark Twain|Charles Dickens|Jane Austen|A
+EASY|What is the largest ocean on Earth?|Pacific|Atlantic|Indian|Arctic|A
+EASY|What gas do plants absorb from the atmosphere?|Carbon dioxide|Oxygen|Nitrogen|Hydrogen|A
+MEDIUM|Who was the first person to walk on the moon?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|John Glenn|A
+EASY|Which country is home to the Great Pyramid of Giza?|Egypt|Mexico|Peru|India|A
+HARD|What is the smallest country in the world by area?|Vatican City|Monaco|Nauru|San Marino|A
+EASY|What is the chemical symbol for water?|H2O|CO2|NaCl|O2|A
+HARD|What language has the most native speakers worldwide?|Mandarin Chinese|English|Spanish|Hindi|A
+EASY|What is the tallest mountain in the world?|Mount Everest|K2|Kangchenjunga|Lhotse|A
+EASY|What is the currency of Japan?|Yen|Dollar|Euro|Peso|A
+HARD|Who discovered penicillin?|Alexander Fleming|Louis Pasteur|Marie Curie|Isaac Newton|A
+HARD|Which river has the greatest average water discharge in the world?|Nile|Amazon|Yangtze|Mississippi|B
+MEDIUM|What is the main ingredient in sushi?|Rice|Fish|Seaweed|Soy Sauce|A
+HARD|Who painted the ceiling of the Sistine Chapel?|Michelangelo|Leonardo da Vinci|Raphael|Donatello|A
+EASY|Which animal is known as the "King of the Jungle"?|Lion|Tiger|Elephant|Cheetah|A
+HARD|What is the hardest natural substance on Earth?|Diamond|Gold|Iron|Quartz|A
+EASY|In which continent is the Sahara Desert located?|Africa|Asia|Australia|South America|A
+EASY|What is the process by which plants make their food?|Photosynthesis|Respiration|Digestion|Transpiration|A
+EASY|Which country is famous for inventing pizza?|Italy|France|USA|Mexico|A
+HARD|What does DNA stand for?|Deoxyribonucleic Acid|Dinucleic Acid|Deoxynucleic Acid|Dioxyribonucleic Acid|A
+HARD|Who is the author of "1984"?|George Orwell|Aldous Huxley|Ray Bradbury|J.K. Rowling|A
+EASY|Which element has the chemical symbol "O"?|Oxygen|Gold|Osmium|Silver|A
+MEDIUM|What year did World War II end?|1945|1939|1918|1963|A
+MEDIUM|Who was the first President of the United States?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams|A
+EASY|Which continent is Australia part of?|Australia|Asia|Europe|Africa|A
+EASY|What is the main language spoken in Brazil?|Portuguese|Spanish|French|English|A
+EASY|What is the freezing point of water in Celsius?|0|32|100|-1|A
+EASY|Which instrument has keys, pedals, and strings?|Piano|Guitar|Violin|Flute|A
+EASY|Who painted the Mona Lisa?|Leonardo da Vinci|Vincent Van Gogh|Pablo Picasso|Claude Monet|A
+EASY|What is the largest mammal in the world?|Blue Whale|Elephant|Giraffe|Hippopotamus|A
+EASY|What do bees produce?|Honey|Milk|Silk|Wax|A
+MEDIUM|Which country is known as the Land of the Rising Sun?|Japan|China|Thailand|Korea|A
+MEDIUM|Who invented the telephone?|Alexander Graham Bell|Thomas Edison|Nikola Tesla|Guglielmo Marconi|A
+EASY|What is the boiling point of water in Celsius?|100|0|212|50|A
+EASY|Which planet is closest to the Sun?|Mercury|Venus|Earth|Mars|A
+MEDIUM|What is the main ingredient of guacamole?|Avocado|Tomato|Onion|Pepper|A
+HARD|Who is known as the "Father of Modern Physics"?|Albert Einstein|Isaac Newton|Galileo Galilei|Nikola Tesla|A
+MEDIUM|Which country is the most populous in the world?|China|India|USA|Indonesia|B
+MEDIUM|What is the largest hot desert in the world?|Sahara|Gobi|Kalahari|Arabian|A
+MEDIUM|What is the symbol for gold on the periodic table?|Au|Ag|Gd|Ga|A
+HARD|Who painted "Starry Night"?|Vincent Van Gogh|Claude Monet|Pablo Picasso|Salvador Dalí|A
+EASY|Which organ pumps blood through the body?|Heart|Lungs|Kidneys|Liver|A
+HARD|What is the capital city of Australia?|Canberra|Sydney|Melbourne|Brisbane|A
+EASY|Which animal is known for its black and white stripes?|Zebra|Tiger|Panda|Skunk|A
+HARD|What is the tallest building in the world?|Burj Khalifa|Empire State Building|Shanghai Tower|One World Trade Center|A
+MEDIUM|Which gas do humans breathe in?|Oxygen|Carbon dioxide|Nitrogen|Helium|A
+MEDIUM|What does WWW stand for?|World Wide Web|World Web Wide|Wide World Web|Web World Wide|A
+MEDIUM|What is the square root of 64?|8|6|7|9|A
+MEDIUM|Which country is famous for the Eiffel Tower?|France|Italy|Germany|Spain|A
+MEDIUM|What is the most spoken language in the world?|Mandarin|English|Spanish|Hindi|A
+MEDIUM|What is the primary color that when mixed with blue makes green?|Yellow|Red|Black|White|A
+MEDIUM|Which ocean is the Bermuda Triangle located in?|Atlantic|Pacific|Indian|Arctic|A
+HARD|Who is the author of "The Hobbit"?|J.R.R. Tolkien|C.S. Lewis|George R.R. Martin|J.K. Rowling|A
+MEDIUM|What is the largest planet in our solar system?|Jupiter|Saturn|Neptune|Earth|A
+MEDIUM|What is the fastest land animal?|Cheetah|Lion|Tiger|Leopard|A
+MEDIUM|What is the main gas responsible for global warming?|Carbon dioxide|Oxygen|Methane|Nitrogen|A
+HARD|Which European navigator reached the Caribbean in 1492?|Christopher Columbus|Vasco da Gama|Ferdinand Magellan|Leif Erikson|A
+MEDIUM|Which country is known for the Great Wall?|China|Japan|India|Mongolia|A
+MEDIUM|What is the freezing point of water in Fahrenheit?|32|0|100|212|A
+HARD|Who was the first woman to fly solo across the Atlantic Ocean?|Amelia Earhart|Marie Curie|Harriet Quimby|Bessie Coleman|A
+MEDIUM|Which planet is especially known for its prominent ring system?|Saturn|Jupiter|Mars|Venus|A
+HARD|What is the name of the longest river in South America?|Amazon|Nile|Yangtze|Mississippi|A
+MEDIUM|Which country hosts the annual Oktoberfest festival?|Germany|Austria|Switzerland|Netherlands|A
+MEDIUM|What is the hardest rock?|Diamond|Granite|Marble|Quartz|A
+MEDIUM|Who invented the light bulb?|Thomas Edison|Nikola Tesla|Alexander Graham Bell|Benjamin Franklin|A
+HARD|Which continent has the most countries?|Africa|Asia|Europe|South America|A
+HARD|What is the name of the first artificial satellite?|Sputnik|Explorer|Hubble|Voyager|A
+HARD|Who was the first human to journey into space?|Yuri Gagarin|Neil Armstrong|Buzz Aldrin|John Glenn|A
+HARD|Which ocean is the smallest?|Arctic|Atlantic|Indian|Pacific|A
+MEDIUM|What is the name of the famous clock tower in London?|Big Ben|Eiffel Tower|Leaning Tower of Pisa|Statue of Liberty|A
+MEDIUM|Which country is the origin of the Olympic Games?|Greece|Italy|Egypt|China|A
+HARD|What is the largest island in the world?|Greenland|Australia|Madagascar|Borneo|A
+HARD|Who is the author of "Pride and Prejudice"?|Jane Austen|Charlotte Brontë|Emily Dickinson|Mary Shelley|A
+HARD|Which animal is known to have the longest lifespan?|Tortoise|Elephant|Whale|Parrot|A
+HARD|What is the most abundant element in the Earth's atmosphere?|Nitrogen|Oxygen|Carbon dioxide|Hydrogen|A
+MEDIUM|Which planet is known as the "Morning Star"?|Venus|Mars|Mercury|Jupiter|A
+MEDIUM|What is the name of the fairy in "Peter Pan"?|Tinker Bell|Wendy|Tiger Lily|Captain Hook|A
+MEDIUM|Who is the main protagonist in the "Harry Potter" series?|Harry Potter|Ron Weasley|Hermione Granger|Draco Malfoy|A
+MEDIUM|Which superhero has a hammer called Mjolnir?|Thor|Iron Man|Captain America|Hulk|A
+MEDIUM|In which movie does the character Jack Sparrow appear?|Pirates of the Caribbean|The Avengers|Star Wars|Lord of the Rings|A
+MEDIUM|Who is the villain in "The Lion King"?|Scar|Mufasa|Simba|Timon|A
+MEDIUM|What is the name of the robot in "Wall-E"?|Wall-E|Eve|R2-D2|C-3PO|A
+MEDIUM|Who is the main character in "The Matrix"?|Neo|Morpheus|Trinity|Agent Smith|A
+MEDIUM|Which superhero uses a shield with a star?|Captain America|Iron Man|Spider-Man|Black Panther|A
+MEDIUM|What is the name of the city where Batman operates?|Gotham|Metropolis|Star City|Central City|A
+MEDIUM|Who is the protagonist of the "Toy Story" movies?|Woody|Buzz Lightyear|Jessie|Rex|A
+MEDIUM|Which movie features the song "Let It Go"?|Frozen|Moana|Tangled|Brave|A
+MEDIUM|Who is the leader of the Autobots in "Transformers"?|Optimus Prime|Bumblebee|Megatron|Starscream|A
+MEDIUM|What is the name of the princess in "Aladdin"?|Jasmine|Belle|Ariel|Cinderella|A
+MEDIUM|Which movie features a character named Elsa?|Frozen|Tangled|Brave|Frozen II|A
+MEDIUM|Who is the villain in "Star Wars: The Empire Strikes Back"?|Darth Vader|Emperor Palpatine|Boba Fett|Kylo Ren|A
+MEDIUM|What is the name of the hobbit who carries the ring in "The Lord of the Rings"?|Frodo|Bilbo|Sam|Gollum|A
+MEDIUM|Who plays Iron Man in the Marvel movies?|Robert Downey Jr.|Chris Evans|Chris Hemsworth|Mark Ruffalo|A
+MEDIUM|Which movie features a talking donkey named Donkey?|Shrek|Madagascar|Kung Fu Panda|Zootopia|A
+MEDIUM|Who is the protagonist in "The Hunger Games"?|Katniss Everdeen|Peeta Mellark|Gale Hawthorne|Primrose Everdeen|A
+MEDIUM|Which movie is about a clownfish looking for his son?|Finding Nemo|Shark Tale|The Little Mermaid|Finding Dory|A
+MEDIUM|Who is the director of "Jurassic Park"?|Steven Spielberg|James Cameron|Peter Jackson|George Lucas|A
+MEDIUM|Which movie series features a character named "Forrest Gump"?|Forrest Gump|Cast Away|Saving Private Ryan|The Green Mile|A
+MEDIUM|What is the name of the giant robot in "Pacific Rim"?|Gipsy Danger|Cherno Alpha|Striker Eureka|Crimson Typhoon|A
+MEDIUM|Who is the female lead in "Titanic"?|Rose|Jack|Cal|Molly|A
+MEDIUM|Which movie features a magical school called Hogwarts?|Harry Potter|Percy Jackson|Twilight|The Chronicles of Narnia|A
+MEDIUM|Who is the protagonist in "Black Panther"?|T'Challa|Killmonger|Shuri|Nakia|A
+# --- Difficulty bank (format: LEVEL|QUESTION|A|B|C|D|CORRECT) ---
+EASY|How many sides does a triangle have?|3|4|5|6|A
+EASY|Which planet do humans live on?|Mars|Earth|Venus|Jupiter|B
+EASY|How many minutes are in one hour?|30|45|60|90|C
+EASY|Which of these animals is a mammal?|Shark|Dolphin|Sardine|Octopus|B
+EASY|What is 9 x 7?|54|56|63|72|C
+EASY|On which continent is Brazil located?|Europe|South America|Africa|Asia|B
+EASY|Which instrument measures temperature?|Barometer|Thermometer|Hygrometer|Altimeter|B
+EASY|What color is produced by mixing blue and yellow?|Green|Purple|Orange|Brown|A
+EASY|Which of these is a physical state of water?|Solar plasma|Solid|Metal|Vacuum|B
+EASY|Who wrote the Harry Potter series?|J.K. Rowling|Agatha Christie|Virginia Woolf|Jane Austen|A
+EASY|What is Earth's natural satellite?|Moon|Sun|Mars|Venus|A
+EASY|Which Roman numeral represents ten?|V|X|L|C|B
+HARD|Which 1494 treaty divided newly explored lands between Portugal and Spain?|Treaty of Utrecht|Treaty of Tordesillas|Treaty of Madrid|Treaty of Versailles|B
+HARD|Which physicist formulated the equations that unified electricity and magnetism in the 19th century?|James Clerk Maxwell|Michael Faraday|Niels Bohr|Erwin Schrödinger|A
+HARD|Which element has atomic number 74?|Tungsten|Titanium|Tantalum|Tellurium|A
+HARD|Which civilization built Machu Picchu?|Aztec|Maya|Inca|Olmec|C
+HARD|Which philosopher wrote Critique of Pure Reason?|Immanuel Kant|David Hume|René Descartes|Baruch Spinoza|A
+HARD|Which scientist formulated the three laws of planetary motion?|Johannes Kepler|Tycho Brahe|Edwin Hubble|Blaise Pascal|A
+HARD|Which strait separates Asia from North America?|Gibraltar|Bering|Bosporus|Magellan|B
+HARD|Which composer wrote the Ninth Symphony featuring the Ode to Joy theme?|Mozart|Bach|Beethoven|Haydn|C
+HARD|Which African country was historically known as Abyssinia?|Ethiopia|Eritrea|Sudan|Somalia|A
+HARD|Which organelle is primarily responsible for ATP production during aerobic respiration?|Ribosome|Lysosome|Mitochondrion|Golgi apparatus|C
+HARD|Which Orwell novel depicts a farm governed by animals after a revolution?|1984|Animal Farm|Down and Out in Paris and London|Burmese Days|B
+HARD|Which scientist discovered the neutron in 1932?|James Chadwick|Ernest Rutherford|J.J. Thomson|Enrico Fermi|A
+EXPERT|Which quantum-mechanical principle states that position and momentum cannot both be known with arbitrary precision?|Pauli exclusion principle|Heisenberg uncertainty principle|Huygens principle|Archimedes principle|B
+EXPERT|Which mathematician proved Fermat's Last Theorem in 1994?|Andrew Wiles|John Nash|Grigori Perelman|Terence Tao|A
+EXPERT|Which Byzantine emperor commissioned the Corpus Juris Civilis?|Justinian I|Constantine XI|Theodosius I|Heraclius|A
+EXPERT|Which moon of Saturn has a dense nitrogen-rich atmosphere?|Enceladus|Mimas|Titan|Iapetus|C
+EXPERT|In linguistics, what is the smallest unit of sound that can distinguish meaning?|Morpheme|Phoneme|Grapheme|Lexeme|B
+EXPERT|Which Dutch painter created The Night Watch?|Rembrandt|Vermeer|Frans Hals|Rubens|A
+EXPERT|Which Chinese dynasty ruled during Zheng He's major maritime expeditions?|Tang|Song|Ming|Qing|C
+EXPERT|What is the mass threshold above which a white dwarf cannot remain stable called?|Roche limit|Chandrasekhar limit|Eddington limit|Schwarzschild radius|B
+EXPERT|Which Argentine writer authored the short-story collection Ficciones?|Jorge Luis Borges|Julio Cortázar|Adolfo Bioy Casares|Ernesto Sabato|A
+EXPERT|Which thermodynamic process occurs without heat exchange with the surroundings?|Isothermal|Isobaric|Adiabatic|Isochoric|C
+EXPERT|Which 1815 battle marked Napoleon Bonaparte's final defeat?|Austerlitz|Trafalgar|Waterloo|Leipzig|C
+EXPERT|Which scientist introduced entropy in his formulation of the second law of thermodynamics?|Rudolf Clausius|Max Planck|Ludwig Boltzmann|Sadi Carnot|A
+EASY|Which character from Brazil's Monica's Gang is known for having trouble pronouncing the letter R?|Cascão|Cebolinha|Franjinha|Chico Bento|B
+EASY|Which Monica's Gang character is famous for avoiding baths?|Chico Bento|Cebolinha|Franjinha|Cascão|D
+EASY|Which Brazilian folklore character wears a red cap and has only one leg?|Saci-Pererê|Curupira|Boitatá|Pink river dolphin|A
+EASY|Which character from Sítio do Picapau Amarelo is a talking rag doll?|Narizinho|Cuca|Emília|Dona Benta|C
+MEDIUM|In the Brazilian TV show Castelo Rá-Tim-Bum, what is the name of the young apprentice wizard?|Etevaldo|Nino|Bongô|Telekid|B
+MEDIUM|Which Brazilian folklore creature is known for having feet that point backward?|Saci-Pererê|Iara|Pink river dolphin|Curupira|D
+MEDIUM|Which Monica's Gang character is especially fond of watermelon?|Magali|Mônica|Rosinha|Marina|A
+MEDIUM|In the Brazilian film O Auto da Compadecida, who accompanies João Grilo on his adventures?|Severino|Father João|Chicó|Eurico|C
+HARD|Which Sítio do Picapau Amarelo character is made from an ear of corn?|Visconde de Sabugosa|Rabicó|Pedrinho|Cuca|A
+HARD|Which blue dog starred in Mauricio de Sousa's first comic strips in 1959?|Floquinho|Monicão|Mingau|Bidu|D
+HARD|In Castelo Rá-Tim-Bum, what is the name of the talking snake living in the castle?|Adelaide|Morgana|Celeste|Caipora|C
+EXPERT|In Castelo Rá-Tim-Bum, what are the names of the two scientists who conduct experiments?|Nino and Etevaldo|Tíbio and Perônio|Bongô and Telekid|Victor and Dr. Abobrinha|B
+EASY|Which Brazilian driver won three Formula One world titles and died in 1994?|Nelson Piquet|Ayrton Senna|Rubens Barrichello|Emerson Fittipaldi|B
+EASY|Which Brazilian football player is known as the King of Football?|Garrincha|Romário|Zico|Pelé|D
+EASY|Which Brazilian singer became known as the Queen of Brazilian Rock?|Rita Lee|Elis Regina|Gal Costa|Maria Bethânia|A
+EASY|Which Brazilian TV host is nicknamed the Queen of the Little Ones?|Eliana|Angélica|Xuxa|Hebe Camargo|C
+MEDIUM|Which Brazilian cartoonist created Monica's Gang (Turma da Mônica)?|Ziraldo|Henfil|Angeli|Mauricio de Sousa|D
+MEDIUM|Which Brazilian actress earned an Oscar nomination for her role in Central Station (Central do Brasil)?|Glória Pires|Fernanda Montenegro|Marília Pêra|Sônia Braga|B
+MEDIUM|Which Brazilian composer wrote the carnival march Ó Abre Alas?|Carmen Miranda|Elis Regina|Chiquinha Gonzaga|Dolores Duran|C
+MEDIUM|Which Brazilian author wrote the novel Captains of the Sands (Capitães da Areia)?|Jorge Amado|José de Alencar|Graciliano Ramos|Lima Barreto|A
+HARD|Which singer-songwriter was a leading figure of Tropicália alongside Gilberto Gil?|Milton Nascimento|Caetano Veloso|Roberto Carlos|Djavan|B
+HARD|Which Brazilian scientist identified the parasite responsible for Chagas disease?|Carlos Chagas|Oswaldo Cruz|Adolfo Lutz|Vital Brazil|A
+HARD|Which Brazilian filmmaker directed Black God, White Devil (1964)?|Walter Salles|Nelson Pereira dos Santos|Fernando Meirelles|Glauber Rocha|D
+EXPERT|Which Brazilian writer published Child of the Dark (Quarto de Despejo) in 1960?|Clarice Lispector|Cecília Meireles|Carolina Maria de Jesus|Lygia Fagundes Telles|C
+EASY|In Forrest Gump, how is Forrest's intelligence described during childhood?|As having a below-average IQ|As that of a brilliant scientist|As that of a secret agent|As that of a university professor|A
+EASY|In Toy Story, which toy presents himself as a space ranger?|Woody|Rex|Buzz Lightyear|Mr. Potato Head|C
+EASY|In Star Wars, which small Jedi Master has green skin and pointy ears?|Obi-Wan Kenobi|Yoda|Mace Windu|Qui-Gon Jinn|B
+EASY|In Harry Potter, what is the name of Harry's pet owl?|Fawkes|Buckbeak|Scabbers|Hedwig|D
+MEDIUM|In Back to the Future, which car is turned into a time machine?|DeLorean|Ferrari Testarossa|Ford Mustang|Chevrolet Camaro|A
+MEDIUM|In The Matrix (1999), which pill does Neo choose to learn the truth?|Blue|Green|Yellow|Red|D
+MEDIUM|In Black Panther, what is the name of the kingdom ruled by T'Challa?|Asgard|Wakanda|Genosha|Latveria|B
+MEDIUM|In Finding Nemo, what is the name of Nemo's father?|Dory|Gill|Marlin|Bruce|C
+HARD|In The Lord of the Rings, which hobbit accompanies Frodo to Mount Doom?|Pippin|Merry|Bilbo|Samwise Gamgee|D
+HARD|In Forrest Gump, which sport does Forrest play internationally for the United States?|Basketball|Baseball|Table tennis|Swimming|C
+HARD|In Jurassic Park (1993), what is Dr. Alan Grant's profession?|Paleontologist|Astronomer|Veterinarian|Archaeologist|A
+EXPERT|In Blade Runner (1982), which corporation manufactures the replicants?|Umbrella Corporation|Tyrell Corporation|Weyland-Yutani|Cyberdyne Systems|B
+EASY|In the human body, which cells carry most oxygen in the blood?|Red blood cells|Platelets|Neurons|Bone cells|A
+EASY|Which instrument measures atmospheric pressure?|Thermometer|Compass|Stopwatch|Barometer|D
+EASY|Which nonflammable gas is often used to fill floating party balloons?|Hydrogen|Oxygen|Helium|Carbon dioxide|C
+EASY|Which organ filters blood and produces urine?|Pancreas|Kidney|Stomach|Spleen|B
+EASY|What is the change from liquid water to solid water called?|Freezing|Evaporation|Sublimation|Condensation|A
+EASY|Which part of a plant absorbs water and minerals from the soil?|Flower|Fruit|Seed|Root|D
+EASY|On which continent is Egypt located?|South America|Oceania|Africa|Europe|C
+EASY|Which European country is often described as being shaped like a boot?|Ireland|Italy|Norway|Greece|B
+EASY|What is the capital of Portugal?|Lisbon|Porto|Coimbra|Faro|A
+EASY|What is the capital of the Brazilian state of Bahia?|Recife|Maceió|Aracaju|Salvador|D
+EASY|Which leaf appears in the center of Canada's flag?|Palm leaf|Olive leaf|Maple leaf|Oak leaf|C
+EASY|What is the capital of the Brazilian state of Paraná?|Cascavel|Curitiba|Londrina|Maringá|B
+EASY|Which bird is known for living in cold regions and being unable to fly?|Penguin|Eagle|Thrush|Falcon|A
+EASY|How many arms does an octopus have?|Six|Ten|Twelve|Eight|D
+EASY|Which animal is known for having a very long neck?|Wild boar|Buffalo|Giraffe|Hippopotamus|C
+EASY|Which group of vertebrates do frogs belong to?|Birds|Amphibians|Reptiles|Mammals|B
+EASY|Which insect often builds large earthen mounds with tunnels for its colony?|Termite|Cricket|Butterfly|Dragonfly|A
+EASY|Which sea animal has a hard shell and five pairs of legs, including claws?|Jellyfish|Octopus|Starfish|Crab|D
+EASY|Which character is the green ogre starring in a series of animated films?|Sulley|Fiona|Shrek|Gru|C
+EASY|What is the name of the lion cub who stars in The Lion King?|Rafiki|Simba|Scar|Mufasa|B
+EASY|What is the civilian name of Marvel's best-known Spider-Man?|Peter Parker|Bruce Wayne|Clark Kent|Tony Stark|A
+EASY|In Frozen, which princess has ice powers?|Anna|Moana|Rapunzel|Elsa|D
+EASY|In Star Wars, which small blue-and-white droid often accompanies C-3PO?|K-2SO|IG-11|R2-D2|BB-8|C
+EASY|In Despicable Me, what is the main color of the Minions?|Red|Yellow|Green|Blue|B
+EASY|Which percussion instrument consists of two metal disks that are struck together?|Cymbals|Gong|Drum|Triangle|A
+EASY|Which string instrument is normally played using a bow?|Saxophone|Trumpet|Clarinet|Violin|D
+EASY|Which singer became known as the King of Pop?|Freddie Mercury|David Bowie|Michael Jackson|Elton John|C
+EASY|Which English city did the Beatles come from?|Oxford|Liverpool|Manchester|Bristol|B
+EASY|Which Brazilian music style is especially associated with samba school parades?|Samba|Tango|Flamenco|Polka|A
+EASY|What is a person who sings professionally called?|Pianist|Conductor|Dancer|Singer|D
+EASY|How many players from each team are on court in indoor volleyball?|Seven|Eight|Six|Five|C
+EASY|How many rings appear in the Olympic symbol?|Seven|Five|Four|Six|B
+EASY|Which sport uses a racket and usually a yellow ball on a court with a net?|Tennis|Basketball|Handball|Swimming|A
+EASY|In basketball, what structure do players aim to put the ball through to score?|Goalposts|Volleyball net|Base|Basket|D
+EASY|Which card color normally signals a sending-off in football?|Green|Blue|Red|Yellow|C
+EASY|Which sport includes the butterfly stroke?|Golf|Swimming|Judo|Fencing|B
+EASY|What is 9 multiplied by 7?|63|56|72|64|A
+EASY|How many vertices does a cube have?|Six|Ten|Twelve|Eight|D
+EASY|How many centimeters are in one meter?|60|1000|100|10|C
+EASY|Which geometric shape has four equal sides and four right angles?|Pentagon|Square|Trapezoid|Triangle|B
+EASY|How many items are in a dozen?|Twelve|Ten|Eight|Twenty|A
+EASY|Which of these numbers is even?|13|25|37|18|D
+EASY|What is the main ingredient used to make traditional chocolate?|Corn|Wheat|Cocoa|Rice|C
+EASY|Which fruit is used to make olive oil?|Pear|Olive|Grape|Apple|B
+EASY|Which ingredient gives the Brazilian snack pão de queijo its name?|Cheese|Ham|Chocolate|Coconut|A
+EASY|Which Italian pasta is typically made as small stuffed parcels?|Spaghetti|Penne|Gnocchi|Ravioli|D
+EASY|Which food is made by fermenting milk?|Salt|Flour|Yogurt|Sugar|C
+EASY|Which grain is the main ingredient of rice pudding?|Corn|Rice|Beans|Wheat|B
+EASY|In which country is the Acropolis of Athens located?|Greece|Egypt|Italy|Turkey|A
+EASY|In which year did Brazil declare independence from Portugal?|1889|1500|1930|1822|D
+EASY|In which year did humans first land on the Moon?|1979|1989|1969|1957|C
+EASY|In what year did the Titanic sink?|1945|1912|1900|1928|B
+EASY|In what year was the Lei Áurea signed, formally abolishing slavery in Brazil?|1888|1822|1899|1932|A
+EASY|In which century did Christopher Columbus make his first voyages to the Americas?|13th century|17th century|19th century|15th century|D
+EASY|Which Brazilian city is home to the Maracanã Stadium?|Fortaleza|Manaus|Rio de Janeiro|Curitiba|C
+EASY|What is Brazil's official currency?|Dollar|Real|Peso|Euro|B
+EASY|What is the capital of the Brazilian state of Pernambuco?|Recife|Natal|João Pessoa|Teresina|A
+EASY|Which palace houses the workplace of Brazil's president?|Buckingham Palace|Palace of Versailles|Crystal Palace|Palácio do Planalto|D
+EASY|Which Monica's Gang character wears a red dress and carries a stuffed rabbit?|Marina|Rosinha|Mônica|Magali|C
+EASY|Which Brazilian cultural practice combines a berimbau with movements of martial art and dance?|Classical ballet|Capoeira|Frevo|Tango|B
+EASY|Which computer device is mainly used for typing text?|Keyboard|Monitor|Printer|Speaker|A
+EASY|Which device is used to take photographs?|Calculator|Router|Projector|Camera|D
+EASY|Which symbol usually separates the username and domain in an email address?|Dollar sign ($)|Percent sign (%)|At sign (@)|Hashtag (#)|C
+EASY|Which technology connects devices to a local network wirelessly?|USB-A|Wi-Fi|HDMI|VGA|B
+EASY|Which portable electronic device usually combines calls, a camera and apps?|Smartphone|Printer|Flatbed scanner|Remote control|A
+EASY|What is the square-pattern code that a phone camera can scan called?|Morse code|Motherboard|Floppy disk|QR code|D
+EASY|In Pinocchio, what material is the character initially made from?|Paper|Glass|Wood|Iron|C
+EASY|Which fictional detective was created by Arthur Conan Doyle?|Indiana Jones|Sherlock Holmes|Hercule Poirot|James Bond|B
+EASY|Which fairy-tale character loses a glass slipper?|Cinderella|Snow White|Rapunzel|Little Red Riding Hood|A
+EASY|Which fictional boy is famous for not wanting to grow up?|Pinocchio|Aladdin|Tom Sawyer|Peter Pan|D
+EASY|In Alice in Wonderland, which animal does Alice follow before entering the fantasy world?|Grey Wolf|Red Fox|White Rabbit|Black Cat|C
+EASY|In the novel Moby-Dick, which animal does Captain Ahab pursue?|Crocodile|White whale|Blue shark|Giant octopus|B
+MEDIUM|Which chemical element has the symbol K?|Copper|Krypton|Potassium|Calcium|C
+MEDIUM|How is an aqueous solution with a pH of 5 classified?|Radioactive|Acidic|Basic|Neutral|B
+MEDIUM|What is the SI unit of force?|Newton|Joule|Watt|Pascal|A
+MEDIUM|Which cell structure modifies and packages proteins for secretion?|Ribosome|Lysosome|Nucleolus|Golgi apparatus|D
+MEDIUM|Which group of egg-laying mammals includes the platypus?|Primates|Cetaceans|Monotremes|Marsupials|C
+MEDIUM|Which protein in red blood cells binds oxygen?|Insulin|Hemoglobin|Collagen|Keratin|B
+MEDIUM|Which moon of Jupiter is thought to have an ocean beneath its icy surface?|Europa|Phobos|Titan|Triton|A
+MEDIUM|Which Moon phase occurs when its Earth-facing side is fully illuminated?|New Moon|First quarter|Last quarter|Full Moon|D
+MEDIUM|On which planet does one rotation take longer than one orbit around the Sun?|Mercury|Neptune|Venus|Mars|C
+MEDIUM|Which European river flows through Budapest?|Tagus|Danube|Seine|Thames|B
+MEDIUM|Which continents does the Strait of Gibraltar separate?|Europe and Africa|Asia and Oceania|Europe and America|Africa and America|A
+MEDIUM|Which country do the Galápagos Islands belong to?|Chile|Mexico|Colombia|Ecuador|D
+MEDIUM|In what year did the Berlin Wall fall?|1995|1961|1989|1972|C
+MEDIUM|In what year did the French Revolution begin?|1917|1789|1815|1648|B
+MEDIUM|Which inventor is associated with movable-type printing in 15th-century Europe?|Johannes Gutenberg|Alexander Graham Bell|Thomas Edison|Alfred Nobel|A
+MEDIUM|Which Brazilian president inaugurated Brasília in 1960?|Getúlio Vargas|Jânio Quadros|João Goulart|Juscelino Kubitschek|D
+MEDIUM|Which Brazilian author wrote O Cortiço (The Slum)?|José de Alencar|Euclides da Cunha|Aluísio Azevedo|Lima Barreto|C
+MEDIUM|Which philosophical school inspired the phrase Order and Progress on Brazil's flag?|Romanticism|Positivism|Existentialism|Stoicism|B
+MEDIUM|Which singer was the lead vocalist of the British band Queen?|Freddie Mercury|Mick Jagger|Bono|Robert Plant|A
+MEDIUM|Who composed the music for The Girl from Ipanema with lyricist Vinicius de Moraes?|Pixinguinha|Chico Science|Noel Rosa|Tom Jobim|D
+MEDIUM|Which Jamaican music genre became internationally famous through Bob Marley?|Flamenco|Fado|Reggae|Salsa|C
+MEDIUM|In Forrest Gump, which friend dreams of going into the shrimp business?|Dorothy|Bubba|Jenny|Lieutenant Dan|B
+MEDIUM|Who directed the 1982 film E.T. the Extra-Terrestrial?|Steven Spielberg|James Cameron|George Lucas|Tim Burton|A
+MEDIUM|Who directed The Lord of the Rings film trilogy released from 2001 to 2003?|Christopher Nolan|Guillermo del Toro|Ridley Scott|Peter Jackson|D
+MEDIUM|In The Legend of Zelda games, which Hyrule princess gives the series its name?|Samus|Aerith|Zelda|Peach|C
+MEDIUM|In Street Fighter, which fighter is known for using the Hadouken move?|Liu Kang|Ryu|Scorpion|Sub-Zero|B
+MEDIUM|Which programmer created the video game Tetris in 1984?|Alexey Pajitnov|Shigeru Miyamoto|John Carmack|Will Wright|A
+MEDIUM|What is the official distance of a modern marathon?|40 kilometers|50 kilometers|30 kilometers|42.195 kilometers|D
+MEDIUM|In tennis scoring, what does the word love mean?|Thirty|Forty|Zero|Fifteen|C
+MEDIUM|In football, what is a hat-trick?|Three substitutions at once|Three goals by one player in a match|Three consecutive corners|Three cards for one team|B
+MEDIUM|Which country's cuisine is traditionally associated with kimchi?|South Korea|Portugal|Argentina|Egypt|A
+MEDIUM|Which cereal grain is used to make Italian risotto?|Corn|Oats|Barley|Rice|D
+MEDIUM|In traditional ceviche, which acidic ingredient commonly marinates the fish?|Meat broth|Coconut water|Lime juice|Milk|C
+MEDIUM|Who wrote Don Quixote?|William Shakespeare|Miguel de Cervantes|Victor Hugo|Jules Verne|B
+MEDIUM|Which hobbit is the protagonist of J. R. R. Tolkien's The Hobbit?|Bilbo Baggins|Samwise Gamgee|Peregrin Took|Meriadoc Brandybuck|A
+MEDIUM|In the novel 1984, which figure symbolizes the Party's constant surveillance?|Professor Moriarty|Captain Nemo|Dracula|Big Brother|D
+MEDIUM|Which surrealist painter created The Persistence of Memory, with melting clocks?|Claude Monet|Paul Cézanne|Salvador Dalí|Henri Matisse|C
+MEDIUM|Which Austrian painter created The Kiss, known for its gold tones?|Jackson Pollock|Gustav Klimt|Edvard Munch|Piet Mondrian|B
+MEDIUM|Which Renaissance artist painted The Birth of Venus?|Sandro Botticelli|Caravaggio|Rembrandt|Raphael|A
+MEDIUM|On the web, what does the acronym HTML stand for?|High Transfer Machine Link|Home Text Media Layout|Hyper Tool Management Logic|HyperText Markup Language|D
+MEDIUM|Which digits are used in the binary numeral system?|Two and three|Five and ten|Zero and one|One and two|C
+MEDIUM|Which programmer created the Linux operating system kernel?|Dennis Ritchie|Linus Torvalds|Bill Gates|Steve Wozniak|B
+HARD|Triton is a large moon of which planet in our Solar System?|Jupiter|Saturn|Uranus|Neptune|D
+HARD|Which dwarf planet lies in the main asteroid belt between Mars and Jupiter?|Eris|Haumea|Ceres|Pluto|C
+HARD|In what year was the Hubble Space Telescope launched?|2015|1990|1977|2001|B
+HARD|In a redox reaction, what happens to a species that is oxidized?|It loses electrons|It gains electrons|It necessarily loses protons|It gains neutrons|A
+HARD|Atoms of the same element with different numbers of neutrons are called what?|Isobars|Isotones|Allotropes|Isotopes|D
+HARD|What is the molecular formula of benzene?|CH4|C6H12O6|C6H6|C2H6|C
+HARD|Which substance is an important component of fungal cell walls?|Lignin|Chitin|Pure cellulose|Peptidoglycan|B
+HARD|During which stage of mitosis do sister chromatids normally separate?|Anaphase|Prophase|Metaphase|Telophase|A
+HARD|Which type of cell division halves the chromosome number to form gametes?|Mitosis|Binary fission|Budding|Meiosis|D
+HARD|In what year was the Treaty of Tordesillas signed?|1580|1453|1494|1500|C
+HARD|In what year did King John of England seal Magna Carta?|1492|1215|1066|1348|B
+HARD|In what year did Haiti declare independence from France?|1804|1776|1848|1910|A
+HARD|In what year did São Paulo's Modern Art Week take place?|1888|1937|1950|1922|D
+HARD|In what year did the War of Canudos in Bahia end?|1914|1930|1897|1822|C
+HARD|In which Brazilian city did the Vaccine Revolt take place in 1904?|Belo Horizonte|Rio de Janeiro|Salvador|Recife|B
+HARD|Who directed the 1941 film Citizen Kane?|Orson Welles|Alfred Hitchcock|Billy Wilder|John Ford|A
+HARD|Which Japanese filmmaker directed Seven Samurai (1954)?|Yasujirō Ozu|Hayao Miyazaki|Takeshi Kitano|Akira Kurosawa|D
+HARD|Who directed 2001: A Space Odyssey (1968)?|Ridley Scott|George Lucas|Stanley Kubrick|Steven Spielberg|C
+HARD|In classic Star Trek, what is Captain Kirk's USS Enterprise registry number?|NCC-2000|NCC-1701|NCC-74656|NCC-1864|B
+HARD|In Doctor Who, what does TARDIS originally stand for?|Time And Relative Dimension In Space|Travel And Rapid Discovery In Space|Temporal And Rotational Device In Space|Time And Radio Detection In Space|A
+HARD|Which actor played Gollum through motion capture in The Lord of the Rings trilogy?|Elijah Wood|Ian McKellen|Viggo Mortensen|Andy Serkis|D
+HARD|What is the decimal value of binary number 1010?|12|14|10|8|C
+HARD|What is Euclid's algorithm traditionally used to calculate?|An approximate square root|Greatest common divisor|Least common multiple directly|Digits of pi|B
+HARD|In SQL, which operation combines rows from two tables using a matching condition?|JOIN|DELETE|TRUNCATE|ROLLBACK|A
+HARD|Which Italian writer authored The Name of the Rose?|Italo Calvino|Primo Levi|Dante Alighieri|Umberto Eco|D
+HARD|In Dune, what is the desert planet famous for the spice called?|Giedi Prime|Kaitain|Arrakis|Caladan|C
+HARD|In the novel Frankenstein, what is the first name of the scientist who creates the creature?|Robert|Victor|Henry|Edward|B
+EXPERT|Which exoplanet discovered in 1995 was the first confirmed orbiting a Sun-like star?|TRAPPIST-1e|51 Pegasi b|Proxima Centauri b|Kepler-186f|B
+EXPERT|Which physicist formulated the exclusion principle applying to fermions?|Wolfgang Pauli|Max Planck|Erwin Schrödinger|Niels Bohr|A
+EXPERT|Which 1648 agreements ended the Thirty Years' War?|Treaty of Versailles|Treaty of Utrecht|Peace of Augsburg|Peace of Westphalia|D
+EXPERT|Who directed the 1988 Japanese animated feature Akira?|Mamoru Oshii|Satoshi Kon|Katsuhiro Otomo|Hayao Miyazaki|C
+EXPERT|Which Brazilian musician released the landmark 1959 bossa nova LP Chega de Saudade?|Chico Buarque|João Gilberto|Caetano Veloso|Milton Nascimento|B
+EXPERT|In what year was the first The Legend of Zelda game released in Japan?|1986|1983|1991|1996|A
+EXPERT|In Neon Genesis Evangelion, who serves as NERV's commander?|Ryoji Kaji|Kozo Fuyutsuki|Shinji Ikari|Gendo Ikari|D
+EXPERT|Which Ottoman sultan conquered Constantinople in 1453?|Selim I|Murad IV|Mehmed II|Suleiman I|C
+EXPERT|In what year did NASA launch the Voyager 1 spacecraft?|1997|1977|1969|1986|B

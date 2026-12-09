@@ -1,0 +1,261 @@
+name: JavaFX 8 build and question validation
+
+on:
+  push:
+    branches:
+      - feature/difficulty-responsive-ui
+  pull_request:
+    branches:
+      - JogoDoMilhao
+  workflow_dispatch:
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 8 with JavaFX
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '8'
+          java-package: jdk+fx
+      - name: Compile all JavaFX sources
+        run: |
+          mkdir -p build/ci
+          find src -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 -d build/ci
+      - name: Verify NetBeans Ant reads its LOCAL JDK 8 property
+        run: |
+          mkdir -p nbproject/private
+          printf 'platforms.JDK_1.8.home=%s\n' "$JAVA_HOME" > nbproject/private/private.properties
+          ant -f build.xml compile
+
+      - name: Run actual Java question logic regression checks
+        run: |
+          mkdir -p build/ci/jogodomilhao build/test
+          cp src/jogodomilhao/questions_PT.txt src/jogodomilhao/questions_EN.txt build/ci/jogodomilhao/
+          cp -r src/jogodomilhao/images build/ci/jogodomilhao/images
+          cp -r src/jogodomilhao/sounds build/ci/jogodomilhao/sounds
+          find test -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 -cp build/ci -d build/test
+          java -Dfile.encoding=UTF-8 -cp build/ci:build/test jogodomilhao.RegressionChecks
+          cmp questions_PT.txt src/jogodomilhao/questions_PT.txt
+          cmp questions_EN.txt src/jogodomilhao/questions_EN.txt
+
+      - name: Smoke-test actual JavaFX startup and interactions under Xvfb
+        run: |
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y xvfb
+          fi
+          # Simulate a user-modified, uncommitted local PNG while the classpath
+          # still contains the default JPG, to guard against visual regressions.
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          Path('src/jogodomilhao/images/show_do_milhao_start.png').write_bytes(
+              base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAIAAADZSiLoAAAAF0lEQVR4nGM0TpvJwMDAwMDAxAADCBYAIYoBOFs1ScUAAAAASUVORK5CYII='))
+          PY
+          timeout 30s xvfb-run -a java -Dprism.order=sw -Dfile.encoding=UTF-8 -cp build/ci:build/test jogodomilhao.GuiSmoke
+
+      - name: Run full expert prize and victory screen integration test
+        run: |
+          timeout 35s xvfb-run -a java -Dprism.order=sw -Dfile.encoding=UTF-8 -cp build/ci:build/test jogodomilhao.VictorySmoke
+
+      - name: Publish HUD screenshots at common television resolutions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hud-resolution-previews
+          path: build/hud-previews/*.png
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Validate question banks
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from collections import Counter
+          for lang in ('PT', 'EN'):
+              path = Path('questions_' + lang + '.txt')
+              seen = set()
+              counts = Counter()
+              for number, raw in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+                  line = raw.strip()
+                  if not line or line.startswith('#'):
+                      continue
+                  columns = line.split('|')
+                  assert len(columns) in (6, 7), (path, number, 'invalid column count')
+                  offset = 1 if len(columns) == 7 else 0
+                  difficulty = columns[0] if offset else 'MEDIUM'
+                  assert difficulty in ('EASY', 'MEDIUM', 'HARD', 'EXPERT'), (path, number, 'invalid difficulty')
+                  assert columns[-1] in ('A', 'B', 'C', 'D'), (path, number, 'invalid answer')
+                  assert all(column.strip() for column in columns[offset:]), (path, number, 'empty field')
+                  key = columns[offset].strip().casefold()
+                  assert key not in seen, (path, number, 'duplicate question')
+                  seen.add(key)
+                  counts[difficulty] += 1
+              assert len(seen) >= 10, (path, 'not enough questions')
+              assert all(counts[level] for level in ('EASY','MEDIUM','HARD','EXPERT')), (path, 'missing difficulty level')
+              print(f'{lang}: {len(seen)} valid unique questions; difficulties: {dict(counts)}')
+          PY
+
+  package-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 8 with JavaFX for Windows
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '8'
+          java-package: jdk+fx
+
+      - name: Test the exact Windows NetBeans platform repair
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "nbproject/private" | Out-Null
+          "existing.preference=preserved" | Set-Content "nbproject/private/private.properties" -Encoding ascii
+          & "$PWD/Configurar-JDK8-NetBeans.ps1" -JdkHome "$env:JAVA_HOME"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $contents = Get-Content "nbproject/private/private.properties" -Raw
+          if ($contents -notmatch "platforms\.JDK_1\.8\.home=") { throw "JDK platform property missing" }
+          if ($contents -notmatch "existing.preference=preserved") { throw "Existing private setting was lost" }
+          $changes = git status --porcelain -- src/ nbproject/project.properties nbproject/build-impl.xml nbproject/jfx-impl.xml
+          if ($changes) { throw "Local JDK setup modified tracked source/configuration: $changes" }
+
+      - name: Compile and assemble portable Windows folder
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "build/classes", "dist/JogoDoMilhao-Windows" | Out-Null
+          $sources = @(Get-ChildItem -Path "src" -Recurse -Filter "*.java" | ForEach-Object { $_.FullName })
+          if ($sources.Count -eq 0) { throw "Java source files not found" }
+          & javac -encoding UTF-8 -d "build/classes" $sources
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force -Path "build/classes/jogodomilhao" | Out-Null
+          Copy-Item "src/jogodomilhao/images" "build/classes/jogodomilhao/images" -Recurse -Force
+          & jar cfe "dist/JogoDoMilhao-Windows/JogoDoMilhao.jar" jogodomilhao.JogoDoMilhao -C "build/classes" .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item -Path "questions_PT.txt","questions_EN.txt" -Destination "dist/JogoDoMilhao-Windows" -Force
+          Copy-Item -Path "sounds" -Destination "dist/JogoDoMilhao-Windows/sounds" -Recurse -Force
+          $jre = Join-Path $env:JAVA_HOME "jre"
+          if (-not (Test-Path $jre)) { throw "Bundled Java 8 runtime not found" }
+          Copy-Item -Path $jre -Destination "dist/JogoDoMilhao-Windows/runtime" -Recurse -Force
+
+          $launcher = @(
+            '@echo off',
+            'setlocal',
+            'cd /d "%~dp0"',
+            'set "JAVA_BIN=%~dp0runtime\bin\java.exe"',
+            'set "APP_JAR=%~dp0JogoDoMilhao.jar"',
+            'set "JAVAFX_JAR=%~dp0runtime\lib\ext\jfxrt.jar"',
+            'if not exist "%JAVA_BIN%" goto missing_runtime',
+            'if not exist "%JAVAFX_JAR%" goto missing_javafx',
+            'if not exist "%APP_JAR%" goto missing_jar',
+            'rem Run the bundled Java 8 in isolation from other applications.',
+            'set "JAVA_TOOL_OPTIONS="',
+            'set "_JAVA_OPTIONS="',
+            'set "JDK_JAVA_OPTIONS="',
+            'echo [Jogo do Milhao] Runtime incluido no pacote:',
+            '"%JAVA_BIN%" -version',
+            'if errorlevel 1 goto runtime_failed',
+            'if /I "%~1"=="--check-java" (',
+            '  echo [OK] Runtime Java 8 e JavaFX encontrados.',
+            '  exit /b 0',
+            ')',
+            'echo [Jogo do Milhao] Iniciando jogo...',
+            '"%JAVA_BIN%" -Dfile.encoding=UTF-8 -cp "%APP_JAR%" jogodomilhao.JogoDoMilhao',
+            'set "EXIT_CODE=%ERRORLEVEL%"',
+            'if not "%EXIT_CODE%"=="0" goto game_failed',
+            'exit /b 0',
+            ':missing_runtime',
+            'echo ERRO: runtime\bin\java.exe nao encontrado. Extraia o ZIP inteiro.',
+            'goto failed',
+            ':missing_javafx',
+            'echo ERRO: runtime\lib\ext\jfxrt.jar nao encontrado.',
+            'goto failed',
+            ':missing_jar',
+            'echo ERRO: JogoDoMilhao.jar nao encontrado. Extraia o ZIP inteiro.',
+            'goto failed',
+            ':runtime_failed',
+            'echo ERRO: Java incluido no pacote nao pode iniciar.',
+            'goto failed',
+            ':game_failed',
+            'echo ERRO: o jogo terminou com codigo %EXIT_CODE%.',
+            'echo Execute Iniciar-Jogo.bat --check-java para verificar o Java incluido.',
+            ':failed',
+            'echo.',
+            'pause',
+            'exit /b 1'
+          )
+          $launcher | Set-Content "dist/JogoDoMilhao-Windows/Iniciar-Jogo.bat" -Encoding ascii
+
+          $readme = @(
+            'JOGO DO MILHAO - WINDOWS (PORTATIL)',
+            '',
+            '1. Extraia TODO o conteudo do arquivo ZIP para uma pasta comum.',
+            '2. Abra a pasta extraida.',
+            '3. De dois cliques em Iniciar-Jogo.bat.',
+            '   Nao execute o JAR diretamente nem inicializadores antigos.',
+            '4. Para verificar o Java incluido sem abrir o jogo:',
+            '   Iniciar-Jogo.bat --check-java',
+            '',
+            'Nao e necessario instalar Java nem NetBeans.',
+            'Nao execute o arquivo dentro do ZIP.',
+            'Para diagnosticar problemas, rode Iniciar-Jogo.bat pelo Prompt.',
+            'As perguntas ficam em questions_PT.txt e questions_EN.txt.',
+            'Os sons ficam na pasta sounds.',
+            'O jogo grava o historico de perguntas em %USERPROFILE%\.jogodomilhao.',
+            'A versao e de teste e ainda exige validacao visual.'
+          )
+          $readme | Set-Content "dist/JogoDoMilhao-Windows/LEIA-ME.txt" -Encoding ascii
+
+      - name: Validate bundled runtime and jar
+        shell: pwsh
+        run: |
+          $root = "dist/JogoDoMilhao-Windows"
+          foreach ($path in @(
+            "$root/runtime/bin/java.exe",
+            "$root/runtime/lib/ext/jfxrt.jar",
+            "$root/JogoDoMilhao.jar",
+            "$root/questions_PT.txt",
+            "$root/questions_EN.txt",
+            "$root/sounds/intro.mp3",
+            "$root/Iniciar-Jogo.bat"
+          )) {
+            if (-not (Test-Path $path)) { throw "Missing distribution file: $path" }
+          }
+          $members = & jar tf "$root/JogoDoMilhao.jar"
+          foreach ($entry in @("jogodomilhao/JogoDoMilhao.class",
+                               "jogodomilhao/GameAlert.class",
+                               "jogodomilhao/images/show_do_milhao_start.jpg")) {
+            if ($members -notcontains $entry) { throw "Missing jar entry: $entry" }
+          }
+          & "$root/runtime/bin/java.exe" -version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          # Simulate foreign Java 9 flags from IDE tools. The portable
+          # launcher must use its Java 8 FX and isolate these environment values.
+          $env:JAVA_TOOL_OPTIONS = '--module-path C:\invalid-modules'
+          $env:_JAVA_OPTIONS = '--module-path C:\invalid-modules'
+          & "$root/Iniciar-Jogo.bat" --check-java
+          if ($LASTEXITCODE -ne 0) {
+            throw "The standalone launcher failed to isolate foreign Java options"
+          }
+          Remove-Item Env:JAVA_TOOL_OPTIONS -ErrorAction SilentlyContinue
+          Remove-Item Env:_JAVA_OPTIONS -ErrorAction SilentlyContinue
+          $batchText = Get-Content "$root/Iniciar-Jogo.bat" -Raw
+          if ($batchText -match '--module-path') {
+            throw "The Java 8 standalone launcher must not use module options"
+          }
+
+      - name: Publish Windows ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: JogoDoMilhao-Windows-portatil
+          path: dist/JogoDoMilhao-Windows/
+          if-no-files-found: error
+          retention-days: 14
