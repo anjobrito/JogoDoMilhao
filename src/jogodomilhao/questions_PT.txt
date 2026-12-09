@@ -305,3 +305,12 @@ HARD|Em SQL, qual operação combina registros de duas tabelas usando uma condi�
 HARD|Qual escritor italiano é o autor de O Nome da Rosa?|Italo Calvino|Primo Levi|Dante Alighieri|Umberto Eco|D
 HARD|No universo de Duna, qual é o nome do planeta desértico conhecido pela especiaria?|Giedi Prime|Kaitain|Arrakis|Caladan|C
 HARD|No romance Frankenstein, qual é o primeiro nome do cientista que cria a criatura?|Robert|Victor|Henry|Edward|B
+EXPERT|Qual exoplaneta descoberto em 1995 foi o primeiro confirmado em órbita de uma estrela semelhante ao Sol?|TRAPPIST-1e|51 Pegasi b|Proxima Centauri b|Kepler-186f|B
+EXPERT|Qual físico formulou o princípio da exclusão que se aplica a férmions?|Wolfgang Pauli|Max Planck|Erwin Schrödinger|Niels Bohr|A
+EXPERT|Quais acordos de 1648 encerraram a Guerra dos Trinta Anos?|Tratado de Versalhes|Tratado de Utrecht|Paz de Augsburgo|Paz de Vestfália|D
+EXPERT|Quem dirigiu o longa de animação japonês Akira, lançado em 1988?|Mamoru Oshii|Satoshi Kon|Katsuhiro Otomo|Hayao Miyazaki|C
+EXPERT|Qual músico brasileiro lançou o LP Chega de Saudade em 1959, marco da bossa nova?|Chico Buarque|João Gilberto|Caetano Veloso|Milton Nascimento|B
+EXPERT|Em que ano foi lançado o primeiro jogo The Legend of Zelda no Japão?|1986|1983|1991|1996|A
+EXPERT|Na série Neon Genesis Evangelion, quem ocupa o cargo de comandante da NERV?|Ryoji Kaji|Kozo Fuyutsuki|Shinji Ikari|Gendo Ikari|D
+EXPERT|Qual sultão otomano conquistou Constantinopla em 1453?|Selim I|Murad IV|Mehmed II|Suleimão I|C
+EXPERT|Em que ano a sonda espacial Voyager 1 foi lançada pela NASA?|1997|1977|1969|1986|B
