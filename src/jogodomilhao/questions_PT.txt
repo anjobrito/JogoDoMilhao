@@ -165,7 +165,7 @@ HARD|No filme Forrest Gump, em qual esporte Forrest representa os Estados Unidos
 HARD|Em Jurassic Park (1993), qual é a profissão do Dr. Alan Grant?|Paleontólogo|Astrônomo|Veterinário|Arqueólogo|A
 EXPERT|No filme Blade Runner (1982), qual corporação fabrica os replicantes?|Umbrella Corporation|Tyrell Corporation|Weyland-Yutani|Cyberdyne Systems|B
 EASY|No corpo humano, quais células transportam a maior parte do oxigênio no sangue?|Hemácias|Plaquetas|Neurônios|Osteócitos|A
-EASY|Qual instrumento é usado para medir a temperatura?|Barômetro|Bússola|Cronômetro|Termômetro|D
+EASY|Qual aparelho é utilizado para medir a pressão atmosférica?|Termômetro|Bússola|Cronômetro|Barômetro|D
 EASY|Qual gás o ser humano precisa absorver para realizar a respiração celular?|Metano|Neônio|Oxigênio|Hélio|C
 EASY|Qual órgão é responsável por filtrar o sangue e formar a urina?|Pâncreas|Rim|Estômago|Baço|B
 EASY|Qual é o nome da passagem da água líquida para o estado sólido?|Congelamento|Evaporação|Sublimação|Condensação|A
@@ -180,7 +180,7 @@ EASY|Qual ave é conhecida por viver em regiões frias e não conseguir voar?|Pi
 EASY|Quantos braços tem um polvo?|Seis|Dez|Doze|Oito|D
 EASY|Qual animal tem o pescoço especialmente comprido?|Javali|Búfalo|Girafa|Hipopótamo|C
 EASY|A qual grupo de vertebrados pertencem os sapos?|Aves|Anfíbios|Répteis|Mamíferos|B
-EASY|Qual animal produz mel para alimentar sua colônia?|Abelha|Formiga|Borboleta|Grilo|A
+EASY|Qual inseto costuma construir grandes montes de terra com galerias para sua colônia?|Cupim|Grilo|Borboleta|Libélula|A
 EASY|Que animal marinho possui uma carapaça rígida e cinco pares de patas, incluindo as pinças?|Água-viva|Polvo|Estrela-do-mar|Caranguejo|D
 EASY|Qual personagem é o ogro verde protagonista de uma série de animações?|Sullivan|Fiona|Shrek|Gru|C
 EASY|Qual é o nome do filhote de leão protagonista de O Rei Leão?|Rafiki|Simba|Scar|Mufasa|B
@@ -188,7 +188,7 @@ EASY|Qual é o nome civil do Homem-Aranha mais conhecido dos quadrinhos da Marve
 EASY|Em Frozen, qual princesa possui poderes de gelo?|Anna|Moana|Rapunzel|Elsa|D
 EASY|Em Star Wars, qual pequeno droide é azul e branco e costuma acompanhar C-3PO?|K-2SO|IG-11|R2-D2|BB-8|C
 EASY|Nos filmes Meu Malvado Favorito, qual é a cor predominante dos Minions?|Vermelha|Amarela|Verde|Azul|B
-EASY|Qual instrumento musical tem teclas brancas e pretas e normalmente possui pedais?|Piano|Violino|Flauta|Tambor|A
+EASY|Qual instrumento de percussão é formado por dois discos metálicos que se chocam?|Pratos|Gongo|Tambor|Triângulo|A
 EASY|Qual instrumento de cordas costuma ser tocado com um arco?|Saxofone|Trompete|Clarinete|Violino|D
 EASY|Qual cantor ficou conhecido como o Rei do Pop?|Freddie Mercury|David Bowie|Michael Jackson|Elton John|C
 EASY|De qual cidade inglesa surgiu o grupo musical The Beatles?|Oxford|Liverpool|Manchester|Bristol|B
@@ -209,7 +209,7 @@ EASY|Qual destes números é par?|13|25|37|18|D
 EASY|Qual é o principal ingrediente do chocolate tradicional?|Milho|Trigo|Cacau|Arroz|C
 EASY|De qual fruta se obtém o azeite de oliva?|Pera|Azeitona|Uva|Maçã|B
 EASY|Qual ingrediente dá nome ao pão de queijo?|Queijo|Presunto|Chocolate|Coco|A
-EASY|Qual país é tradicionalmente associado à origem da pizza napolitana?|México|Canadá|Índia|Itália|D
+EASY|Qual massa italiana costuma ser preparada em pequenos envelopes recheados?|Espaguete|Penne|Nhoque|Ravióli|D
 EASY|Qual alimento é produzido a partir da fermentação do leite?|Sal|Farinha|Iogurte|Açúcar|C
 EASY|Qual grão é o ingrediente principal do arroz-doce?|Milho|Arroz|Feijão|Trigo|B
 EASY|Em qual país da Antiguidade foram construídas as pirâmides de Gizé?|Egito|Grécia|China|Índia|A
@@ -239,7 +239,7 @@ EASY|No romance Moby Dick, qual animal o capitão Ahab persegue?|Crocodilo|Balei
 MEDIUM|Qual elemento químico tem símbolo K na tabela periódica?|Cobre|Criptônio|Potássio|Cálcio|C
 MEDIUM|Uma solução aquosa com pH 5 é classificada como quê?|Radioativa|Ácida|Básica|Neutra|B
 MEDIUM|Qual é a unidade de força no Sistema Internacional?|Newton|Joule|Watt|Pascal|A
-MEDIUM|Qual organela celular é responsável por grande parte da produção de ATP?|Ribossomo|Lisossomo|Nucléolo|Mitocôndria|D
+MEDIUM|Qual estrutura celular modifica e empacota proteínas destinadas à secreção?|Ribossomo|Lisossomo|Nucléolo|Complexo de Golgi|D
 MEDIUM|A qual grupo de mamíferos pertence o ornitorrinco, que põe ovos?|Primatas|Cetáceos|Monotremados|Marsupiais|C
 MEDIUM|Qual proteína das hemácias se liga ao oxigênio?|Insulina|Hemoglobina|Colágeno|Queratina|B
 MEDIUM|Qual lua de Júpiter é considerada candidata a abrigar um oceano sob a superfície gelada?|Europa|Fobos|Titã|Tritão|A
