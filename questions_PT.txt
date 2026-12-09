@@ -164,3 +164,75 @@ HARD|Em O Senhor dos Anéis, qual hobbit acompanha Frodo até o Monte da Perdiç
 HARD|No filme Forrest Gump, em qual esporte Forrest representa os Estados Unidos internacionalmente?|Basquete|Beisebol|Tênis de mesa|Natação|C
 HARD|Em Jurassic Park (1993), qual é a profissão do Dr. Alan Grant?|Paleontólogo|Astrônomo|Veterinário|Arqueólogo|A
 EXPERT|No filme Blade Runner (1982), qual corporação fabrica os replicantes?|Umbrella Corporation|Tyrell Corporation|Weyland-Yutani|Cyberdyne Systems|B
+EASY|No corpo humano, quais células transportam a maior parte do oxigênio no sangue?|Hemácias|Plaquetas|Neurônios|Osteócitos|A
+EASY|Qual instrumento é usado para medir a temperatura?|Barômetro|Bússola|Cronômetro|Termômetro|D
+EASY|Qual gás o ser humano precisa absorver para realizar a respiração celular?|Metano|Neônio|Oxigênio|Hélio|C
+EASY|Qual órgão é responsável por filtrar o sangue e formar a urina?|Pâncreas|Rim|Estômago|Baço|B
+EASY|Qual é o nome da passagem da água líquida para o estado sólido?|Congelamento|Evaporação|Sublimação|Condensação|A
+EASY|Qual parte de uma planta absorve água e sais minerais do solo?|Flor|Fruto|Semente|Raiz|D
+EASY|Em qual continente fica o Egito?|América do Sul|Oceania|África|Europa|C
+EASY|Qual país europeu tem um território frequentemente comparado a uma bota?|Irlanda|Itália|Noruega|Grécia|B
+EASY|Qual é a capital de Portugal?|Lisboa|Porto|Coimbra|Faro|A
+EASY|Qual é a capital do estado brasileiro da Bahia?|Recife|Maceió|Aracaju|Salvador|D
+EASY|Qual folha aparece no centro da bandeira do Canadá?|Palmeira|Oliveira|Bordo|Carvalho|C
+EASY|Qual é a capital do estado brasileiro do Paraná?|Cascavel|Curitiba|Londrina|Maringá|B
+EASY|Qual ave é conhecida por viver em regiões frias e não conseguir voar?|Pinguim|Águia|Sabiá|Falcão|A
+EASY|Quantos braços tem um polvo?|Seis|Dez|Doze|Oito|D
+EASY|Qual animal tem o pescoço especialmente comprido?|Javali|Búfalo|Girafa|Hipopótamo|C
+EASY|A qual grupo de vertebrados pertencem os sapos?|Aves|Anfíbios|Répteis|Mamíferos|B
+EASY|Qual animal produz mel para alimentar sua colônia?|Abelha|Formiga|Borboleta|Grilo|A
+EASY|Que animal marinho possui uma carapaça rígida e cinco pares de patas, incluindo as pinças?|Água-viva|Polvo|Estrela-do-mar|Caranguejo|D
+EASY|Qual personagem é o ogro verde protagonista de uma série de animações?|Sullivan|Fiona|Shrek|Gru|C
+EASY|Qual é o nome do filhote de leão protagonista de O Rei Leão?|Rafiki|Simba|Scar|Mufasa|B
+EASY|Qual é o nome civil do Homem-Aranha mais conhecido dos quadrinhos da Marvel?|Peter Parker|Bruce Wayne|Clark Kent|Tony Stark|A
+EASY|Em Frozen, qual princesa possui poderes de gelo?|Anna|Moana|Rapunzel|Elsa|D
+EASY|Em Star Wars, qual pequeno droide é azul e branco e costuma acompanhar C-3PO?|K-2SO|IG-11|R2-D2|BB-8|C
+EASY|Nos filmes Meu Malvado Favorito, qual é a cor predominante dos Minions?|Vermelha|Amarela|Verde|Azul|B
+EASY|Qual instrumento musical tem teclas brancas e pretas e normalmente possui pedais?|Piano|Violino|Flauta|Tambor|A
+EASY|Qual instrumento de cordas costuma ser tocado com um arco?|Saxofone|Trompete|Clarinete|Violino|D
+EASY|Qual cantor ficou conhecido como o Rei do Pop?|Freddie Mercury|David Bowie|Michael Jackson|Elton John|C
+EASY|De qual cidade inglesa surgiu o grupo musical The Beatles?|Oxford|Liverpool|Manchester|Bristol|B
+EASY|Qual ritmo musical brasileiro está especialmente associado aos desfiles de escolas de samba?|Samba|Tango|Flamenco|Polca|A
+EASY|Qual é o nome dado a uma pessoa que canta profissionalmente?|Pianista|Maestro|Bailarino|Cantor|D
+EASY|Quantos jogadores de cada equipe ficam em quadra no voleibol tradicional?|Sete|Oito|Seis|Cinco|C
+EASY|Quantos anéis aparecem no símbolo dos Jogos Olímpicos?|Sete|Cinco|Quatro|Seis|B
+EASY|Qual esporte é praticado com raquete e uma bola amarela sobre uma quadra com rede?|Tênis|Basquete|Handebol|Natação|A
+EASY|No basquete, em que estrutura o jogador tenta acertar a bola para pontuar?|Trave|Rede de vôlei|Base|Cesta|D
+EASY|Qual é a cor do cartão que normalmente significa expulsão no futebol?|Verde|Azul|Vermelho|Amarelo|C
+EASY|Em qual esporte se disputa o nado borboleta?|Golfe|Natação|Judô|Esgrima|B
+EASY|Quanto é 9 multiplicado por 7?|63|56|72|64|A
+EASY|Quantos vértices possui um cubo?|Seis|Dez|Doze|Oito|D
+EASY|Quantos centímetros há em um metro?|60|1000|100|10|C
+EASY|Qual figura geométrica possui quatro lados de mesmo comprimento e quatro ângulos retos?|Pentágono|Quadrado|Trapézio|Triângulo|B
+EASY|Quantos itens compõem uma dúzia?|Doze|Dez|Oito|Vinte|A
+EASY|Qual destes números é par?|13|25|37|18|D
+EASY|Qual é o principal ingrediente do chocolate tradicional?|Milho|Trigo|Cacau|Arroz|C
+EASY|De qual fruta se obtém o azeite de oliva?|Pera|Azeitona|Uva|Maçã|B
+EASY|Qual ingrediente dá nome ao pão de queijo?|Queijo|Presunto|Chocolate|Coco|A
+EASY|Qual país é tradicionalmente associado à origem da pizza napolitana?|México|Canadá|Índia|Itália|D
+EASY|Qual alimento é produzido a partir da fermentação do leite?|Sal|Farinha|Iogurte|Açúcar|C
+EASY|Qual grão é o ingrediente principal do arroz-doce?|Milho|Arroz|Feijão|Trigo|B
+EASY|Em qual país da Antiguidade foram construídas as pirâmides de Gizé?|Egito|Grécia|China|Índia|A
+EASY|Em qual ano o Brasil declarou sua independência de Portugal?|1889|1500|1930|1822|D
+EASY|Em qual ano o ser humano chegou à Lua pela primeira vez?|1979|1989|1969|1957|C
+EASY|Em que ano o navio Titanic afundou?|1945|1912|1900|1928|B
+EASY|Em que ano foi assinada a Lei Áurea, que aboliu formalmente a escravidão no Brasil?|1888|1822|1899|1932|A
+EASY|Em qual século ocorreram as primeiras viagens de Cristóvão Colombo às Américas?|Século XIII|Século XVII|Século XIX|Século XV|D
+EASY|Qual cidade brasileira abriga o famoso estádio do Maracanã?|Fortaleza|Manaus|Rio de Janeiro|Curitiba|C
+EASY|Qual é a moeda oficial do Brasil?|Dólar|Real|Peso|Euro|B
+EASY|Qual é a capital do estado brasileiro de Pernambuco?|Recife|Natal|João Pessoa|Teresina|A
+EASY|Qual é o nome do palácio onde trabalha o presidente da República no Brasil?|Palácio de Buckingham|Palácio de Versalhes|Palácio de Cristal|Palácio do Planalto|D
+EASY|Qual personagem da Turma da Mônica usa um vestido vermelho e tem um coelho de pelúcia?|Marina|Rosinha|Mônica|Magali|C
+EASY|Qual manifestação cultural brasileira é conhecida por usar berimbau e movimentos de luta e dança?|Balé clássico|Capoeira|Frevo|Tango|B
+EASY|Qual equipamento de computador é usado principalmente para digitar textos?|Teclado|Monitor|Impressora|Alto-falante|A
+EASY|Qual dispositivo é usado para tirar fotografias?|Calculadora|Roteador|Projetor|Câmera|D
+EASY|Que símbolo geralmente aparece no endereço de e-mail entre o nome do usuário e o domínio?|Cifrão ($)|Porcentagem (%)|Arroba (@)|Hashtag (#)|C
+EASY|Qual tecnologia permite conectar aparelhos a uma rede local sem usar cabos?|USB-A|Wi-Fi|HDMI|VGA|B
+EASY|Qual dispositivo eletrônico portátil normalmente combina chamadas, câmera e aplicativos?|Smartphone|Impressora|Scanner de mesa|Controle remoto|A
+EASY|Como se chama um código visual de quadradinhos que pode ser lido pela câmera do celular?|Código Morse|Placa-mãe|Disquete|QR Code|D
+EASY|Em Pinóquio, de que material é feito o personagem no início da história?|Papel|Vidro|Madeira|Ferro|C
+EASY|Qual detetive fictício foi criado pelo escritor Arthur Conan Doyle?|Indiana Jones|Sherlock Holmes|Hercule Poirot|James Bond|B
+EASY|Qual personagem perde um sapatinho de cristal em um conto de fadas?|Cinderela|Branca de Neve|Rapunzel|Chapeuzinho Vermelho|A
+EASY|Qual menino fictício é conhecido por não querer crescer?|Pinóquio|Aladim|Tom Sawyer|Peter Pan|D
+EASY|Em Alice no País das Maravilhas, qual animal Alice segue antes de entrar no mundo fantástico?|Lobo Cinzento|Raposa Vermelha|Coelho Branco|Gato Preto|C
+EASY|No romance Moby Dick, qual animal o capitão Ahab persegue?|Crocodilo|Baleia branca|Tubarão azul|Polvo gigante|B
