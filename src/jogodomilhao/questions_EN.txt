@@ -247,3 +247,45 @@ EASY|Which fairy-tale character loses a glass slipper?|Cinderella|Snow White|Rap
 EASY|Which fictional boy is famous for not wanting to grow up?|Pinocchio|Aladdin|Tom Sawyer|Peter Pan|D
 EASY|In Alice in Wonderland, which animal does Alice follow before entering the fantasy world?|Grey Wolf|Red Fox|White Rabbit|Black Cat|C
 EASY|In the novel Moby-Dick, which animal does Captain Ahab pursue?|Crocodile|White whale|Blue shark|Giant octopus|B
+MEDIUM|Which chemical element has the symbol K?|Copper|Krypton|Potassium|Calcium|C
+MEDIUM|How is an aqueous solution with a pH of 5 classified?|Radioactive|Acidic|Basic|Neutral|B
+MEDIUM|What is the SI unit of force?|Newton|Joule|Watt|Pascal|A
+MEDIUM|Which organelle produces much of a cell's ATP?|Ribosome|Lysosome|Nucleolus|Mitochondrion|D
+MEDIUM|Which group of egg-laying mammals includes the platypus?|Primates|Cetaceans|Monotremes|Marsupials|C
+MEDIUM|Which protein in red blood cells binds oxygen?|Insulin|Hemoglobin|Collagen|Keratin|B
+MEDIUM|Which moon of Jupiter is thought to have an ocean beneath its icy surface?|Europa|Phobos|Titan|Triton|A
+MEDIUM|Which Moon phase occurs when its Earth-facing side is fully illuminated?|New Moon|First quarter|Last quarter|Full Moon|D
+MEDIUM|On which planet does one rotation take longer than one orbit around the Sun?|Mercury|Neptune|Venus|Mars|C
+MEDIUM|Which European river flows through Budapest?|Tagus|Danube|Seine|Thames|B
+MEDIUM|Which continents does the Strait of Gibraltar separate?|Europe and Africa|Asia and Oceania|Europe and America|Africa and America|A
+MEDIUM|Which country do the Galápagos Islands belong to?|Chile|Mexico|Colombia|Ecuador|D
+MEDIUM|In what year did the Berlin Wall fall?|1995|1961|1989|1972|C
+MEDIUM|In what year did the French Revolution begin?|1917|1789|1815|1648|B
+MEDIUM|Which inventor is associated with movable-type printing in 15th-century Europe?|Johannes Gutenberg|Alexander Graham Bell|Thomas Edison|Alfred Nobel|A
+MEDIUM|Which Brazilian president inaugurated Brasília in 1960?|Getúlio Vargas|Jânio Quadros|João Goulart|Juscelino Kubitschek|D
+MEDIUM|Which Brazilian author wrote O Cortiço (The Slum)?|José de Alencar|Euclides da Cunha|Aluísio Azevedo|Lima Barreto|C
+MEDIUM|Which philosophical school inspired the phrase Order and Progress on Brazil's flag?|Romanticism|Positivism|Existentialism|Stoicism|B
+MEDIUM|Which singer was the lead vocalist of the British band Queen?|Freddie Mercury|Mick Jagger|Bono|Robert Plant|A
+MEDIUM|Who composed the music for The Girl from Ipanema with lyricist Vinicius de Moraes?|Pixinguinha|Chico Science|Noel Rosa|Tom Jobim|D
+MEDIUM|Which Jamaican music genre became internationally famous through Bob Marley?|Flamenco|Fado|Reggae|Salsa|C
+MEDIUM|In Forrest Gump, which friend dreams of going into the shrimp business?|Dorothy|Bubba|Jenny|Lieutenant Dan|B
+MEDIUM|Who directed the 1982 film E.T. the Extra-Terrestrial?|Steven Spielberg|James Cameron|George Lucas|Tim Burton|A
+MEDIUM|Who directed The Lord of the Rings film trilogy released from 2001 to 2003?|Christopher Nolan|Guillermo del Toro|Ridley Scott|Peter Jackson|D
+MEDIUM|In The Legend of Zelda games, which Hyrule princess gives the series its name?|Samus|Aerith|Zelda|Peach|C
+MEDIUM|In Street Fighter, which fighter is known for using the Hadouken move?|Liu Kang|Ryu|Scorpion|Sub-Zero|B
+MEDIUM|Which programmer created the video game Tetris in 1984?|Alexey Pajitnov|Shigeru Miyamoto|John Carmack|Will Wright|A
+MEDIUM|What is the official distance of a modern marathon?|40 kilometers|50 kilometers|30 kilometers|42.195 kilometers|D
+MEDIUM|In tennis scoring, what does the word love mean?|Thirty|Forty|Zero|Fifteen|C
+MEDIUM|In football, what is a hat-trick?|Three substitutions at once|Three goals by one player in a match|Three consecutive corners|Three cards for one team|B
+MEDIUM|Which country's cuisine is traditionally associated with kimchi?|South Korea|Portugal|Argentina|Egypt|A
+MEDIUM|Which cereal grain is used to make Italian risotto?|Corn|Oats|Barley|Rice|D
+MEDIUM|In traditional ceviche, which acidic ingredient commonly marinates the fish?|Meat broth|Coconut water|Lime juice|Milk|C
+MEDIUM|Who wrote Don Quixote?|William Shakespeare|Miguel de Cervantes|Victor Hugo|Jules Verne|B
+MEDIUM|Which hobbit is the protagonist of J. R. R. Tolkien's The Hobbit?|Bilbo Baggins|Samwise Gamgee|Peregrin Took|Meriadoc Brandybuck|A
+MEDIUM|In the novel 1984, which figure symbolizes the Party's constant surveillance?|Professor Moriarty|Captain Nemo|Dracula|Big Brother|D
+MEDIUM|Which surrealist painter created The Persistence of Memory, with melting clocks?|Claude Monet|Paul Cézanne|Salvador Dalí|Henri Matisse|C
+MEDIUM|Which Austrian painter created The Kiss, known for its gold tones?|Jackson Pollock|Gustav Klimt|Edvard Munch|Piet Mondrian|B
+MEDIUM|Which Renaissance artist painted The Birth of Venus?|Sandro Botticelli|Caravaggio|Rembrandt|Raphael|A
+MEDIUM|On the web, what does the acronym HTML stand for?|High Transfer Machine Link|Home Text Media Layout|Hyper Tool Management Logic|HyperText Markup Language|D
+MEDIUM|Which digits are used in the binary numeral system?|Two and three|Five and ten|Zero and one|One and two|C
+MEDIUM|Which programmer created the Linux operating system kernel?|Dennis Ritchie|Linus Torvalds|Bill Gates|Steve Wozniak|B
