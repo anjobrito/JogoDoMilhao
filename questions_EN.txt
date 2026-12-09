@@ -316,3 +316,12 @@ HARD|In SQL, which operation combines rows from two tables using a matching cond
 HARD|Which Italian writer authored The Name of the Rose?|Italo Calvino|Primo Levi|Dante Alighieri|Umberto Eco|D
 HARD|In Dune, what is the desert planet famous for the spice called?|Giedi Prime|Kaitain|Arrakis|Caladan|C
 HARD|In the novel Frankenstein, what is the first name of the scientist who creates the creature?|Robert|Victor|Henry|Edward|B
+EXPERT|Which exoplanet discovered in 1995 was the first confirmed orbiting a Sun-like star?|TRAPPIST-1e|51 Pegasi b|Proxima Centauri b|Kepler-186f|B
+EXPERT|Which physicist formulated the exclusion principle applying to fermions?|Wolfgang Pauli|Max Planck|Erwin Schrödinger|Niels Bohr|A
+EXPERT|Which 1648 agreements ended the Thirty Years' War?|Treaty of Versailles|Treaty of Utrecht|Peace of Augsburg|Peace of Westphalia|D
+EXPERT|Who directed the 1988 Japanese animated feature Akira?|Mamoru Oshii|Satoshi Kon|Katsuhiro Otomo|Hayao Miyazaki|C
+EXPERT|Which Brazilian musician released the landmark 1959 bossa nova LP Chega de Saudade?|Chico Buarque|João Gilberto|Caetano Veloso|Milton Nascimento|B
+EXPERT|In what year was the first The Legend of Zelda game released in Japan?|1986|1983|1991|1996|A
+EXPERT|In Neon Genesis Evangelion, who serves as NERV's commander?|Ryoji Kaji|Kozo Fuyutsuki|Shinji Ikari|Gendo Ikari|D
+EXPERT|Which Ottoman sultan conquered Constantinople in 1453?|Selim I|Murad IV|Mehmed II|Suleiman I|C
+EXPERT|In what year did NASA launch the Voyager 1 spacecraft?|1997|1977|1969|1986|B
