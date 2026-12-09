@@ -236,3 +236,45 @@ EASY|Qual personagem perde um sapatinho de cristal em um conto de fadas?|Cindere
 EASY|Qual menino fictício é conhecido por não querer crescer?|Pinóquio|Aladim|Tom Sawyer|Peter Pan|D
 EASY|Em Alice no País das Maravilhas, qual animal Alice segue antes de entrar no mundo fantástico?|Lobo Cinzento|Raposa Vermelha|Coelho Branco|Gato Preto|C
 EASY|No romance Moby Dick, qual animal o capitão Ahab persegue?|Crocodilo|Baleia branca|Tubarão azul|Polvo gigante|B
+MEDIUM|Qual elemento químico tem símbolo K na tabela periódica?|Cobre|Criptônio|Potássio|Cálcio|C
+MEDIUM|Uma solução aquosa com pH 5 é classificada como quê?|Radioativa|Ácida|Básica|Neutra|B
+MEDIUM|Qual é a unidade de força no Sistema Internacional?|Newton|Joule|Watt|Pascal|A
+MEDIUM|Qual organela celular é responsável por grande parte da produção de ATP?|Ribossomo|Lisossomo|Nucléolo|Mitocôndria|D
+MEDIUM|A qual grupo de mamíferos pertence o ornitorrinco, que põe ovos?|Primatas|Cetáceos|Monotremados|Marsupiais|C
+MEDIUM|Qual proteína das hemácias se liga ao oxigênio?|Insulina|Hemoglobina|Colágeno|Queratina|B
+MEDIUM|Qual lua de Júpiter é considerada candidata a abrigar um oceano sob a superfície gelada?|Europa|Fobos|Titã|Tritão|A
+MEDIUM|Qual fase da Lua ocorre quando a face visível a partir da Terra está totalmente iluminada?|Lua nova|Quarto crescente|Quarto minguante|Lua cheia|D
+MEDIUM|Em qual planeta do Sistema Solar uma rotação sobre o próprio eixo dura mais que uma volta ao redor do Sol?|Mercúrio|Netuno|Vênus|Marte|C
+MEDIUM|Qual rio europeu atravessa a cidade de Budapeste?|Tejo|Danúbio|Sena|Tâmisa|B
+MEDIUM|Quais continentes são separados pelo estreito de Gibraltar?|Europa e África|Ásia e Oceania|Europa e América|África e América|A
+MEDIUM|A qual país pertencem as Ilhas Galápagos?|Chile|México|Colômbia|Equador|D
+MEDIUM|Em qual ano caiu o Muro de Berlim?|1995|1961|1989|1972|C
+MEDIUM|Em qual ano começou a Revolução Francesa?|1917|1789|1815|1648|B
+MEDIUM|Qual inventor é associado à difusão da imprensa de tipos móveis na Europa no século XV?|Johannes Gutenberg|Alexander Graham Bell|Thomas Edison|Alfred Nobel|A
+MEDIUM|Qual presidente brasileiro inaugurou Brasília em 1960?|Getúlio Vargas|Jânio Quadros|João Goulart|Juscelino Kubitschek|D
+MEDIUM|Qual escritor brasileiro é o autor de O Cortiço?|José de Alencar|Euclides da Cunha|Aluísio Azevedo|Lima Barreto|C
+MEDIUM|A frase Ordem e Progresso na bandeira do Brasil tem inspiração em qual corrente filosófica?|Romantismo|Positivismo|Existencialismo|Estoicismo|B
+MEDIUM|Qual cantor foi vocalista da banda britânica Queen?|Freddie Mercury|Mick Jagger|Bono|Robert Plant|A
+MEDIUM|Quem compôs a melodia de Garota de Ipanema em parceria com Vinicius de Moraes?|Pixinguinha|Chico Science|Noel Rosa|Tom Jobim|D
+MEDIUM|Qual gênero musical de origem jamaicana ganhou destaque internacional com Bob Marley?|Flamenco|Fado|Reggae|Salsa|C
+MEDIUM|Em Forrest Gump, qual amigo de Forrest sonha em trabalhar com a pesca de camarões?|Dorothy|Bubba|Jenny|Tenente Dan|B
+MEDIUM|Quem dirigiu o filme E.T. - O Extraterrestre, de 1982?|Steven Spielberg|James Cameron|George Lucas|Tim Burton|A
+MEDIUM|Quem dirigiu a trilogia cinematográfica de O Senhor dos Anéis lançada entre 2001 e 2003?|Christopher Nolan|Guillermo del Toro|Ridley Scott|Peter Jackson|D
+MEDIUM|Na série de videogames The Legend of Zelda, qual é o nome da princesa de Hyrule que dá título à franquia?|Samus|Aerith|Zelda|Peach|C
+MEDIUM|Em Street Fighter, qual lutador é conhecido por executar o golpe Hadouken?|Liu Kang|Ryu|Scorpion|Sub-Zero|B
+MEDIUM|Qual programador criou o jogo eletrônico Tetris em 1984?|Alexey Pajitnov|Shigeru Miyamoto|John Carmack|Will Wright|A
+MEDIUM|Qual é a distância oficial da maratona moderna?|40 quilômetros|50 quilômetros|30 quilômetros|42,195 quilômetros|D
+MEDIUM|No tênis, o que significa a palavra love na contagem de pontos?|Trinta|Quarenta|Zero|Quinze|C
+MEDIUM|No futebol, o que é um hat-trick?|Três substituições simultâneas|Três gols do mesmo jogador em uma partida|Três escanteios seguidos|Três cartões para um time|B
+MEDIUM|De qual país é tradicional o prato fermentado chamado kimchi?|Coreia do Sul|Portugal|Argentina|Egito|A
+MEDIUM|Qual cereal é a base do prato italiano chamado risoto?|Milho|Aveia|Cevada|Arroz|D
+MEDIUM|No ceviche tradicional, qual ingrediente ácido costuma marinar o peixe?|Caldo de carne|Água de coco|Suco de limão|Leite|C
+MEDIUM|Quem escreveu Dom Quixote?|William Shakespeare|Miguel de Cervantes|Victor Hugo|Jules Verne|B
+MEDIUM|Qual é o nome do hobbit protagonista de O Hobbit, de J. R. R. Tolkien?|Bilbo Bolseiro|Samwise Gamgee|Peregrin Took|Meriadoc Brandybuck|A
+MEDIUM|No romance 1984, qual figura simboliza a vigilância permanente do Partido?|Professor Moriarty|Capitão Nemo|Drácula|Grande Irmão|D
+MEDIUM|Qual pintor surrealista criou A Persistência da Memória, conhecida pelos relógios derretendo?|Claude Monet|Paul Cézanne|Salvador Dalí|Henri Matisse|C
+MEDIUM|Qual pintor austríaco criou a obra O Beijo, famosa pelo uso do dourado?|Jackson Pollock|Gustav Klimt|Edvard Munch|Piet Mondrian|B
+MEDIUM|Qual artista renascentista pintou O Nascimento de Vênus?|Sandro Botticelli|Caravaggio|Rembrandt|Rafael Sanzio|A
+MEDIUM|Na web, o que significa a sigla HTML?|High Transfer Machine Link|Home Text Media Layout|Hyper Tool Management Logic|HyperText Markup Language|D
+MEDIUM|Quais algarismos são utilizados no sistema de numeração binário?|Dois e três|Cinco e dez|Zero e um|Um e dois|C
+MEDIUM|Qual programador criou o núcleo do sistema operacional Linux?|Dennis Ritchie|Linus Torvalds|Bill Gates|Steve Wozniak|B
