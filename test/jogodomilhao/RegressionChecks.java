@@ -86,10 +86,10 @@ public final class RegressionChecks {
             else if (q.difficulty == JogoDoMilhao.Difficulty.HARD) hard++;
             else if (q.difficulty == JogoDoMilhao.Difficulty.EXPERT) expert++;
         }
-        verify(easy == 24, language + " EASY tier count: " + easy);
-        verify(medium == ("pt".equals(language) ? 105 : 116),
+        verify(easy == 48, language + " EASY tier count: " + easy);
+        verify(medium == ("pt".equals(language) ? 57 : 68),
                 language + " MEDIUM tier count: " + medium);
-        verify(hard == 21, language + " HARD tier count: " + hard);
+        verify(hard == 45, language + " HARD tier count: " + hard);
         verify(expert == 15, language + " EXPERT tier count: " + expert);
         verify(game.size() == 1, "Only first question should be reserved");
         verify(prizes.size() == 10 && prizes.get(9) == 1000000,
@@ -293,6 +293,101 @@ public final class RegressionChecks {
                 + " difficulty tier recovery and no cross-tier fallback");
     }
 
+
+    /**
+     * HUMAN ACCEPTANCE REGRESSION: a player reported five repeated questions
+     * on the seventh game without closing the application. Simulate SEVEN
+     * complete consecutive games and two skips per game, asserting that
+     * every displayed question remains unique, survives restart, and retains
+     * the strict tier ladder. Run for both languages and all help placements.
+     *
+     * Reuse a GameScreen to simulate staying in-game; recreate it to simulate
+     * replay or restarting the application with the same persisted history.
+     */
+    private static void testSevenHumanPlaythroughs(
+            String language, JogoDoMilhao.Difficulty skipTier, boolean reuseScreen)
+            throws Exception {
+        String previousHome = System.getProperty("user.home");
+        Path isolatedHome = Files.createTempDirectory("jdm-human-seven-" + language + "-");
+        System.setProperty("user.home", isolatedHome.toString());
+        try {
+            Object game = null;
+            Set<String> allSeen = new HashSet<>();
+            for (int match = 0; match < 7; match++) {
+                if (!reuseScreen || game == null) {
+                    game = screen(language);
+                    call(game, "loadPrizes", new Class<?>[0]);
+                }
+                call(game, "loadQuestions", new Class<?>[0]);
+                List<JogoDoMilhao.Question> opening = field(game, "questions");
+                verify(opening.size() == 1, "Match " + match + " missing opening question");
+
+                int skipRound = skipTier == JogoDoMilhao.Difficulty.EASY ? 0
+                        : skipTier == JogoDoMilhao.Difficulty.MEDIUM ? 4 : 7;
+                for (int round = 0; round < 10; round++) {
+                    JogoDoMilhao.Difficulty required =
+                            (JogoDoMilhao.Difficulty) call(game,
+                                    "difficultyForRound", new Class<?>[]{int.class}, round);
+                    JogoDoMilhao.Question q = round == 0
+                            ? opening.get(0)
+                            : (JogoDoMilhao.Question) call(game, "selectUnusedQuestion",
+                                    new Class<?>[]{JogoDoMilhao.Difficulty.class}, required);
+                    verify(q != null, "Question absent at match " + (match + 1)
+                            + ", round " + (round + 1) + ", " + language);
+                    verify(q.difficulty == required,
+                            "Tier progression broken for " + language);
+                    String key = q.text.trim().toLowerCase(java.util.Locale.ROOT);
+                    verify(allSeen.add(key), "HUMAN BUG: question repeated on match "
+                            + (match + 1) + " in " + language + ": " + q.text);
+                    call(game, "markQuestionAsUsed",
+                            new Class<?>[]{JogoDoMilhao.Question.class}, q);
+
+                    if (round == skipRound) {
+                        for (int skip = 0; skip < 2; skip++) {
+                            JogoDoMilhao.Question replacement =
+                                    (JogoDoMilhao.Question) call(game, "selectUnusedQuestion",
+                                            new Class<?>[]{JogoDoMilhao.Difficulty.class}, required);
+                            verify(replacement != null,
+                                    "Skip replacement missing at match " + (match + 1));
+                            verify(replacement.difficulty == required,
+                                    "Skip changed question difficulty");
+                            String replacementKey = replacement.text.trim()
+                                    .toLowerCase(java.util.Locale.ROOT);
+                            verify(allSeen.add(replacementKey),
+                                    "HUMAN BUG: skip repeated question on match "
+                                            + (match + 1) + ": " + replacement.text);
+                            call(game, "markQuestionAsUsed",
+                                    new Class<?>[]{JogoDoMilhao.Question.class}, replacement);
+                        }
+                    }
+                }
+                Path history = (Path) call(game, "getQuestionHistoryFile", new Class<?>[0]);
+                List<String> historyLines = Files.readAllLines(history, StandardCharsets.UTF_8);
+                verify(historyLines.size() == (match + 1) * 12,
+                        "Persistent question-history count reset after match " + (match + 1)
+                                + ": " + historyLines.size());
+                verify(new HashSet<>(historyLines).containsAll(allSeen),
+                        "Persistent history lost displayed questions after match " + (match + 1));
+            }
+            verify(allSeen.size() == 84,
+                    "Seven games with skips must display 84 different questions");
+            // Even a new object (new JVM would read the same file) may not
+            // repeat questions shown during the seven human test sessions.
+            Object after = screen(language);
+            call(after, "loadPrizes", new Class<?>[0]);
+            call(after, "loadQuestions", new Class<?>[0]);
+            List<JogoDoMilhao.Question> nextGame = field(after, "questions");
+            verify(nextGame.size() == 1 && !allSeen.contains(nextGame.get(0).text
+                            .trim().toLowerCase(java.util.Locale.ROOT)),
+                    "History did not survive player opening an eighth game");
+            System.out.println("PASS: human playtest: " + language + ", skips="
+                    + skipTier + ", " + (reuseScreen ? "same application" : "new sessions")
+                    + ", seven games, 84 unique questions, persistent history");
+        } finally {
+            System.setProperty("user.home", previousHome);
+        }
+    }
+
     private static void testSoundResolution() throws Exception {
         JogoDoMilhao app = new JogoDoMilhao();
         Method method = JogoDoMilhao.class.getDeclaredMethod("locateSound", String.class);
@@ -319,6 +414,15 @@ public final class RegressionChecks {
         testHistoryCycle();
         testTierExhaustion("pt");
         testTierExhaustion("en");
+        for (String lang : new String[]{"pt", "en"}) {
+            for (JogoDoMilhao.Difficulty tier : new JogoDoMilhao.Difficulty[]{
+                    JogoDoMilhao.Difficulty.EASY,
+                    JogoDoMilhao.Difficulty.MEDIUM,
+                    JogoDoMilhao.Difficulty.HARD}) {
+                testSevenHumanPlaythroughs(lang, tier, true);
+                testSevenHumanPlaythroughs(lang, tier, false);
+            }
+        }
         testSoundResolution();
         System.out.println("PASS: " + assertions + " headless regression assertions");
     }
