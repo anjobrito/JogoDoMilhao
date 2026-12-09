@@ -176,7 +176,7 @@ HARD|In Forrest Gump, which sport does Forrest play internationally for the Unit
 HARD|In Jurassic Park (1993), what is Dr. Alan Grant's profession?|Paleontologist|Astronomer|Veterinarian|Archaeologist|A
 EXPERT|In Blade Runner (1982), which corporation manufactures the replicants?|Umbrella Corporation|Tyrell Corporation|Weyland-Yutani|Cyberdyne Systems|B
 EASY|In the human body, which cells carry most oxygen in the blood?|Red blood cells|Platelets|Neurons|Bone cells|A
-EASY|Which instrument is used to measure temperature?|Barometer|Compass|Stopwatch|Thermometer|D
+EASY|Which instrument measures atmospheric pressure?|Thermometer|Compass|Stopwatch|Barometer|D
 EASY|Which gas do humans need to take in for cellular respiration?|Methane|Neon|Oxygen|Helium|C
 EASY|Which organ filters blood and produces urine?|Pancreas|Kidney|Stomach|Spleen|B
 EASY|What is the change from liquid water to solid water called?|Freezing|Evaporation|Sublimation|Condensation|A
@@ -191,7 +191,7 @@ EASY|Which bird is known for living in cold regions and being unable to fly?|Pen
 EASY|How many arms does an octopus have?|Six|Ten|Twelve|Eight|D
 EASY|Which animal is known for having a very long neck?|Wild boar|Buffalo|Giraffe|Hippopotamus|C
 EASY|Which group of vertebrates do frogs belong to?|Birds|Amphibians|Reptiles|Mammals|B
-EASY|Which animal makes honey to feed its colony?|Bee|Ant|Butterfly|Cricket|A
+EASY|Which insect often builds large earthen mounds with tunnels for its colony?|Termite|Cricket|Butterfly|Dragonfly|A
 EASY|Which sea animal has a hard shell and five pairs of legs, including claws?|Jellyfish|Octopus|Starfish|Crab|D
 EASY|Which character is the green ogre starring in a series of animated films?|Sulley|Fiona|Shrek|Gru|C
 EASY|What is the name of the lion cub who stars in The Lion King?|Rafiki|Simba|Scar|Mufasa|B
@@ -199,7 +199,7 @@ EASY|What is the civilian name of Marvel's best-known Spider-Man?|Peter Parker|B
 EASY|In Frozen, which princess has ice powers?|Anna|Moana|Rapunzel|Elsa|D
 EASY|In Star Wars, which small blue-and-white droid often accompanies C-3PO?|K-2SO|IG-11|R2-D2|BB-8|C
 EASY|In Despicable Me, what is the main color of the Minions?|Red|Yellow|Green|Blue|B
-EASY|Which musical instrument has black and white keys and commonly has pedals?|Piano|Violin|Flute|Drum|A
+EASY|Which percussion instrument consists of two metal disks that are struck together?|Cymbals|Gong|Drum|Triangle|A
 EASY|Which string instrument is normally played using a bow?|Saxophone|Trumpet|Clarinet|Violin|D
 EASY|Which singer became known as the King of Pop?|Freddie Mercury|David Bowie|Michael Jackson|Elton John|C
 EASY|Which English city did the Beatles come from?|Oxford|Liverpool|Manchester|Bristol|B
@@ -220,7 +220,7 @@ EASY|Which of these numbers is even?|13|25|37|18|D
 EASY|What is the main ingredient used to make traditional chocolate?|Corn|Wheat|Cocoa|Rice|C
 EASY|Which fruit is used to make olive oil?|Pear|Olive|Grape|Apple|B
 EASY|Which ingredient gives the Brazilian snack pão de queijo its name?|Cheese|Ham|Chocolate|Coconut|A
-EASY|Which country is traditionally associated with Neapolitan pizza?|Mexico|Canada|India|Italy|D
+EASY|Which Italian pasta is typically made as small stuffed parcels?|Spaghetti|Penne|Gnocchi|Ravioli|D
 EASY|Which food is made by fermenting milk?|Salt|Flour|Yogurt|Sugar|C
 EASY|Which grain is the main ingredient of rice pudding?|Corn|Rice|Beans|Wheat|B
 EASY|In which ancient country were the Pyramids of Giza built?|Egypt|Greece|China|India|A
@@ -250,7 +250,7 @@ EASY|In the novel Moby-Dick, which animal does Captain Ahab pursue?|Crocodile|Wh
 MEDIUM|Which chemical element has the symbol K?|Copper|Krypton|Potassium|Calcium|C
 MEDIUM|How is an aqueous solution with a pH of 5 classified?|Radioactive|Acidic|Basic|Neutral|B
 MEDIUM|What is the SI unit of force?|Newton|Joule|Watt|Pascal|A
-MEDIUM|Which organelle produces much of a cell's ATP?|Ribosome|Lysosome|Nucleolus|Mitochondrion|D
+MEDIUM|Which cell structure modifies and packages proteins for secretion?|Ribosome|Lysosome|Nucleolus|Golgi apparatus|D
 MEDIUM|Which group of egg-laying mammals includes the platypus?|Primates|Cetaceans|Monotremes|Marsupials|C
 MEDIUM|Which protein in red blood cells binds oxygen?|Insulin|Hemoglobin|Collagen|Keratin|B
 MEDIUM|Which moon of Jupiter is thought to have an ocean beneath its icy surface?|Europa|Phobos|Titan|Triton|A
