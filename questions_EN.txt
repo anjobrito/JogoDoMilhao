@@ -175,3 +175,75 @@ HARD|In The Lord of the Rings, which hobbit accompanies Frodo to Mount Doom?|Pip
 HARD|In Forrest Gump, which sport does Forrest play internationally for the United States?|Basketball|Baseball|Table tennis|Swimming|C
 HARD|In Jurassic Park (1993), what is Dr. Alan Grant's profession?|Paleontologist|Astronomer|Veterinarian|Archaeologist|A
 EXPERT|In Blade Runner (1982), which corporation manufactures the replicants?|Umbrella Corporation|Tyrell Corporation|Weyland-Yutani|Cyberdyne Systems|B
+EASY|In the human body, which cells carry most oxygen in the blood?|Red blood cells|Platelets|Neurons|Bone cells|A
+EASY|Which instrument is used to measure temperature?|Barometer|Compass|Stopwatch|Thermometer|D
+EASY|Which gas do humans need to take in for cellular respiration?|Methane|Neon|Oxygen|Helium|C
+EASY|Which organ filters blood and produces urine?|Pancreas|Kidney|Stomach|Spleen|B
+EASY|What is the change from liquid water to solid water called?|Freezing|Evaporation|Sublimation|Condensation|A
+EASY|Which part of a plant absorbs water and minerals from the soil?|Flower|Fruit|Seed|Root|D
+EASY|On which continent is Egypt located?|South America|Oceania|Africa|Europe|C
+EASY|Which European country is often described as being shaped like a boot?|Ireland|Italy|Norway|Greece|B
+EASY|What is the capital of Portugal?|Lisbon|Porto|Coimbra|Faro|A
+EASY|What is the capital of the Brazilian state of Bahia?|Recife|Maceió|Aracaju|Salvador|D
+EASY|Which leaf appears in the center of Canada's flag?|Palm leaf|Olive leaf|Maple leaf|Oak leaf|C
+EASY|What is the capital of the Brazilian state of Paraná?|Cascavel|Curitiba|Londrina|Maringá|B
+EASY|Which bird is known for living in cold regions and being unable to fly?|Penguin|Eagle|Thrush|Falcon|A
+EASY|How many arms does an octopus have?|Six|Ten|Twelve|Eight|D
+EASY|Which animal is known for having a very long neck?|Wild boar|Buffalo|Giraffe|Hippopotamus|C
+EASY|Which group of vertebrates do frogs belong to?|Birds|Amphibians|Reptiles|Mammals|B
+EASY|Which animal makes honey to feed its colony?|Bee|Ant|Butterfly|Cricket|A
+EASY|Which sea animal has a hard shell and five pairs of legs, including claws?|Jellyfish|Octopus|Starfish|Crab|D
+EASY|Which character is the green ogre starring in a series of animated films?|Sulley|Fiona|Shrek|Gru|C
+EASY|What is the name of the lion cub who stars in The Lion King?|Rafiki|Simba|Scar|Mufasa|B
+EASY|What is the civilian name of Marvel's best-known Spider-Man?|Peter Parker|Bruce Wayne|Clark Kent|Tony Stark|A
+EASY|In Frozen, which princess has ice powers?|Anna|Moana|Rapunzel|Elsa|D
+EASY|In Star Wars, which small blue-and-white droid often accompanies C-3PO?|K-2SO|IG-11|R2-D2|BB-8|C
+EASY|In Despicable Me, what is the main color of the Minions?|Red|Yellow|Green|Blue|B
+EASY|Which musical instrument has black and white keys and commonly has pedals?|Piano|Violin|Flute|Drum|A
+EASY|Which string instrument is normally played using a bow?|Saxophone|Trumpet|Clarinet|Violin|D
+EASY|Which singer became known as the King of Pop?|Freddie Mercury|David Bowie|Michael Jackson|Elton John|C
+EASY|Which English city did the Beatles come from?|Oxford|Liverpool|Manchester|Bristol|B
+EASY|Which Brazilian music style is especially associated with samba school parades?|Samba|Tango|Flamenco|Polka|A
+EASY|What is a person who sings professionally called?|Pianist|Conductor|Dancer|Singer|D
+EASY|How many players from each team are on court in indoor volleyball?|Seven|Eight|Six|Five|C
+EASY|How many rings appear in the Olympic symbol?|Seven|Five|Four|Six|B
+EASY|Which sport uses a racket and usually a yellow ball on a court with a net?|Tennis|Basketball|Handball|Swimming|A
+EASY|In basketball, what structure do players aim to put the ball through to score?|Goalposts|Volleyball net|Base|Basket|D
+EASY|Which card color normally signals a sending-off in football?|Green|Blue|Red|Yellow|C
+EASY|Which sport includes the butterfly stroke?|Golf|Swimming|Judo|Fencing|B
+EASY|What is 9 multiplied by 7?|63|56|72|64|A
+EASY|How many vertices does a cube have?|Six|Ten|Twelve|Eight|D
+EASY|How many centimeters are in one meter?|60|1000|100|10|C
+EASY|Which geometric shape has four equal sides and four right angles?|Pentagon|Square|Trapezoid|Triangle|B
+EASY|How many items are in a dozen?|Twelve|Ten|Eight|Twenty|A
+EASY|Which of these numbers is even?|13|25|37|18|D
+EASY|What is the main ingredient used to make traditional chocolate?|Corn|Wheat|Cocoa|Rice|C
+EASY|Which fruit is used to make olive oil?|Pear|Olive|Grape|Apple|B
+EASY|Which ingredient gives the Brazilian snack pão de queijo its name?|Cheese|Ham|Chocolate|Coconut|A
+EASY|Which country is traditionally associated with Neapolitan pizza?|Mexico|Canada|India|Italy|D
+EASY|Which food is made by fermenting milk?|Salt|Flour|Yogurt|Sugar|C
+EASY|Which grain is the main ingredient of rice pudding?|Corn|Rice|Beans|Wheat|B
+EASY|In which ancient country were the Pyramids of Giza built?|Egypt|Greece|China|India|A
+EASY|In which year did Brazil declare independence from Portugal?|1889|1500|1930|1822|D
+EASY|In which year did humans first land on the Moon?|1979|1989|1969|1957|C
+EASY|In what year did the Titanic sink?|1945|1912|1900|1928|B
+EASY|In what year was the Lei Áurea signed, formally abolishing slavery in Brazil?|1888|1822|1899|1932|A
+EASY|In which century did Christopher Columbus make his first voyages to the Americas?|13th century|17th century|19th century|15th century|D
+EASY|Which Brazilian city is home to the Maracanã Stadium?|Fortaleza|Manaus|Rio de Janeiro|Curitiba|C
+EASY|What is Brazil's official currency?|Dollar|Real|Peso|Euro|B
+EASY|What is the capital of the Brazilian state of Pernambuco?|Recife|Natal|João Pessoa|Teresina|A
+EASY|Which palace houses the workplace of Brazil's president?|Buckingham Palace|Palace of Versailles|Crystal Palace|Palácio do Planalto|D
+EASY|Which Monica's Gang character wears a red dress and carries a stuffed rabbit?|Marina|Rosinha|Mônica|Magali|C
+EASY|Which Brazilian cultural practice combines a berimbau with movements of martial art and dance?|Classical ballet|Capoeira|Frevo|Tango|B
+EASY|Which computer device is mainly used for typing text?|Keyboard|Monitor|Printer|Speaker|A
+EASY|Which device is used to take photographs?|Calculator|Router|Projector|Camera|D
+EASY|Which symbol usually separates the username and domain in an email address?|Dollar sign ($)|Percent sign (%)|At sign (@)|Hashtag (#)|C
+EASY|Which technology connects devices to a local network wirelessly?|USB-A|Wi-Fi|HDMI|VGA|B
+EASY|Which portable electronic device usually combines calls, a camera and apps?|Smartphone|Printer|Flatbed scanner|Remote control|A
+EASY|What is the square-pattern code that a phone camera can scan called?|Morse code|Motherboard|Floppy disk|QR code|D
+EASY|In Pinocchio, what material is the character initially made from?|Paper|Glass|Wood|Iron|C
+EASY|Which fictional detective was created by Arthur Conan Doyle?|Indiana Jones|Sherlock Holmes|Hercule Poirot|James Bond|B
+EASY|Which fairy-tale character loses a glass slipper?|Cinderella|Snow White|Rapunzel|Little Red Riding Hood|A
+EASY|Which fictional boy is famous for not wanting to grow up?|Pinocchio|Aladdin|Tom Sawyer|Peter Pan|D
+EASY|In Alice in Wonderland, which animal does Alice follow before entering the fantasy world?|Grey Wolf|Red Fox|White Rabbit|Black Cat|C
+EASY|In the novel Moby-Dick, which animal does Captain Ahab pursue?|Crocodile|White whale|Blue shark|Giant octopus|B
