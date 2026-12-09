@@ -177,7 +177,7 @@ HARD|In Jurassic Park (1993), what is Dr. Alan Grant's profession?|Paleontologis
 EXPERT|In Blade Runner (1982), which corporation manufactures the replicants?|Umbrella Corporation|Tyrell Corporation|Weyland-Yutani|Cyberdyne Systems|B
 EASY|In the human body, which cells carry most oxygen in the blood?|Red blood cells|Platelets|Neurons|Bone cells|A
 EASY|Which instrument measures atmospheric pressure?|Thermometer|Compass|Stopwatch|Barometer|D
-EASY|Which gas do humans need to take in for cellular respiration?|Methane|Neon|Oxygen|Helium|C
+EASY|Which nonflammable gas is often used to fill floating party balloons?|Hydrogen|Oxygen|Helium|Carbon dioxide|C
 EASY|Which organ filters blood and produces urine?|Pancreas|Kidney|Stomach|Spleen|B
 EASY|What is the change from liquid water to solid water called?|Freezing|Evaporation|Sublimation|Condensation|A
 EASY|Which part of a plant absorbs water and minerals from the soil?|Flower|Fruit|Seed|Root|D
@@ -223,7 +223,7 @@ EASY|Which ingredient gives the Brazilian snack pão de queijo its name?|Cheese|
 EASY|Which Italian pasta is typically made as small stuffed parcels?|Spaghetti|Penne|Gnocchi|Ravioli|D
 EASY|Which food is made by fermenting milk?|Salt|Flour|Yogurt|Sugar|C
 EASY|Which grain is the main ingredient of rice pudding?|Corn|Rice|Beans|Wheat|B
-EASY|In which ancient country were the Pyramids of Giza built?|Egypt|Greece|China|India|A
+EASY|In which country is the Acropolis of Athens located?|Greece|Egypt|Italy|Turkey|A
 EASY|In which year did Brazil declare independence from Portugal?|1889|1500|1930|1822|D
 EASY|In which year did humans first land on the Moon?|1979|1989|1969|1957|C
 EASY|In what year did the Titanic sink?|1945|1912|1900|1928|B
