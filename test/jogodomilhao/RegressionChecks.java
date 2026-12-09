@@ -472,7 +472,9 @@ public final class RegressionChecks {
                     {"Quantos vértices possui um cubo?", "Oito", "EASY"},
                     {"Qual instrumento de percussão é formado por dois discos", "Pratos", "EASY"},
                     {"Qual aparelho é utilizado para medir a pressão atmosférica?", "Barômetro", "EASY"},
-                    {"Qual organela celular", "", ""},
+                    {"Qual gás não inflamável é usado para encher balões", "Hélio", "EASY"},
+                    {"Em qual país fica a Acrópole de Atenas?", "Grécia", "EASY"},
+                    {"Qual estrutura celular modifica e empacota proteínas", "Complexo de Golgi", "MEDIUM"},
                     {"Qual elemento químico tem símbolo K", "Potássio", "MEDIUM"},
                     {"Em Forrest Gump, qual amigo de Forrest", "Bubba", "MEDIUM"},
                     {"Qual é a fórmula molecular do benzeno?", "C6H6", "HARD"},
@@ -484,6 +486,8 @@ public final class RegressionChecks {
                     {"How many vertices does a cube have?", "Eight", "EASY"},
                     {"Which percussion instrument consists of two metal disks", "Cymbals", "EASY"},
                     {"Which instrument measures atmospheric pressure?", "Barometer", "EASY"},
+                    {"Which nonflammable gas is often used to fill", "Helium", "EASY"},
+                    {"In which country is the Acropolis of Athens located?", "Greece", "EASY"},
                     {"Which cell structure modifies and packages proteins", "Golgi apparatus", "MEDIUM"},
                     {"Which chemical element has the symbol K?", "Potassium", "MEDIUM"},
                     {"In Forrest Gump, which friend dreams", "Bubba", "MEDIUM"},
@@ -493,7 +497,6 @@ public final class RegressionChecks {
                     {"Who directed the 1988 Japanese animated feature Akira?", "Katsuhiro Otomo", "EXPERT"}
                 };
         for (String[] sample : samples) {
-            if (sample[1].isEmpty()) continue;
             JogoDoMilhao.Question found = null;
             for (JogoDoMilhao.Question q : pool) {
                 if (q.text.startsWith(sample[0])) {
