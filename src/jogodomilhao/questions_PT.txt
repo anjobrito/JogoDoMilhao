@@ -166,7 +166,7 @@ HARD|Em Jurassic Park (1993), qual é a profissão do Dr. Alan Grant?|Paleontól
 EXPERT|No filme Blade Runner (1982), qual corporação fabrica os replicantes?|Umbrella Corporation|Tyrell Corporation|Weyland-Yutani|Cyberdyne Systems|B
 EASY|No corpo humano, quais células transportam a maior parte do oxigênio no sangue?|Hemácias|Plaquetas|Neurônios|Osteócitos|A
 EASY|Qual aparelho é utilizado para medir a pressão atmosférica?|Termômetro|Bússola|Cronômetro|Barômetro|D
-EASY|Qual gás o ser humano precisa absorver para realizar a respiração celular?|Metano|Neônio|Oxigênio|Hélio|C
+EASY|Qual gás não inflamável é usado para encher balões de festa que flutuam?|Hidrogênio|Oxigênio|Hélio|Dióxido de carbono|C
 EASY|Qual órgão é responsável por filtrar o sangue e formar a urina?|Pâncreas|Rim|Estômago|Baço|B
 EASY|Qual é o nome da passagem da água líquida para o estado sólido?|Congelamento|Evaporação|Sublimação|Condensação|A
 EASY|Qual parte de uma planta absorve água e sais minerais do solo?|Flor|Fruto|Semente|Raiz|D
@@ -212,7 +212,7 @@ EASY|Qual ingrediente dá nome ao pão de queijo?|Queijo|Presunto|Chocolate|Coco
 EASY|Qual massa italiana costuma ser preparada em pequenos envelopes recheados?|Espaguete|Penne|Nhoque|Ravióli|D
 EASY|Qual alimento é produzido a partir da fermentação do leite?|Sal|Farinha|Iogurte|Açúcar|C
 EASY|Qual grão é o ingrediente principal do arroz-doce?|Milho|Arroz|Feijão|Trigo|B
-EASY|Em qual país da Antiguidade foram construídas as pirâmides de Gizé?|Egito|Grécia|China|Índia|A
+EASY|Em qual país fica a Acrópole de Atenas?|Grécia|Egito|Itália|Turquia|A
 EASY|Em qual ano o Brasil declarou sua independência de Portugal?|1889|1500|1930|1822|D
 EASY|Em qual ano o ser humano chegou à Lua pela primeira vez?|1979|1989|1969|1957|C
 EASY|Em que ano o navio Titanic afundou?|1945|1912|1900|1928|B
