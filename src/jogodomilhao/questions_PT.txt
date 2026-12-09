@@ -1,96 +1,96 @@
-Qual é a capital do Brasil?|São Paulo|Brasília|Rio de Janeiro|Salvador|B
-Quem escreveu "Dom Casmurro"?|Machado de Assis|José de Alencar|Carlos Drummond de Andrade|Jorge Amado|A
-Qual é o maior planeta do sistema solar?|Terra|Marte|Júpiter|Saturno|C
-Em que ano o Brasil foi descoberto?|1500|1492|1808|1822|A
-Qual o idioma oficial do Brasil?|Português|Espanhol|Inglês|Francês|A
-Qual é o símbolo químico do ouro?|Au|Ag|Fe|Pb|A
-Quem pintou "Mona Lisa"?|Vincent Van Gogh|Leonardo da Vinci|Pablo Picasso|Claude Monet|B
-Qual é o país mais populoso do mundo?|Índia|Estados Unidos|China|Rússia|C
-Qual é a moeda oficial do Japão?|Yen|Dólar|Euro|Peso|A
-Qual o elemento principal do ar que respiramos?|Oxigênio|Nitrogênio|Dióxido de Carbono|Hélio|B
-Qual é a capital da França?|Paris|Londres|Berlim|Madri|A
-Qual navegador europeu chegou ao Caribe em 1492?|Cristóvão Colombo|Pedro Álvares Cabral|Vasco da Gama|Fernão de Magalhães|A
-Qual o maior oceano do planeta?|Atlântico|Índico|Ártico|Pacífico|D
-Em que continente fica a Argentina?|África|Europa|América do Sul|Ásia|C
-Qual é o time brasileiro com mais títulos da Copa Libertadores?|Santos|Palmeiras|Grêmio|São Paulo|B
-Quem foi o primeiro presidente do Brasil?|Getúlio Vargas|Juscelino Kubitschek|Deodoro da Fonseca|Dilma Rousseff|C
-Qual a fórmula química da água?|H2O|CO2|NaCl|O2|A
-Qual é a capital da Argentina?|Buenos Aires|Montevidéu|Santiago|Lima|A
-Qual o esporte mais popular do Brasil?|Futebol|Vôlei|Basquete|Tênis|A
-Qual é a maior floresta tropical do mundo?|Floresta Amazônica|Floresta Negra|Taiga|Cerrado|A
-Qual é o maior deserto quente do mundo?|Saara|Gobi|Kalahari|Atacama|A
-Qual é o animal símbolo da Austrália?|Canguru|Leão|Elefante|Panda|A
-Qual é o planeta conhecido como "Planeta Vermelho"?|Júpiter|Marte|Vênus|Mercúrio|B
-Qual é a capital da Espanha?|Barcelona|Madri|Valência|Sevilha|B
-Quem escreveu "O Pequeno Príncipe"?|Antoine de Saint-Exupéry|Victor Hugo|Charles Dickens|Mark Twain|A
-Qual rio possui a maior vazão média de água do mundo?|Nilo|Amazonas|Mississippi|Yangtzé|B
-Qual é o metal mais leve?|Ouro|Alumínio|Lítio|Cobre|C
-Qual a velocidade da luz em km/s?|300.000|150.000|1.000|50.000|A
-Quem foi o responsável pela teoria da relatividade?|Isaac Newton|Albert Einstein|Galileu Galilei|Nikola Tesla|B
-Qual é a capital da Itália?|Roma|Milão|Veneza|Florença|A
-Qual é o maior órgão do corpo humano?|Fígado|Coração|Pele|Pulmão|C
-Qual é a unidade básica da vida?|Átomo|Célula|Molécula|Organismo|B
-Qual é o maior estado brasileiro em área?|Amazonas|São Paulo|Bahia|Minas Gerais|A
-Qual a capital do estado de São Paulo?|Campinas|São Paulo|Santos|Sorocaba|B
-Qual o símbolo químico do ferro?|Fe|Ag|Cu|Pb|A
-Qual é o continente mais populoso?|África|Europa|Ásia|América|C
-Qual é o autor de "Memórias Póstumas de Brás Cubas"?|Machado de Assis|José de Alencar|Clarice Lispector|Graciliano Ramos|A
-Qual a montanha mais alta do mundo?|Everest|K2|Annapurna|Makalu|A
-Quem é conhecido como o "Pai da Medicina"?|Hipócrates|Galen|Avicena|Pasteur|A
-Qual é o nome do processo de transformação de lagarta em borboleta?|Metamorfose|Fotossíntese|Respiração|Evolução|A
-Qual é o nome da primeira mulher no espaço?|Valentina Tereshkova|Sally Ride|Mae Jemison|Peggy Whitson|A
-Qual o animal mais rápido do mundo?|Falcão-peregrino|Leopardo|Guepardo|Águia|A
-Qual é o principal ingrediente do guacamole?|Tomate|Abacate|Cebola|Pimenta|B
-Qual é a capital do Canadá?|Toronto|Vancouver|Ottawa|Montreal|C
-Qual a cor da esmeralda?|Verde|Azul|Vermelho|Amarelo|A
-Qual é a capital da Alemanha?|Berlim|Munique|Frankfurt|Hamburgo|A
-Qual é o nome da maior lua de Saturno?|Titã|Europa|Ganimedes|Calisto|A
-Qual é o nome do principal autor de "O Senhor dos Anéis"?|J.K. Rowling|J.R.R. Tolkien|George R.R. Martin|C.S. Lewis|B
-Qual é o símbolo químico da prata?|Ag|Au|Pt|Cu|A
-Qual é o nome do personagem principal de "Harry Potter"?|Ron Weasley|Hermione Granger|Harry Potter|Draco Malfoy|C
-Qual é o planeta mais próximo do sol?|Mercúrio|Vênus|Terra|Marte|A
-Qual a capital da Austrália?|Sydney|Melbourne|Canberra|Perth|C
-Quem inventou o telefone?|Alexander Graham Bell|Thomas Edison|Nikola Tesla|Guglielmo Marconi|A
-Qual a moeda dos Estados Unidos?|Dólar|Euro|Libra|Peso|A
-Qual é a capital da Rússia?|Moscou|São Petersburgo|Vladivostok|Kazan|A
-Qual é a maior ilha do mundo?|Groenlândia|Madagascar|Sumatra|Borneo|A
-Qual é o nome da força que mantém os planetas em órbita?|Gravidade|Magnetismo|Energia|Inércia|A
-Qual é a unidade de medida da intensidade elétrica?|Ampere|Volt|Watt|Ohm|A
-Qual o maior animal terrestre?|Elefante|Rinoceronte|Hipopótamo|Girafa|A
-Quem pintou "Guernica"?|Pablo Picasso|Salvador Dalí|Frida Kahlo|Diego Rivera|A
-Qual oceano fica entre a América e a Europa?|Pacífico|Atlântico|Índico|Ártico|B
-Qual é o nome do processo pelo qual as plantas produzem seu alimento?|Fotossíntese|Respiração|Transpiração|Germinação|A
-Qual é a capital do México?|Cidade do México|Guadalajara|Monterrey|Puebla|A
-Qual é o maior estado dos Estados Unidos?|Alasca|Texas|Califórnia|Montana|A
-Qual é o nome do inventor da lâmpada?|Thomas Edison|Nikola Tesla|Alexander Graham Bell|Benjamin Franklin|A
-Qual é o nome do escritor de "1984"?|George Orwell|Aldous Huxley|Ray Bradbury|Isaac Asimov|A
-Qual é o maior mamífero marinho?|Baleia-azul|Orca|Golfinho|Leão-marinho|A
-Qual cidade argentina é conhecida como o berço da bandeira nacional?|Buenos Aires|Rosário|Córdoba|Mendoza|B
-Qual é o nome da estrela mais próxima da Terra?|Sol|Sirius|Alpha Centauri|Vega|A
-Qual é o país com a maior produção de café?|Brasil|Colômbia|Etiópia|Vietnã|A
-Qual é o nome do maior deserto quente do mundo?|Sahara|Gobi|Kalahari|Sonora|A
-Qual é o maior lago do mundo?|Mar Cáspio|Lago Vitória|Lago Superior|Lago Michigan|A
-Qual é o nome da maior cadeia montanhosa do mundo?|Himalaia|Andes|Alpes|Rockies|A
-Qual é o nome do processo de divisão celular?|Mitose|Meiose|Fissão|Fusão|A
-Qual é a principal função dos glóbulos vermelhos?|Transportar oxigênio|Produzir anticorpos|Coagular sangue|Defender contra vírus|A
-Qual é o nome do país conhecido como "Terra do Sol Nascente"?|Japão|China|Coreia do Sul|Tailândia|A
-Qual é o nome do autor de "Cem Anos de Solidão"?|Gabriel García Márquez|Pablo Neruda|Mario Vargas Llosa|Jorge Luis Borges|A
-Qual é o nome da capital do Chile?|Santiago|Valparaíso|Concepción|Antofagasta|A
-Qual é o nome do processo pelo qual a água se transforma em vapor?|Evaporação|Condensação|Precipitação|Sublimação|A
-Qual é o nome do gás que as plantas liberam durante a fotossíntese?|Oxigênio|Dióxido de Carbono|Nitrogênio|Hélio|A
-Qual é o nome do maior país do mundo em área?|Rússia|Canadá|China|Estados Unidos|A
-Qual é o nome do animal mais pesado do mundo?|Baleia-azul|Elefante-africano|Tubarão-branco|Hipopótamo|A
-Qual é a capital da Índia?|Nova Délhi|Mumbai|Calcutá|Chennai|A
-Quem inventou a World Wide Web (WWW) em 1989?|Tim Berners-Lee|Bill Gates|Steve Jobs|Mark Zuckerberg|A
-Qual é o nome do planeta conhecido como "Planeta Azul"?|Terra|Netuno|Urano|Saturno|A
-Qual é o nome da maior floresta tropical do mundo?|Floresta Amazônica|Floresta do Congo|Taiga Siberiana|Floresta Negra|A
-Qual é o nome do maior rio da África?|Nilo|Congo|Zambeze|Níger|A
-Qual é o nome do maior animal terrestre?|Elefante-africano|Rinoceronte|Hipopótamo|Girafa|A
-Qual é o nome do maior sistema de recifes de coral do mundo?|Grande Barreira de Coral|Recife de Belize|Recife de Maldivas|Recife da Austrália Ocidental|A
-Qual é o nome da maior montanha da América do Sul?|Aconcágua|Pico da Neblina|Monte Roraima|Pico Bolívar|A
-Qual é o nome da maior capital da América Latina?|São Paulo|Buenos Aires|Cidade do México|Rio de Janeiro|A
-Qual país reconheceu a língua de sinais sul-africana como seu 12º idioma oficial em 2023?|África do Sul|Suíça|Índia|Canadá|A
-Qual é a capital estadual mais populosa do Brasil?|São Paulo|Rio de Janeiro|Brasília|Salvador|A
+EASY|Qual é a capital do Brasil?|São Paulo|Brasília|Rio de Janeiro|Salvador|B
+MEDIUM|Quem escreveu "Dom Casmurro"?|Machado de Assis|José de Alencar|Carlos Drummond de Andrade|Jorge Amado|A
+EASY|Qual é o maior planeta do sistema solar?|Terra|Marte|Júpiter|Saturno|C
+MEDIUM|Em que ano o Brasil foi descoberto?|1500|1492|1808|1822|A
+EASY|Qual o idioma oficial do Brasil?|Português|Espanhol|Inglês|Francês|A
+EASY|Qual é o símbolo químico do ouro?|Au|Ag|Fe|Pb|A
+MEDIUM|Quem pintou "Mona Lisa"?|Vincent Van Gogh|Leonardo da Vinci|Pablo Picasso|Claude Monet|B
+MEDIUM|Qual é o país mais populoso do mundo?|Índia|Estados Unidos|China|Rússia|C
+HARD|Qual é a moeda oficial do Japão?|Yen|Dólar|Euro|Peso|A
+MEDIUM|Qual o elemento principal do ar que respiramos?|Oxigênio|Nitrogênio|Dióxido de Carbono|Hélio|B
+EASY|Qual é a capital da França?|Paris|Londres|Berlim|Madri|A
+MEDIUM|Qual navegador europeu chegou ao Caribe em 1492?|Cristóvão Colombo|Pedro Álvares Cabral|Vasco da Gama|Fernão de Magalhães|A
+EASY|Qual o maior oceano do planeta?|Atlântico|Índico|Ártico|Pacífico|D
+EASY|Em que continente fica a Argentina?|África|Europa|América do Sul|Ásia|C
+HARD|Qual é o time brasileiro com mais títulos da Copa Libertadores?|Santos|Palmeiras|Grêmio|São Paulo|B
+HARD|Quem foi o primeiro presidente do Brasil?|Getúlio Vargas|Juscelino Kubitschek|Deodoro da Fonseca|Dilma Rousseff|C
+EASY|Qual a fórmula química da água?|H2O|CO2|NaCl|O2|A
+EASY|Qual é a capital da Argentina?|Buenos Aires|Montevidéu|Santiago|Lima|A
+EASY|Qual o esporte mais popular do Brasil?|Futebol|Vôlei|Basquete|Tênis|A
+EASY|Qual é a maior floresta tropical do mundo?|Floresta Amazônica|Floresta Negra|Taiga|Cerrado|A
+MEDIUM|Qual é o maior deserto quente do mundo?|Saara|Gobi|Kalahari|Atacama|A
+EASY|Qual é o animal símbolo da Austrália?|Canguru|Leão|Elefante|Panda|A
+EASY|Qual é o planeta conhecido como "Planeta Vermelho"?|Júpiter|Marte|Vênus|Mercúrio|B
+EASY|Qual é a capital da Espanha?|Barcelona|Madri|Valência|Sevilha|B
+HARD|Quem escreveu "O Pequeno Príncipe"?|Antoine de Saint-Exupéry|Victor Hugo|Charles Dickens|Mark Twain|A
+HARD|Qual rio possui a maior vazão média de água do mundo?|Nilo|Amazonas|Mississippi|Yangtzé|B
+HARD|Qual é o metal mais leve?|Ouro|Alumínio|Lítio|Cobre|C
+HARD|Qual a velocidade da luz em km/s?|300.000|150.000|1.000|50.000|A
+MEDIUM|Quem foi o responsável pela teoria da relatividade?|Isaac Newton|Albert Einstein|Galileu Galilei|Nikola Tesla|B
+EASY|Qual é a capital da Itália?|Roma|Milão|Veneza|Florença|A
+EASY|Qual é o maior órgão do corpo humano?|Fígado|Coração|Pele|Pulmão|C
+EASY|Qual é a unidade básica da vida?|Átomo|Célula|Molécula|Organismo|B
+MEDIUM|Qual é o maior estado brasileiro em área?|Amazonas|São Paulo|Bahia|Minas Gerais|A
+EASY|Qual a capital do estado de São Paulo?|Campinas|São Paulo|Santos|Sorocaba|B
+MEDIUM|Qual o símbolo químico do ferro?|Fe|Ag|Cu|Pb|A
+MEDIUM|Qual é o continente mais populoso?|África|Europa|Ásia|América|C
+HARD|Qual é o autor de "Memórias Póstumas de Brás Cubas"?|Machado de Assis|José de Alencar|Clarice Lispector|Graciliano Ramos|A
+MEDIUM|Qual a montanha mais alta do mundo?|Everest|K2|Annapurna|Makalu|A
+HARD|Quem é conhecido como o "Pai da Medicina"?|Hipócrates|Galen|Avicena|Pasteur|A
+MEDIUM|Qual é o nome do processo de transformação de lagarta em borboleta?|Metamorfose|Fotossíntese|Respiração|Evolução|A
+HARD|Qual é o nome da primeira mulher no espaço?|Valentina Tereshkova|Sally Ride|Mae Jemison|Peggy Whitson|A
+EASY|Qual o animal mais rápido do mundo?|Falcão-peregrino|Leopardo|Guepardo|Águia|A
+MEDIUM|Qual é o principal ingrediente do guacamole?|Tomate|Abacate|Cebola|Pimenta|B
+HARD|Qual é a capital do Canadá?|Toronto|Vancouver|Ottawa|Montreal|C
+EASY|Qual a cor da esmeralda?|Verde|Azul|Vermelho|Amarelo|A
+MEDIUM|Qual é a capital da Alemanha?|Berlim|Munique|Frankfurt|Hamburgo|A
+HARD|Qual é o nome da maior lua de Saturno?|Titã|Europa|Ganimedes|Calisto|A
+MEDIUM|Qual é o nome do principal autor de "O Senhor dos Anéis"?|J.K. Rowling|J.R.R. Tolkien|George R.R. Martin|C.S. Lewis|B
+MEDIUM|Qual é o símbolo químico da prata?|Ag|Au|Pt|Cu|A
+EASY|Qual é o nome do personagem principal de "Harry Potter"?|Ron Weasley|Hermione Granger|Harry Potter|Draco Malfoy|C
+EASY|Qual é o planeta mais próximo do sol?|Mercúrio|Vênus|Terra|Marte|A
+HARD|Qual a capital da Austrália?|Sydney|Melbourne|Canberra|Perth|C
+MEDIUM|Quem inventou o telefone?|Alexander Graham Bell|Thomas Edison|Nikola Tesla|Guglielmo Marconi|A
+EASY|Qual a moeda dos Estados Unidos?|Dólar|Euro|Libra|Peso|A
+MEDIUM|Qual é a capital da Rússia?|Moscou|São Petersburgo|Vladivostok|Kazan|A
+HARD|Qual é a maior ilha do mundo?|Groenlândia|Madagascar|Sumatra|Borneo|A
+MEDIUM|Qual é o nome da força que mantém os planetas em órbita?|Gravidade|Magnetismo|Energia|Inércia|A
+MEDIUM|Qual é a unidade de medida da intensidade elétrica?|Ampere|Volt|Watt|Ohm|A
+MEDIUM|Qual o maior animal terrestre?|Elefante|Rinoceronte|Hipopótamo|Girafa|A
+HARD|Quem pintou "Guernica"?|Pablo Picasso|Salvador Dalí|Frida Kahlo|Diego Rivera|A
+EASY|Qual oceano fica entre a América e a Europa?|Pacífico|Atlântico|Índico|Ártico|B
+MEDIUM|Qual é o nome do processo pelo qual as plantas produzem seu alimento?|Fotossíntese|Respiração|Transpiração|Germinação|A
+MEDIUM|Qual é a capital do México?|Cidade do México|Guadalajara|Monterrey|Puebla|A
+HARD|Qual é o maior estado dos Estados Unidos?|Alasca|Texas|Califórnia|Montana|A
+MEDIUM|Qual é o nome do inventor da lâmpada?|Thomas Edison|Nikola Tesla|Alexander Graham Bell|Benjamin Franklin|A
+HARD|Qual é o nome do escritor de "1984"?|George Orwell|Aldous Huxley|Ray Bradbury|Isaac Asimov|A
+MEDIUM|Qual é o maior mamífero marinho?|Baleia-azul|Orca|Golfinho|Leão-marinho|A
+HARD|Qual cidade argentina é conhecida como o berço da bandeira nacional?|Buenos Aires|Rosário|Córdoba|Mendoza|B
+MEDIUM|Qual é o nome da estrela mais próxima da Terra?|Sol|Sirius|Alpha Centauri|Vega|A
+MEDIUM|Qual é o país com a maior produção de café?|Brasil|Colômbia|Etiópia|Vietnã|A
+MEDIUM|Qual arquipélago brasileiro é conhecido por suas ilhas de origem vulcânica?|Fernando de Noronha|Marajó|Ilhabela|Abrolhos|A
+HARD|Qual é o maior lago do mundo?|Mar Cáspio|Lago Vitória|Lago Superior|Lago Michigan|A
+MEDIUM|Qual é o nome da maior cadeia montanhosa do mundo?|Himalaia|Andes|Alpes|Rockies|A
+MEDIUM|Qual é o nome do processo de divisão celular?|Mitose|Meiose|Fissão|Fusão|A
+MEDIUM|Qual é a principal função dos glóbulos vermelhos?|Transportar oxigênio|Produzir anticorpos|Coagular sangue|Defender contra vírus|A
+MEDIUM|Qual é o nome do país conhecido como "Terra do Sol Nascente"?|Japão|China|Coreia do Sul|Tailândia|A
+HARD|Qual é o nome do autor de "Cem Anos de Solidão"?|Gabriel García Márquez|Pablo Neruda|Mario Vargas Llosa|Jorge Luis Borges|A
+MEDIUM|Qual é o nome da capital do Chile?|Santiago|Valparaíso|Concepción|Antofagasta|A
+MEDIUM|Qual é o nome do processo pelo qual a água se transforma em vapor?|Evaporação|Condensação|Precipitação|Sublimação|A
+MEDIUM|Qual é o nome do gás que as plantas liberam durante a fotossíntese?|Oxigênio|Dióxido de Carbono|Nitrogênio|Hélio|A
+MEDIUM|Qual é o nome do maior país do mundo em área?|Rússia|Canadá|China|Estados Unidos|A
+MEDIUM|Qual é o nome do animal mais pesado do mundo?|Baleia-azul|Elefante-africano|Tubarão-branco|Hipopótamo|A
+MEDIUM|Qual é a capital da Índia?|Nova Délhi|Mumbai|Calcutá|Chennai|A
+HARD|Quem inventou a World Wide Web (WWW) em 1989?|Tim Berners-Lee|Bill Gates|Steve Jobs|Mark Zuckerberg|A
+MEDIUM|Qual é o nome do planeta conhecido como "Planeta Azul"?|Terra|Netuno|Urano|Saturno|A
+MEDIUM|Em qual país estão localizadas as ruínas de Machu Picchu?|Peru|Bolívia|Chile|Equador|A
+MEDIUM|Qual é o nome do maior rio da África?|Nilo|Congo|Zambeze|Níger|A
+MEDIUM|Qual cientista formulou as três leis do movimento na física clássica?|Isaac Newton|Albert Einstein|Galileu Galilei|Marie Curie|A
+HARD|Qual é o nome do maior sistema de recifes de coral do mundo?|Grande Barreira de Coral|Recife de Belize|Recife de Maldivas|Recife da Austrália Ocidental|A
+HARD|Qual é o nome da maior montanha da América do Sul?|Aconcágua|Pico da Neblina|Monte Roraima|Pico Bolívar|A
+MEDIUM|Qual é o nome da maior capital da América Latina?|São Paulo|Buenos Aires|Cidade do México|Rio de Janeiro|A
+HARD|Qual país reconheceu a língua de sinais sul-africana como seu 12º idioma oficial em 2023?|África do Sul|Suíça|Índia|Canadá|A
+MEDIUM|Qual é a capital estadual mais populosa do Brasil?|São Paulo|Rio de Janeiro|Brasília|Salvador|A
 # --- Banco por dificuldade (formato: NIVEL|PERGUNTA|A|B|C|D|CORRETA) ---
 EASY|Quantos lados tem um triângulo?|3|4|5|6|A
 EASY|Qual planeta habitamos?|Marte|Terra|Vênus|Júpiter|B
